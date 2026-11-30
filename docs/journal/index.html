@@ -56,7 +56,7 @@
       <div class="journal-filter-bar">
         <div class="filter-pills" role="group" aria-label="Filter journal entries">
           <button type="button" class="filter-pill" aria-pressed="true" data-filter="all">All writing</button>
-          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts &amp; takes (<span data-thoughts-count>11</span>)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts &amp; takes (<span data-thoughts-count>12</span>)</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-filter="essays">Essays &amp; build logs (<span data-essays-count>4</span>)</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-filter="briefs">Daily AI Builder Briefs (<span data-brief-count>75</span>)</button>
         </div>
@@ -66,6 +66,40 @@
     <!-- Track 1: Quick Thoughts & Builder Takes (X / Reddit / RedNote 小红书) -->
     <div id="journal-thoughts-section">
       <section class="journal-list wrap" id="thoughts" aria-label="Quick thoughts and community notes from X, Reddit, and RedNote">
+        <article class="long-note thought-card" id="gemini4-wifi-opt" data-thought-card>
+          <div class="journal-meta">
+            <span>Quick Take · X &amp; RedNote (小红书)</span>
+            <div class="thought-meta-right">
+              <div class="lang-switch" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn" aria-pressed="true" data-lang-btn="en">EN</button>
+                <button type="button" class="lang-btn" aria-pressed="false" data-lang-btn="zh">中文</button>
+              </div>
+              <time datetime="2026-11-29">Nov 2026</time>
+            </div>
+          </div>
+          <div data-lang-pane="en">
+            <h2>Another sit-back-in-my-chair moment: letting Gemini 4 tune our home Wi-Fi</h2>
+            <p>
+              Inspired by a forum thread, I asked <code>Gemini 4</code> to optimize our connected 3-node tri-band Mesh Wi-Fi. Instead of generic router tips, it pulled macOS kernel <code>LQM</code> radio counters and mapped all 50 home clients—catching <code>awdl0</code> hopping to <code>Ch 149</code> every <code>0.524s</code> (<code>22%</code> airtime loss) and <code>2.4 GHz</code> stuck on overlapping <code>Ch 3/5</code>, while flagging that the popular “move to <code>Ch 149</code>” trick for dual-band routers would collide directly with our tri-band mesh’s dedicated high-band backhaul. It even caught a firmware <code>104 ms</code> buffering quirk at <code>50%</code> TX power during A/B ping verification and rolled that knob back on its own.
+            </p>
+            <p>
+              Local PHY link speed jumped from <code>612 Mbps</code> to <code>1,081 Mbps</code>, TX retransmissions dropped from <code>39.5%</code> to <code>2.1%</code>, and loaded TCP latency fell ~<code>33%</code> (while upstream WAN throughput stays honestly bounded by our ISP tier and cross-wall backhaul). Go try it on yours.
+            </p>
+          </div>
+          <div data-lang-pane="zh" hidden>
+            <h2>又是震惊瘫坐的一天：让 Gemini 4（哈基米 4）调了下家里 Wi-Fi</h2>
+            <p>
+              刷到社区有人用 AI 调无线网，随口让 <code>Gemini 4</code>（哈基米 4 大人）帮我优化了下家里正连着的三频 Mesh Wi-Fi。它直接扒了 macOS 内核 <code>LQM</code> 射频计数器和全屋 50 台设备拓扑：一边抓出 <code>awdl0</code> 每 <code>0.524s</code> 切去 <code>Ch 149</code> 偷走 <code>22%</code> 空口、以及 <code>2.4GHz</code> 自动跳进 <code>Ch 3/5</code> 重叠信道；一边识破三频 Mesh 不能照搬双频路由锁 <code>Ch 149</code>（高频段是专用无线回程），甚至在 A/B 验证里抓出固件 <code>50%</code> 功率档位的 <code>104ms</code> 缓冲抖动并自行回滚。
+            </p>
+            <p>
+              一通调完，Mac 到桌面节点的无线握手速率从 <code>612 Mbps</code> 拉到 <code>1,081 Mbps</code>，发包重传率从 <code>39.5%</code> 压到 <code>2.1%</code>，满载 TCP 延迟降了约 <code>33%</code>（外网总带宽自然还是受限于上游宽带与穿墙回程上限）。哈基米大人实在太强了，你也可以去试试。
+            </p>
+          </div>
+          <div class="journal-links">
+            <a href="https://x.com/LifanBuilds/status/2127218619428024619">X (@LifanBuilds) ↗</a>
+          </div>
+        </article>
+
         <article class="long-note thought-card" id="fmu-browser-routing" data-thought-card>
           <div class="journal-meta">
             <span>Quick Take · X, Reddit &amp; RedNote (小红书)</span>
