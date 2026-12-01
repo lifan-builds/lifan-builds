@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-11-28T08:00:00Z</updated>
+  <updated>2026-12-01T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-01): Anthropic publishes Lean 4–verified quantum lattice… · Cursor becomes Grok Build with a non–VS Code Agents…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-01.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-01.html</id>
+    <updated>2026-12-01T08:00:00Z</updated>
+    <summary>Anthropic&#x27;s Lean-verified lattice proofs, frontier pacing pauses, and Cursor&#x27;s Grok Build rewrite headline today · paired with Mistral&#x27;s Clipstral, Hetzner&#x27;s EU inference API, clean-room Rust NVIDIA…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-11-28): Convex patches official Claude plugin skills after… · Preliminary KernelBench audit finds 25-point fast_1…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-11-28.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-10-25.html</id>
     <updated>2026-10-25T08:00:00Z</updated>
     <summary>The strongest work changes how builders test oversight, organize agent teams, and trade expensive model execution for reusable infrastructure.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-24): OpenAI’s containment tests expose communication… · Raw-RAG challenges memory systems that discard…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-24.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-24.html</id>
-    <updated>2026-10-24T08:00:00Z</updated>
-    <summary>The most useful developments explain how agents fail, what memory should preserve, and which controls make real engineering workflows dependable.</summary>
   </entry>
 </feed>

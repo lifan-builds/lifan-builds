@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-11-29T18:00:00Z</updated>
+  <updated>2026-12-01T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-01): Anthropic publishes Lean 4–verified quantum lattice… · Cursor becomes Grok Build with a non–VS Code Agents…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-01.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-01.html</id>
+    <updated>2026-12-01T08:00:00Z</updated>
+    <summary>Anthropic&#x27;s Lean-verified lattice proofs, frontier pacing pauses, and Cursor&#x27;s Grok Build rewrite headline today · paired with Mistral&#x27;s Clipstral, Hetzner&#x27;s EU inference API, clean-room Rust NVIDIA…</summary>
+  </entry>
   <entry>
     <title>Another sit-back-in-my-chair moment: letting Gemini 4 tune our home Wi-Fi</title>
     <link href="https://clifan.com/journal/#gemini4-wifi-opt" rel="alternate" type="text/html"/>
@@ -212,13 +219,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-06.html</id>
     <updated>2026-11-06T08:00:00Z</updated>
     <summary>AI-assisted research may be accelerating the frontier, but the most useful engineering lessons concern who controls agent actions, how changes are undone, and what…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-05): NVIDIA tests short agent contexts and challenges… · OpenAI opens limited GPT-6 Cyber access after…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-05.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-05.html</id>
-    <updated>2026-11-05T08:00:00Z</updated>
-    <summary>Better state management, memory training and behavioral checks matter as much as new models, while autonomous vulnerability research makes verification and patching more urgent.</summary>
   </entry>
   <entry>
     <title>Why I built Foliofen CLI while the portal kept changing</title>
