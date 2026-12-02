@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-01T08:00:00Z</updated>
+  <updated>2026-12-02T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-02): Amazon open-weights Ergo (1.1T / 55B active MoE, 1M… · Google DeepMind releases Apache-2.0 CellGemma (4.5B…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-02.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-02.html</id>
+    <updated>2026-12-02T08:00:00Z</updated>
+    <summary>Amazon open-weights its 1.1T Ergo coding model alongside DeepMind&#x27;s CellGemma and AWS Vera Rubin GA, while Requesty&#x27;s cache-TTL audit and Weli&#x27;s suspension expose hidden…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-01): Anthropic publishes Lean 4–verified quantum lattice… · Cursor becomes Grok Build with a non–VS Code Agents…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-01.html" rel="alternate" type="text/html"/>
@@ -212,13 +219,6 @@
     <id>https://clifan.com/journal/#cloud-bot-vaults</id>
     <updated>2026-11-06T20:30:00Z</updated>
     <summary>Two practical details worth checking before putting primary logins or cards into a cloud bot vault: vault entries and browser state on the bot VM are shared account-wide across your bots rather than isolated per workflow, and saved payment cards can auto-fill at checkout without a separate per-purchase approval prompt. Importing existing logins also goes through a plaintext CSV export on disk.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-06): METR estimates Anthropic’s capability progress has… · Dropbox explains host-enforced permissions and undo…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-06.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-06.html</id>
-    <updated>2026-11-06T08:00:00Z</updated>
-    <summary>AI-assisted research may be accelerating the frontier, but the most useful engineering lessons concern who controls agent actions, how changes are undone, and what…</summary>
   </entry>
   <entry>
     <title>Why I built Foliofen CLI while the portal kept changing</title>

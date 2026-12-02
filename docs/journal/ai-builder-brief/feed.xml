@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-01T08:00:00Z</updated>
+  <updated>2026-12-02T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-02): Amazon open-weights Ergo (1.1T / 55B active MoE, 1M… · Google DeepMind releases Apache-2.0 CellGemma (4.5B…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-02.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-02.html</id>
+    <updated>2026-12-02T08:00:00Z</updated>
+    <summary>Amazon open-weights its 1.1T Ergo coding model alongside DeepMind&#x27;s CellGemma and AWS Vera Rubin GA, while Requesty&#x27;s cache-TTL audit and Weli&#x27;s suspension expose hidden…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-01): Anthropic publishes Lean 4–verified quantum lattice… · Cursor becomes Grok Build with a non–VS Code Agents…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-01.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-10-26.html</id>
     <updated>2026-10-26T08:00:00Z</updated>
     <summary>Cheaper computer use is becoming practical, while identity boundaries, real task costs, and provider disclosures matter as much as benchmark leadership.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-25): Redwood simulates deployment-specific attacks to… · Avalon trains agent organizations that review more…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-25.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-25.html</id>
-    <updated>2026-10-25T08:00:00Z</updated>
-    <summary>The strongest work changes how builders test oversight, organize agent teams, and trade expensive model execution for reusable infrastructure.</summary>
   </entry>
 </feed>
