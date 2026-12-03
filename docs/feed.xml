@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-02T08:00:00Z</updated>
+  <updated>2026-12-03T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-03): Eight cloud and AI labs back urgent PQC transition… · MiniMax publishes MiniMax-M4 (2.74T / 66B active…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-03.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-03.html</id>
+    <updated>2026-12-03T08:00:00Z</updated>
+    <summary>Eight cloud and AI labs accelerate post-quantum cryptography alongside Cloudflare&#x27;s 2027 deadline, while MiniMax-M4, Ai2 Molmo 3, Gemini 4 Live, and Z3-verified harness policies…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-02): Amazon open-weights Ergo (1.1T / 55B active MoE, 1M… · Google DeepMind releases Apache-2.0 CellGemma (4.5B…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-02.html" rel="alternate" type="text/html"/>
@@ -184,13 +191,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-13.html</id>
     <updated>2026-11-13T08:00:00Z</updated>
     <summary>The most useful advances show how to measure agent scaffolding, deploy models under your own controls, and test defenses against persistent automated adversaries.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-12): AWS makes real service behavior the test oracle for… · AlphaProof Code verifies Signal properties while…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-12.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-12.html</id>
-    <updated>2026-11-12T08:00:00Z</updated>
-    <summary>The strongest advances put independent specifications, realistic feedback and explicit control around agents; Google&#x27;s new execution models make those architectural choices more immediately useful.</summary>
   </entry>
   <entry>
     <title>On running reverse-engineered console games on iOS</title>

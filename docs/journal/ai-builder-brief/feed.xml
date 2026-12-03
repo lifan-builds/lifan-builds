@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-02T08:00:00Z</updated>
+  <updated>2026-12-03T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-03): Eight cloud and AI labs back urgent PQC transition… · MiniMax publishes MiniMax-M4 (2.74T / 66B active…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-03.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-03.html</id>
+    <updated>2026-12-03T08:00:00Z</updated>
+    <summary>Eight cloud and AI labs accelerate post-quantum cryptography alongside Cloudflare&#x27;s 2027 deadline, while MiniMax-M4, Ai2 Molmo 3, Gemini 4 Live, and Z3-verified harness policies…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-02): Amazon open-weights Ergo (1.1T / 55B active MoE, 1M… · Google DeepMind releases Apache-2.0 CellGemma (4.5B…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-02.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-10-27.html</id>
     <updated>2026-10-27T08:00:00Z</updated>
     <summary>AI-generated research demands better verification, while serving failures and agent workflows make the surrounding system as consequential as the model.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-26): OpenAI launches GPT-6.1 Terra to cut the cost of… · Anthropic’s IPO filing details long agent escapes…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-26.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-26.html</id>
-    <updated>2026-10-26T08:00:00Z</updated>
-    <summary>Cheaper computer use is becoming practical, while identity boundaries, real task costs, and provider disclosures matter as much as benchmark leadership.</summary>
   </entry>
 </feed>
