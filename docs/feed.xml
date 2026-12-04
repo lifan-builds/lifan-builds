@@ -18,6 +18,13 @@
     <summary>After letting Gemini tune our home Wi-Fi, my gym-ruined YouTube Music feed was next. Months of workout mixes turned the whole home screen into generic slap-house, and there is no reset button without wiping regular YouTube watch history too.</summary>
   </entry>
   <entry>
+    <title>AI Builder Brief (2026-12-04): Alibaba Qwen releases Apache-2.0 Qwen4-35B-A3B (1M… · Chrome plans March 15, 2027 ECDSA P-256 CA distrust…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-04.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-04.html</id>
+    <updated>2026-12-04T08:00:00Z</updated>
+    <summary>Local and open serving jump ahead with Qwen4-35B-A3B, Prelude 9B, and single-4090 748B DeepSeek, while Chrome&#x27;s 2027 P-256 cutoff, Tailscale ML-KEM-768, and ArtexPot tighten…</summary>
+  </entry>
+  <entry>
     <title>AI Builder Brief (2026-12-03): Eight cloud and AI labs back urgent PQC transition… · MiniMax publishes MiniMax-M4 (2.74T / 66B active…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-03.html" rel="alternate" type="text/html"/>
     <id>https://clifan.com/journal/ai-builder-brief/2026-12-03.html</id>
@@ -191,13 +198,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-14.html</id>
     <updated>2026-11-14T08:00:00Z</updated>
     <summary>Better evaluation boundaries and explicit agent control flow matter as much as new capabilities, while local inference and agent commerce gain concrete integration paths.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-13): OpenRouter measures which agent checks improve… · Thinking Machines releases Inkling weights with…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-13.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-13.html</id>
-    <updated>2026-11-13T08:00:00Z</updated>
-    <summary>The most useful advances show how to measure agent scaffolding, deploy models under your own controls, and test defenses against persistent automated adversaries.</summary>
   </entry>
   <entry>
     <title>On running reverse-engineered console games on iOS</title>
