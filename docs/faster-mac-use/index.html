@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="faster-mac-use (fmu) is a background-first, multi-cursor browser and native macOS computer-use engine for AI agents. 0.0 px cursor movement, 268-token schema, and 10x to 114x lower token usage.">
+  <meta name="description" content="faster-mac-use (fmu) is a background-first, multi-cursor browser and native macOS computer-use engine with zero-tab fmu site adapters, 171+ OpenCLI integrations, 0.0 px drift, and 114x fewer tokens.">
   <meta property="og:title" content="Faster Mac Use (fmu) — Background Multi-Cursor Computer Use for macOS">
-  <meta property="og:description" content="Drive unfocused Chrome '🤖 Agent' tab groups and native macOS apps in parallel with 0.0 px physical cursor drift and 114x fewer tokens.">
+  <meta property="og:description" content="Drive unfocused Chrome '🤖 Agent' tabs, 171+ OpenCLI/headless site adapters, and native macOS apps in parallel with 0.0 px cursor drift and 114x fewer tokens.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clifan.com/faster-mac-use/">
   <meta property="og:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Faster Mac Use (fmu) — Background Multi-Cursor Computer Use for macOS">
-  <meta name="twitter:description" content="Drive unfocused Chrome '🤖 Agent' tab groups and native macOS apps in parallel with 0.0 px physical cursor drift and 114x fewer tokens.">
+  <meta name="twitter:description" content="Drive unfocused Chrome '🤖 Agent' tabs, 171+ OpenCLI/headless site adapters, and native macOS apps in parallel with 0.0 px cursor drift and 114x fewer tokens.">
   <meta name="twitter:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <link rel="canonical" href="https://clifan.com/faster-mac-use/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -62,7 +62,7 @@
         <div class="hero-copy">
           <h1 id="hero-heading">Background computer use for macOS that never touches your cursor.</h1>
           <p class="hero-lead">
-            Drive unfocused Chrome <strong>"🤖 Agent"</strong> tabs and native macOS apps — bundled with the <code>browser-routing</code> skill and Antigravity plugin at <code>0.0 px</code> drift.
+            Drive unfocused Chrome <strong>"🤖 Agent"</strong> tabs, zero-tab site &amp; 171+ OpenCLI adapters, and native macOS apps at <code>0.0 px</code> drift.
           </p>
 
           <div class="install-widget" aria-label="Install faster-mac-use">
@@ -80,11 +80,11 @@
             <div class="install-meta">
               <div class="install-switch" role="group" aria-label="Install method">
                 <button type="button" class="install-tab" aria-pressed="true" data-cmd="uvx --from faster-mac-use fmu setup --antigravity">Antigravity</button>
-                <button type="button" class="install-tab" aria-pressed="false" data-cmd="uvx --from faster-mac-use fmu setup --all">Skill + All</button>
-                <button type="button" class="install-tab" aria-pressed="false" data-cmd="uvx --from faster-mac-use fmu mcp">MCP only</button>
+                <button type="button" class="install-tab" aria-pressed="false" data-cmd="uvx --from faster-mac-use fmu setup --antigravity --with-autofill">Autofill</button>
+                <button type="button" class="install-tab" aria-pressed="false" data-cmd="uvx --from faster-mac-use fmu setup --all">All</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="pip install faster-mac-use">pip</button>
               </div>
-              <code class="guard-inline">8,513 7d calls · 576 avg tok · 0.0 px drift</code>
+              <code class="guard-inline">16.2k calls · 79.2% diff · 90.5 ms MV3</code>
             </div>
           </div>
 
@@ -131,7 +131,7 @@
           </div>
           <div class="tab-group" role="tablist" aria-label="Select execution trace">
             <button type="button" class="trace-tab" id="tab-trace-swarm" role="tab" aria-selected="true" aria-controls="workbench-panel" tabindex="0" data-trace="swarm">3-Cursor Swarm</button>
-            <button type="button" class="trace-tab" id="tab-trace-saas" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="saas">WebMCP</button>
+            <button type="button" class="trace-tab" id="tab-trace-saas" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="saas">Headless &amp; WebMCP</button>
             <button type="button" class="trace-tab" id="tab-trace-macos" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="macos">macOS AX</button>
           </div>
         </div>
@@ -303,11 +303,11 @@
               <text x="148" y="46" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="var(--accent)">@u1..@uN WeakMap</text>
               <text x="148" y="57" font-family="JetBrains Mono, monospace" font-size="7.5" fill="var(--muted)">+ WebMCP &amp; Table Fold</text>
             </svg>
-            <h3>Chrome "🤖 Agent" Tabs</h3>
-            <p class="arch-lead">Logged-in Chrome control without focus theft.</p>
+            <h3>Chrome MV3 &amp; 171+ Adapters</h3>
+            <p class="arch-lead">Unfocused Chrome tabs, zero-tab fetches, and OpenCLI.</p>
             <ul>
-              <li>Outbound MV3 WebSocket skips debug modals.</li>
-              <li><code>@u1..@uN</code> UIDs, table folding, and WebMCP macros.</li>
+              <li>One MV3 bridge skips modals and runs <code>fmu opencli</code>.</li>
+              <li>Zero-tab <code>fmu site</code> auto-learning and 2026 WebMCP.</li>
             </ul>
           </article>
 
@@ -353,11 +353,11 @@
               <text x="271" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="var(--accent)">50Hz Guard</text>
               <text x="271" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="var(--ink)">0.0 px</text>
             </svg>
-            <h3>3-Cursor Swarms</h3>
-            <p class="arch-lead">Concurrent agents with isolated virtual cursors.</p>
+            <h3>3-Cursor Swarms &amp; Vault</h3>
+            <p class="arch-lead">Parallel agents with isolated cursors and 1-turn autofill.</p>
             <ul>
               <li><code>{"parallel": [...]}</code> spans Web + macOS apps.</li>
-              <li>18-token history tombstones &amp; 50Hz drift guard.</li>
+              <li>18-token tombstones, 50Hz guard, and <code>--with-autofill</code>.</li>
             </ul>
           </article>
         </div>
@@ -489,31 +489,30 @@
         saving: "10.5× fewer tokens & 3.4× faster than single-session REPL"
       },
       saas: {
-        label: "Table folding + 1-call Virtual WebMCP macro replay",
-        guard: "0.0 px drift · Focus Emulation",
-        stage: { u14: '+ "ORD-415 OK"', u19: '24 rows folded', calc: "idle", c1: "default (442,196)", c2: "@u2..@u109 fold", c3: "WebMCP macro" },
+        label: "Zero-tab fmu site, 171+ OpenCLI MV3 relay & 2026 W3C WebMCP",
+        guard: "0.0 px drift · 0 extra extensions",
+        stage: { u14: '~ "0-tab MV3"', u19: '171+ OpenCLI', calc: "WebMCP", c1: "cua.fetch (373ms)", c2: "cua.opencli (CDP)", c3: "2026 WebMCP" },
         cursors: [
-          { agent: "default · Chrome Tab", pos: "Virtual (442, 196) · 🤖 Agent Tab Group (active: false)", lines: [1, 4] },
-          { agent: "Table Folding Index", pos: "24 dense rows folded · @u2..@u109 clickable by UID", lines: [14, 15] },
-          { agent: "WebMCP + Virtual Macro", pos: "navigator.modelContext + ~/.fmu/macros/ ready", lines: [6, 9] },
-          { agent: "Zero-Dialog Upload", pos: "CDP DOM.setFileInputFiles · 0 NSOpenPanel popups", lines: [11, 13] }
+          { agent: "Zero-Tab MV3 Fetch", pos: "cua.fetch / fmu site · Chrome cookies, 0 tabs (~373 ms)", lines: [1, 2] },
+          { agent: "OpenCLI CDP Relay", pos: "1,291 cmds / 171+ sites over existing :19222/ext bridge", lines: [4, 5] },
+          { agent: "2026 W3C WebMCP", pos: "document.modelContext + form[toolname] + virtual macros", lines: [7, 11] },
+          { agent: "Zero-Dialog Upload", pos: "CDP DOM.setFileInputFiles · 0 NSOpenPanel popups", lines: [13, 14] }
         ],
-        code: `let tab = await cua.createBrowserTab(
-  "chrome", url, {sessionName: "🤖 Agent"}
-);
-// Initial snapshot: 810 tokens (vs 4,072 raw ARIA)
+        code: `// 1. Zero-tab authenticated read via Chrome MV3 SW (~373 ms)
+const stats = await cua.runSite("member-bilibili-com", "creator_stats");
 
-// Option A: Replay workflow via Virtual WebMCP Macro
+// 2. Run 1,291 OpenCLI cmds via FMU's existing MV3 relay
+const notes = await cua.opencli("bilibili", "creator-stats", bvid);
+
+// 3. Invoke 2026 W3C WebMCP (modelContext / form[toolname])
+let tab = await cua.createBrowserTab("chrome", url, {sessionLabel: "SaaS"});
 await tab.callTool("macro_triage_order", {
   query: "acme", orderId: "ORD-415"
 });
 
-// Option B: Search, upload, and click folded row
-await tab.fill("Search orders", "acme");
-await tab.upload("#audit-csv", "/tmp/reconcile.csv");
-await tab.click("Inspect #ORD-415");
-await tab.click("Approve Payout");`,
-        metrics: "10 UI ops · 1,290–2,024 tokens · 94–133 ms engine time",
+// 4. Streaming upload with zero NSOpenPanel dialogs
+await tab.upload("#audit-csv", "/tmp/reconcile.csv");`,
+        metrics: "0-tab MV3: 373 ms · 10-op WebMCP: 1,290 tok / 94 ms",
         saving: "114×–179× fewer tokens than @playwright/mcp (231,125 tok)"
       },
       macos: {
@@ -547,8 +546,8 @@ let ocr = await app.ocr();`,
     const CONFIG_SNIPPETS = {
       mcp: {
         label: "Antigravity Plugin + MCP JSON (fmu + browser-routing)",
-        code: `# One-command Antigravity plugin (MCP + browser-routing skill + rule):
-uvx --from faster-mac-use fmu setup --antigravity
+        code: `# One-command Antigravity plugin (+ optional --with-autofill vault):
+uvx --from faster-mac-use fmu setup --antigravity --with-autofill
 
 # Or add the MCP server manually to mcp_config.json / .cursor/mcp.json:
 {
@@ -567,22 +566,20 @@ command = "fmu"
 args = ["mcp"]`
       },
       cli: {
-        label: "Direct shell invocation",
+        label: "Direct shell CLI (fmu site, fmu opencli, macOS AX)",
         code: `# 1. Install CLI + universal2 Swift AX daemon
-pip install faster-mac-use
+uv tool install faster-mac-use
 
-# 2. Drive macOS Calculator in the background (0.0 px drift)
-fmu '{"surface":"app","app":"Calculator","steps":[
-  {"op":"key","name":"escape"},
-  {"op":"click","name":"7"},
-  {"op":"click","name":"Multiply"},
-  {"op":"click","name":"6"},
-  {"op":"click","name":"Equals"}
-]}'`
+# 2. Run 171+ OpenCLI adapters over FMU's existing MV3 extension (0 extra extensions)
+fmu opencli hackernews top --limit 2
+
+# 3. Auto-learn & run zero-tab site adapters (~370 ms, 0 tabs)
+fmu headlessify probe https://linux.do/latest.json
+fmu site linux-do latest --limit 5 --json`
       }
     };
 
-    const TOKEN_REGEX = /("(?:[^"\\]|\\.)*"(?=\s*:))|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`|\b(?:await|let|const|for|of|pip|install|fmu)\b|\b(?:createBrowserTab|fill|click|select|callTool|upload|getApp|pressKey|ocr|parallel|cua|command|args)\b|@[ua]\d+|\b\d+(?:,\d+)*\b)/g;
+    const TOKEN_REGEX = /("(?:[^"\\]|\\.)*"(?=\s*:))|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`|\b(?:await|let|const|for|of|pip|uv|tool|install|fmu)\b|\b(?:createBrowserTab|fill|click|select|callTool|upload|getApp|pressKey|ocr|parallel|cua|runSite|opencli|fetch|command|args)\b|@[ua]\d+|\b\d+(?:,\d+)*\b)/g;
 
     function highlightLine(lineText) {
       const escaped = lineText

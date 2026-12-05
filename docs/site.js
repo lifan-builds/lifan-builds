@@ -7,7 +7,7 @@ const BUILD_DATA = {
     artFallback: 'faster-mac-use/assets/swarm-vs-mcp-demo.svg',
     repo: 'https://github.com/lifan-builds/faster-mac-use',
     repoLabel: 'lifan-builds/faster-mac-use ↗',
-    summary: 'Background multi-cursor browser & macOS computer-use engine driving unfocused Chrome tab groups and native apps in parallel.',
+    summary: 'Background multi-cursor browser & macOS computer-use engine with zero-tab fmu site auto-learning, 171+ OpenCLI adapters over one MV3 bridge, and 2026 WebMCP.',
     pillars: ['local', 'agents', 'eval'],
     diagram: `
       <rect x="6" y="14" width="110" height="40" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>

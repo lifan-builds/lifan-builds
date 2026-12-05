@@ -46,7 +46,7 @@
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/faster-mac-use/"><strong>Faster Mac Use (fmu)</strong></a> <sup>TOP · NEW</sup><br />
-      <sub>Background-first, multi-cursor browser &amp; native macOS computer-use engine (0.0 px cursor drift, 268-tok schema, 1,290–2,024 tok vs. 231,125 in <code>@playwright/mcp</code>, 1,510 tok / 326 ms 3-agent swarm; <a href="https://clifan.com/faster-mac-use/">interactive benchmarks</a> · <a href="https://pypi.org/project/faster-mac-use/">PyPI</a> · <a href="https://github.com/lifan-builds/faster-mac-use">repo</a>).</sub>
+      <sub>Background-first, multi-cursor browser &amp; native macOS computer-use engine: 0.0 px drift, 90.5 ms MV3 p50, zero-tab <code>fmu site</code> auto-learning, 171+ <code>fmu opencli</code> adapters over one MV3 bridge, 2026 WebMCP, and 114× fewer tokens vs. <code>@playwright/mcp</code> (<a href="https://clifan.com/faster-mac-use/">interactive benchmarks</a> · <a href="https://pypi.org/project/faster-mac-use/">PyPI</a> · <a href="https://github.com/lifan-builds/faster-mac-use">repo</a>).</sub>
     </td>
   </tr>
   <tr>
