@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-04T18:00:00Z</updated>
+  <updated>2026-12-05T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-05): Anthropic and OpenAI confirm researchers found… · Microsoft Research open-sources Freehand (MIT),…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-05.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-05.html</id>
+    <updated>2026-12-05T08:00:00Z</updated>
+    <summary>Anthropic and OpenAI confirm researchers found classical internet crypto weaknesses while testing unreleased models as OpenSSH shifts upstream keygen to NISTP384, while Freehand, mcpfs…</summary>
+  </entry>
   <entry>
     <title>Everyone, go let Gemini fix your playlist (YouTube Music)</title>
     <link href="https://clifan.com/journal/#ytmusic-taste-reset" rel="alternate" type="text/html"/>
@@ -191,13 +198,6 @@
     <id>https://clifan.com/journal/#stand-with-jensen</id>
     <updated>2026-11-14T21:00:00Z</updated>
     <summary>Watching Silicon Valley’s latest boardroom drama as a retail NVDA shareholder gives strong flashbacks to the week everyone rallied for Sam Altman’s return at OpenAI. Thirty-three years from grinding on CUDA to powering the global AI compute stack—replacing the leather-jacket founder who knows how to build shovels for the entire industry makes zero sense on the math.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-14): Anthropic shows why safety scores change with… · Singularity-Bench tests full-stack AI engineering…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-14.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-14.html</id>
-    <updated>2026-11-14T08:00:00Z</updated>
-    <summary>Better evaluation boundaries and explicit agent control flow matter as much as new capabilities, while local inference and agent commerce gain concrete integration paths.</summary>
   </entry>
   <entry>
     <title>On running reverse-engineered console games on iOS</title>

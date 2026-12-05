@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-04T08:00:00Z</updated>
+  <updated>2026-12-05T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-05): Anthropic and OpenAI confirm researchers found… · Microsoft Research open-sources Freehand (MIT),…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-05.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-05.html</id>
+    <updated>2026-12-05T08:00:00Z</updated>
+    <summary>Anthropic and OpenAI confirm researchers found classical internet crypto weaknesses while testing unreleased models as OpenSSH shifts upstream keygen to NISTP384, while Freehand, mcpfs…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-04): Alibaba Qwen releases Apache-2.0 Qwen4-35B-A3B (1M… · Chrome plans March 15, 2027 ECDSA P-256 CA distrust…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-04.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-10-29.html</id>
     <updated>2026-10-29T08:00:00Z</updated>
     <summary>Open weights and cheaper reasoning expand deployment choices, while new monitoring disclosures and task-level evaluations expose how much work remains between a capable model…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-28): Anthropic documents five exploit chains against… · Lambert explains why harder AI rankings can mislead…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-28.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-28.html</id>
-    <updated>2026-10-28T08:00:00Z</updated>
-    <summary>Stronger cyber agents and cheaper model orchestration raise the stakes for evaluating complete workflows, preserving instructions, and checking what a benchmark actually measures.</summary>
   </entry>
 </feed>
