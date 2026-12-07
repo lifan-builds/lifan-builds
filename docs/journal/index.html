@@ -90,15 +90,15 @@
             </p>
           </div>
           <div data-lang-pane="zh" hidden>
-            <h2>所有人，现在用Gemini去优化你的歌单（Youtube Music）</h2>
+            <h2>用 Gemini 洗了一遍 YouTube Music 推荐</h2>
             <p>
-              去健身房一直拿 YouTube Music 放动次打次，时间长了首页彻底没法看，天天给我推电音土嗨。偏偏它又没有重置按钮，去清 Google 记录还会把主站看视频的推荐一块清掉。
+              拿 YouTube Music 健身放动次打次，首页全变电音土嗨；偏偏没重置按钮，清 Google 记录还会误伤主站推荐。
             </p>
             <p>
-              上次让 Gemini 调完家里 Wi-Fi 很爽，这次干脆把浏览器里登好的 YouTube Music 和以前的网易云丢给它，让它帮我收拾一下。主站 YouTube 和我原本点过赞的歌一点没动，它自己翻历史把近两百条健身电音全删了，然后照着我网易云的收藏重新校准了一遍推荐。中间还挺逗的，简体搜歌老蹦出来一堆抖音翻唱和 R&amp;B 氛围版，它自己换繁体加英文名去匹原唱，连搜五月天差点匹成美国说唱团都给揪出来换回去了。
+              干脆把登好的 YouTube Music 和网易云丢给 Gemini 收拾。主站和点过赞的歌没动，它翻历史删掉近两百条健身电音，再照网易云收藏重校推荐。简体搜歌老蹦抖音翻唱和 R&amp;B 氛围版，它换繁体加英文名去匹原唱，连搜五月天差点匹成美国说唱团都给揪出来换回去了。
             </p>
             <p>
-              后面还从网易云榜单里排掉我听过的，攒了份一百多首的新歌单，又在同个账号下建了个健身专用小号，会员还是通的，以后去健身再也不串味。歌单被健身房或者白噪音毁了的，真可以去试试。
+              它还从网易云榜单排掉听过的，攒了份一百多首的新歌单，并在同账号下建了个健身小号。会员通着，以后撸铁再也不串味了。
             </p>
           </div>
           <div class="journal-links">
@@ -130,10 +130,13 @@
           <div data-lang-pane="zh" hidden>
             <h2>又是震惊瘫坐的一天：让 Gemini 4（哈基米 4）调了下家里 Wi-Fi</h2>
             <p>
-              刷到社区有人用 AI 调无线网，随口让 <code>Gemini 4</code>（哈基米 4 大人）帮我优化了下家里正连着的三频 Mesh Wi-Fi。它直接扒了 macOS 内核 <code>LQM</code> 射频计数器和全屋 50 台设备拓扑：一边抓出 <code>awdl0</code> 每 <code>0.524s</code> 切去 <code>Ch 149</code> 偷走 <code>22%</code> 空口、以及 <code>2.4GHz</code> 自动跳进 <code>Ch 3/5</code> 重叠信道；一边识破三频 Mesh 不能照搬双频路由锁 <code>Ch 149</code>（高频段是专用无线回程），甚至在 A/B 验证里抓出固件 <code>50%</code> 功率档位的 <code>104ms</code> 缓冲抖动并自行回滚。
+              刷到社区有人用 AI 调无线网，顺手让 <code>Gemini 4</code>（哈基米 4 大人）帮我优化了下家里正连着的三频 Mesh Wi-Fi。它直接去扒了 macOS 内核 <code>LQM</code> 射频计数器和全屋 50 台设备拓扑，抓出 <code>awdl0</code> 每 <code>0.524s</code> 切去 <code>Ch 149</code> 偷走 <code>22%</code> 空口，<code>2.4GHz</code> 也自动跳进了 <code>Ch 3/5</code> 重叠信道。
             </p>
             <p>
-              一通调完，Mac 到桌面节点的无线握手速率从 <code>612 Mbps</code> 拉到 <code>1,081 Mbps</code>，发包重传率从 <code>39.5%</code> 压到 <code>2.1%</code>，满载 TCP 延迟降了约 <code>33%</code>（外网总带宽自然还是受限于上游宽带与穿墙回程上限）。哈基米大人实在太强了，你也可以去试试。
+              其实挺意外的，它直接看穿三频 Mesh 高频段是专用无线回程，没照搬双频路由锁死 <code>Ch 149</code>。跑 A/B 验证时测出固件 <code>50%</code> 功率档位有 <code>104ms</code> 缓冲抖动，干脆自己回滚了。
+            </p>
+            <p>
+              一通调完，Mac 到桌面节点的无线握手速率从 <code>612 Mbps</code> 拉到 <code>1,081 Mbps</code>，发包重传率从 <code>39.5%</code> 压到 <code>2.1%</code>，满载 TCP 延迟降了约 <code>33%</code>。哈基米大人实在太强了。
             </p>
           </div>
           <div class="journal-links">
@@ -164,10 +167,13 @@
           <div data-lang-pane="zh" hidden>
             <h2>光装一个快 MCP 还不够，配齐 browser-routing 才能把 Antigravity 救回来</h2>
             <p>
-              Antigravity 内置的电脑和浏览器子代理确实偏拉胯：跑在独立的慢速 webview 里，用不了平时登录好的 Chrome 标签页；哪怕你单独装了高速 MCP，模型还是会惯性调内置浏览器，或者看个 YouTube 字幕、搜个公开网页都要先开浏览器绕一圈。
+              Antigravity 内置的电脑和浏览器子代理确实偏拉胯。它跑在独立的慢速 webview 里，用不了平时登录好的 Chrome 标签页。说实话，哪怕你单独装了高速 MCP，模型还是会惯性调内置浏览器，看个 YouTube 字幕、搜个公开网页都要先开浏览器绕一圈。
             </p>
             <p>
-              索性把平时自用的 <code>browser-routing</code> 路由技能直接打包进了开源的 <code>faster-mac-use</code>，做成了一行安装的 Antigravity 原生插件（<code>uvx --from faster-mac-use fmu setup --antigravity</code>）。接口/字幕直走 CLI，公开搜索先走 <code>search_web</code>，本地调试和已登录 Chrome / 原生 Mac 应用全走后台 <code>fmu</code>。过去 7 天跑了 <code>8,513</code> 次真实调用，中位延迟 <code>49–144 ms</code>，平均每次只要 <code>576</code> tokens，鼠标 <code>0.0 px</code> 偏移。
+              我干脆把平时自用的 <code>browser-routing</code> 路由技能直接打包进了开源的 <code>faster-mac-use</code>，做成一行安装的 Antigravity 原生插件，装的时候跑 <code>uvx --from faster-mac-use fmu setup --antigravity</code> 就行。
+            </p>
+            <p>
+              现在接口和字幕直走 CLI，公开搜索先走 <code>search_web</code>，本地调试、已登录 Chrome 和原生 Mac 应用全走后台 <code>fmu</code>。过去 7 天跑了 <code>8,513</code> 次真实调用，中位延迟 <code>49–144 ms</code>，平均每次只要 <code>576</code> tokens，鼠标 <code>0.0 px</code> 偏移。
             </p>
           </div>
           <div class="journal-links">
@@ -199,10 +205,10 @@
           <div data-lang-pane="zh" hidden>
             <h2>Codex 自己写全是防御性💩，但让 Gemini 4 派活真香</h2>
             <p>
-              讲真 Codex 自己做设计和开放式写代码还是太难用了，动不动塞一堆防御性💩和 wrapper。但订阅都买了放着浪费，现在把 <code>Gemini 4</code> 当总控大脑，所有纯执行活（跑测试、CLI 运维、后台浏览器）全派给 Codex 的 <code>gpt-6.2-sol</code>（工作区锁死只读），只有极度明确的小改动才用 <code>--allow</code> 交给 <code>gpt-6.2-astra</code>。
+              讲真，让 Codex 自己做设计和开放式写代码还是太难用了，动不动就塞一堆防御性💩和 wrapper。不过订阅都买了放着浪费，现在干脆把 <code>Gemini 4</code> 当总控大脑。跑测试、CLI 运维、后台浏览器这些纯执行活，全派给 Codex 的 <code>gpt-6.2-sol</code>，工作区锁死只读；只有极度明确的小改动，才带 <code>--allow</code> 交给 <code>gpt-6.2-astra</code>。
             </p>
             <p>
-              顺手把这套调度打包进了开源的 <code>quotaswitch</code>：多号池 5H/周额度 + 官方隐藏的手动 Reset 次数查询，自带 git 级 <code>--allow</code> 文件锁（越界回滚）和超限自动切号。
+              顺手把这套调度打包进了开源的 <code>quotaswitch</code>。支持查多号池的 5H / 周额度和官方隐藏的手动 Reset 次数，自带 git 级 <code>--allow</code> 文件锁，越界直接回滚，超限还能自动切号。
             </p>
           </div>
           <div class="journal-links">
@@ -239,7 +245,10 @@
               买来放厨房本来就图个倒计时加轮播家里照片，结果一天到晚全屏推销洗碗海绵，iPhone 竖拍的照片放上去还直接裁掉半个脑门。手机里躺着五千多张照片，也没人有空每个月手动挑图建相册。
             </p>
             <p>
-              差点拔电源吃灰前写了套 EchoFrame：插上 iPhone 自动用视觉模型筛掉截图小票和连拍废片，按年份打散，识别人脸把两张竖图左右拼成 <code>1600×960</code>；顺手拆了 Vega OS 固件（网上流传的儿童模式其实会在代码里把相册卡片一块删掉），在 DNS 拦掉 4 个广告请求域名，合上电脑也能全天安安静静播照片。
+              差点拔电源吃灰前干脆写了套 EchoFrame。插上 iPhone 自动用视觉模型筛掉截图、小票和连拍废片，按年份打散，识别人脸把两张竖图左右拼成 <code>1600×960</code>。
+            </p>
+            <p>
+              顺手拆了下 Vega OS 固件。网上流传的儿童模式其实会在代码里把相册卡片一块删掉，我在 DNS 拦掉 4 个广告请求域名，合上电脑也能全天安安静静播照片。
             </p>
           </div>
           <div class="journal-links">
@@ -273,10 +282,13 @@
           <div data-lang-pane="zh" hidden>
             <h2>找到了 Codex Quota 唯一能用上的用法</h2>
             <p>
-              和前面一个帖子提到的一样，目前 GPT Family 可能是最难用的 Model 了：防御性极高，写出来的东西不可用，需求也理解不清楚。
+              和前面一条帖子提到的一样，目前 GPT Family 可能是最难用的 Model 了。防御性极高，需求理解不清楚，写出来的东西也没法直接用。
             </p>
             <p>
-              现在找到唯一能用上 GPT Family 的办法，就是用一个更聪明的模型来做 <code>Plan</code>、<code>Design</code> 和 <code>Verification</code>，而 GPT（一般用 <code>Astra</code> 或 <code>6.1 Sol</code>）严格只做 <code>Implementation Only</code>。好在 GPT Subscription 不限制 Proxy API 的使用，我现在个人的主力是 <code>Carbon</code> 调度 GPT 模型来打工，效果还可以。
+              现在找到唯一能把 GPT Family 用起来的办法，就是换个更聪明的模型来做 <code>Plan</code>、<code>Design</code> 和 <code>Verification</code>，让 GPT 严格只做 <code>Implementation Only</code>，我一般调 <code>Astra</code> 或 <code>6.1 Sol</code>。
+            </p>
+            <p>
+              好在 GPT Subscription 不限制 Proxy API 的使用。我现在个人的主力是让 <code>Carbon</code> 调度 GPT 模型来打工，效果还可以。
             </p>
           </div>
           <div class="journal-links">
@@ -310,10 +322,13 @@
           <div data-lang-pane="zh" hidden>
             <h2>众所周知 open = close，所以手搓了个带 Error Bar 的免费查雪 APP</h2>
             <p>
-              众所周知，<code>open = close</code>，那么 <code>close</code> 就等于 <code>open</code>。在很多雪友督促下做了个纯免费的降雪量预测 APP，CloseSnow。和你们熟悉的某个 APP 比，加入了 <code>±1σ</code> Error Bar，可以直观看到每天的测量与预测误差，不会再轻易被虚标的单点数字欺骗了。预测准确度在我自己的 221 场 SNOTEL 暴雪独立回测上准确率很高（48h MAE <code>2.37"</code> vs OpenSnow <code>4.01"</code>）。
+              众所周知 <code>open = close</code>，那 <code>close</code> 就等于 <code>open</code>。在很多雪友督促下，干脆做了个纯免费的降雪量预测 APP，叫 CloseSnow。
             </p>
             <p>
-              毕竟是一个人纯公益手搓，肯定还有很多 bug，欢迎反馈，随缘修。
+              和大家熟悉的某个 APP 比，我加了 <code>±1σ</code> Error Bar，每天的测量和预测误差一眼就能看清，省得再被虚标的单点数字忽悠。我自己用 221 场 SNOTEL 暴雪做过独立回测，48h MAE 是 <code>2.37"</code>，OpenSnow 是 <code>4.01"</code>。
+            </p>
+            <p>
+              一个人纯公益手搓，肯定还有不少 bug。欢迎反馈，随缘修。
             </p>
           </div>
           <div class="journal-links">
@@ -346,10 +361,10 @@
           <div data-lang-pane="zh" hidden>
             <h2>作为 NV 股东：老黄我还等你继续世界巡演呢</h2>
             <p>
-              作为 NVDA 小股东，这两天看硅谷这出大戏，真有点当年 OpenAI 全员喊奥特曼回来的既视感。一手带了 33 年的公司，从当年死磕 CUDA 到今天撑起整个 AI 算力底座，这时候换掉最懂怎么给全球造铲子的皮衣掌门人，这笔账怎么算都不划算。
+              作为 NVDA 小股东，这两天看硅谷这出戏，说实话真有点当年 OpenAI 全员喊奥特曼回来的既视感。老黄一手带了 33 年的公司，从早年死磕 CUDA 到今天把全球 AI 训练推理的卡攥在手里，这时候换掉最懂怎么造铲子的人，这笔账怎么算都不划算。
             </p>
             <p>
-              更何况，以后 GTC 和 Computex 没了皮衣老黄到处世界巡演讲段子，科技春晚真少一半灵魂。还是那句话：老黄，我还等着你继续世界巡演呢。
+              以后 GTC 和 Computex 要是没了穿皮衣的老黄到处巡演讲段子，发布会其实也就没什么看头了。老黄，我还等着你继续世界巡演呢。
             </p>
           </div>
           <div class="journal-links">
@@ -381,10 +396,10 @@
           <div data-lang-pane="zh" hidden>
             <h2>关于在 iOS 上面玩主机游戏这件事</h2>
             <p>
-              周末花了些时间在手机上装了些被逆向的游戏，觉得这是一个有意思的验证 Agent 能力的方向，但是作为可玩性本身并不高。主要是这些游戏在 iOS 上面普遍没有优化，性能堪忧，电池狂烧，操作方式比较困难；同时，光是挂载 SideStore 都会额外消耗很多电。
+              周末花了些时间在手机上装了些被逆向的游戏。用来验证 Agent 能力挺有意思，但说实话可玩性并不高。这些游戏在 iOS 上普遍没有优化，性能堪忧，电池狂烧，操作方式也比较困难。光是挂载 SideStore 都会额外消耗很多电。
             </p>
             <p>
-              相比较，这个时代原生的 iOS 游戏就已经足够好玩和杀时间，比如《小丑牌》（Balatro），因此被逆向出来的游戏并不会更好玩。真正有价值的方向还是更高效地迭代出适合手机原生玩的游戏。
+              其实这个时代原生的 iOS 游戏就已经足够好玩和杀时间，比如《小丑牌》（Balatro），被逆向出来的游戏并不会更好玩。真正有价值的方向，还是更高效地迭代出适合手机原生玩的游戏。
             </p>
           </div>
           <div class="journal-links">
@@ -416,10 +431,13 @@
           <div data-lang-pane="zh" hidden>
             <h2>Opus 5.5 治好了我的 Vibe Coding 电子 ED</h2>
             <p>
-              从 Cursor 时代一路 Vibe Coding 到现在，前阵子越来越有种疲惫感，直到切回 Opus 5.5，才重新找回那种查克拉源源不断涌上来的感觉。
+              从 Cursor 时代一路 Vibe Coding 到现在，前阵子越来越有种疲惫感。直到切回 Opus 5.5，才重新找回那种查克拉源源不断涌上来的感觉。
             </p>
             <p>
-              仔细复盘，电子 ED 的根源还是 GPT 用久了。不管是 Astra 还是 Sol 6.1，每天都在和满屏的“防御性💩”搏斗。偏偏上个月每天 Reset，不蹬觉得亏，蹬得越多💩山越高，到最后随便想加个小功能，不先“破甲”都写不进去。珍爱生命，要用就用最好的 Model——现在还没退订 CloseAI，纯粹是留口气看一眼 Astra 6.2。
+              说实话，电子 ED 的根源还是 GPT 用久了。Astra 和 Sol 6.1 用下来，每天都在和满屏的「防御性💩」搏斗。偏偏上个月每天 Reset，不蹬觉得亏，蹬得越多💩山越高，到最后顺手加个小功能，不先「破甲」都写不进去。
+            </p>
+            <p>
+              珍爱生命，要用干脆就用最好的 Model。现在还没退订 CloseAI，纯粹是留口气看一眼 Astra 6.2。
             </p>
           </div>
           <div class="journal-links">
@@ -486,12 +504,12 @@
             </p>
           </div>
           <div data-lang-pane="zh" hidden>
-            <h2>我为什么在照顾 NICU 宝宝时写了一个 MyChart 本地工具</h2>
+            <h2>照顾 NICU 宝宝时，为什么写了一个 MyChart 本地工具</h2>
             <p>
-              家里在照顾一个情况复杂的 NICU 宝宝时，我每天都要跟上新的病历记录和检查结果。难点不只是看懂某一条结果，而是保证下一次查看和提问时用到的资料是最新的，同时绝不把敏感病历上传给第三方云服务。
+              家里照顾一个情况复杂的 NICU 宝宝，每天都要跟上新的病历记录和检查结果。单看懂某一条结果还不算最难，麻烦的是下次再看、或者向医生提问时，手头资料必须是最新的。敏感病历我也绝不会传给第三方云服务。
             </p>
             <p>
-              所以我写了 Foliofen CLI（<code>@lifan-builds/foliofen-cli</code>）：通过独立 Chrome 配置读取本机可见的 MyChart 记录，保存在本机（POSIX <code>0600</code> 权限，零云端后台）并导出确定性的 Markdown 或 JSONL。数据提取和解释是严格分开的两个步骤。
+              所以我写了 Foliofen CLI（<code>@lifan-builds/foliofen-cli</code>）。它用独立的 Chrome 配置读取本机可见的 MyChart 记录，直接存在本地，文件设成 POSIX <code>0600</code> 权限，零云端后台。导出格式固定，支持 Markdown 或 JSONL，把拉取数据和后续解读彻底拆开。
             </p>
           </div>
           <div class="journal-links">
