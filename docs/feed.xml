@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-05T08:00:00Z</updated>
+  <updated>2026-12-07T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-07): Cohere ships Apache-2.0 Transcribe 2 (2B) and… · Hugging Face publishes Harness Adapters for All,…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-07.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-07.html</id>
+    <updated>2026-12-07T08:00:00Z</updated>
+    <summary>Speech models and agent harnesses both split into leaner layers today · from Apache-2.0 Cohere Transcribe 2 Nano and Hugging Face&#x27;s harness loops to SQL event-log…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-05): Anthropic and OpenAI confirm researchers found… · Microsoft Research open-sources Freehand (MIT),…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-05.html" rel="alternate" type="text/html"/>
@@ -170,13 +177,6 @@
     <id>https://clifan.com/journal/#codex-quota-worker</id>
     <updated>2026-11-15T20:30:00Z</updated>
     <summary>Like I mentioned in my earlier post, the GPT family might be the hardest model lineup to use right now: hyper-defensive, misses requirements, and writes unusable code.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-15): Cursor traces its extension breach to credentials… · Deepnote tests whether workplace agents know when…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-15.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-15.html</id>
-    <updated>2026-11-15T08:00:00Z</updated>
-    <summary>The most useful advances concern what agents should do, what they should remember, and how their tools expose state; a new breach investigation shows…</summary>
   </entry>
   <entry>
     <title>open = close: adding ±1σ error bars to snow forecasts</title>
