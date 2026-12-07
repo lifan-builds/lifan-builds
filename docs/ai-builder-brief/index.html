@@ -596,7 +596,6 @@
       <a href="#pipeline-heading">Pipeline</a>
       <a href="../journal/ai-builder-brief/feed.xml">RSS Feed</a>
       <a href="../journal/ai-builder-brief/">Written Archive</a>
-      <a href="https://github.com/lifan-builds/ai-builder-brief">GitHub ↗</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Toggle theme (T)">
         <span data-theme-label>Light</span>
         <kbd aria-hidden="true">T</kbd>
@@ -622,7 +621,6 @@
       <nav class="actions" aria-label="Actions">
         <a class="button primary" href="../journal/ai-builder-brief/">Read daily Top 10 briefs →</a>
         <a class="button" href="../journal/ai-builder-brief/feed.xml">Subscribe via RSS</a>
-        <a class="button" href="https://github.com/lifan-builds/ai-builder-brief">Source &amp; manifests ↗</a>
       </nav>
     </div>
 
@@ -695,9 +693,8 @@
     </div>
     <div id="episodes"></div>
     <div class="docs-row" aria-label="Documentation links">
-      <a class="doc-pill" href="https://github.com/lifan-builds/ai-builder-brief/blob/main/SOURCE_POLICY.md">Source Policy →</a>
-      <a class="doc-pill" href="https://github.com/lifan-builds/ai-builder-brief/blob/main/DAILY_BRIEF.md">Daily Brief Contract →</a>
-      <a class="doc-pill" href="https://github.com/lifan-builds/ai-builder-brief#workflows">Pipeline &amp; Workflows →</a>
+      <a class="doc-pill" href="../journal/ai-builder-brief/">Daily Brief Archive →</a>
+      <a class="doc-pill" href="../journal/ai-builder-brief/feed.xml">Atom Feed →</a>
       <a class="doc-pill" href="https://github.com/lifan-builds/castforge">Powered by CastForge →</a>
     </div>
   </section>
@@ -705,7 +702,7 @@
 
   <footer>
     <span>Automated briefing. Verify claims against linked primary sources; Reddit and newsletter summaries are never used as factual inputs.</span>
-    <span><a href="../">← Lifan Builds</a> · <a href="../castforge/">CastForge →</a> · <a href="../nitan-podcast/">Nitan Podcast →</a> · <a href="https://github.com/lifan-builds/ai-builder-brief">GitHub ↗</a></span>
+    <span><a href="../">← Lifan Builds</a> · <a href="../castforge/">CastForge →</a> · <a href="../nitan-podcast/">Nitan Podcast →</a></span>
   </footer>
 </div>
 
@@ -910,7 +907,7 @@ fetch("feed.xml")
     if (items.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.innerHTML = '<h3>Audio feed paused for calibration</h3><p>Scheduled runs publish ranked daily Top-10 builder briefs and source ledgers while audio episode thresholds are&nbsp;tuned.</p><div class="actions"><a class="button primary" href="../journal/ai-builder-brief/">Read daily briefs in the Journal →</a><a class="button" href="https://github.com/lifan-builds/ai-builder-brief">View pipeline source on GitHub ↗</a></div>';
+      empty.innerHTML = '<h3>Audio feed paused for calibration</h3><p>Scheduled runs publish ranked daily Top-10 builder briefs and source ledgers while audio episode thresholds are&nbsp;tuned.</p><div class="actions"><a class="button primary" href="../journal/ai-builder-brief/">Read daily briefs in the Journal →</a></div>';
       episodes.append(empty);
       return;
     }

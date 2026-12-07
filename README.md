@@ -86,7 +86,7 @@
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/ai-builder-brief/"><strong>AI Builder Brief</strong></a> <sup>RECENT</sup><br />
-      <sub>Source-linked AI developments turned into evidence-gated review artifacts (<a href="https://clifan.com/ai-builder-brief/">overview</a> · <a href="https://clifan.com/journal/ai-builder-brief/">daily briefs</a> · <a href="https://github.com/lifan-builds/ai-builder-brief">repo</a>).</sub>
+      <sub>Source-linked AI developments turned into evidence-gated review artifacts (<a href="https://clifan.com/ai-builder-brief/">overview</a> · <a href="https://clifan.com/journal/ai-builder-brief/">daily briefs</a>).</sub>
     </td>
   </tr>
   <tr>
