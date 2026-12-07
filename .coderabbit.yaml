@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+enable_free_tier: true
+
+tone_instructions: >
+  Be concise and direct. Focus on broken links, XSS or secret/private-repo
+  leaks, layout/responsive regressions, and GitHub profile formatting rules —
+  skip prose bikeshedding on published essays and journal entries.
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  review_status: true
+  enable_prompt_for_ai_agents: true
+
+  slop_detection:
+    enabled: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "main"
+
+  path_filters:
+    - "!avatar/**"
+    - "!docs/**/*.jpg"
+    - "!docs/**/*.jpeg"
+    - "!docs/**/*.png"
+    - "!docs/**/*.webp"
+    - "!docs/**/*.mp4"
+    - "!docs/**/*.gif"
+    - "!docs/journal/**"
+
+  path_instructions:
+    - path: "README.md"
+      instructions: |
+        Preserve HTML alignment, 2-column build table, Shields badges, and
+        exact `./avatar/` casing; reject `github-readme-stats` embeds, secrets,
+        or private repo links (e.g. `close-snow`).
+
+    - path: "docs/**"
+      instructions: |
+        Audit `clifan.com` static pages (`index.html`, `site.js`, showcase
+        pages): catch broken relative links, dark-mode or mobile horizontal
+        overflow regressions, DOM XSS in `docs/site.js`, missing Open Graph
+        tags, and any leaked secrets or private repo URLs.
+
+  tools:
+    gitleaks:
+      enabled: true
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+  learnings:
+    scope: "local"
+
+chat:
+  auto_reply: true
