@@ -52,7 +52,7 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://clifan.com/perks-reminder/"><strong>Perks Reminder</strong></a> <sup>PROVEN</sup><br />
-      <sub>Open-source benefits tracker for welcome bonuses, annual fees, recurring credits, certificates, and loyalty expirations with zero bank logins (<a href="https://clifan.com/perks-reminder/">overview</a> · <a href="https://www.perks-reminder.com/">live app</a> · <a href="https://github.com/lifan-builds/perks-reminder">repo</a>).</sub>
+      <sub>Agent-first open-source credit card perks memory (<code>AGPL-3.0-only</code> core + <code>MIT</code> skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools over local stdio (<code>npx -y perks-reminder mcp</code>) &amp; OAuth 2.1 Remote MCP — Glama <strong>A</strong> / <code>#1</code>, Official MCP Registry, zero bank logins (<a href="https://clifan.com/perks-reminder/">overview</a> · <a href="https://github.com/lifan-builds/perks-reminder">repo</a> · <a href="https://www.perks-reminder.com/">web app</a> · <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A</a>).</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/agent-autofill/"><strong>Agent Autofill</strong></a> <sup>NEW</sup><br />

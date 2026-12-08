@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Perks Reminder — Open-Source Credit Card Benefits Tracker | Lifan Builds</title>
-  <meta name="description" content="Free, open-source credit card benefits, welcome bonus, and annual-fee ROI tracker with duplicate physical-card isolation, exportable JSON, and zero bank logins.">
+  <title>Perks Reminder — Agent-First Credit Card Perks Memory (MCP &amp; CLI) | Lifan Builds</title>
+  <meta name="description" content="Open-source credit card perks memory for AI agents across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools over local stdio and OAuth 2.1 Remote MCP with zero bank logins.">
   <link rel="canonical" href="https://clifan.com/perks-reminder/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta property="og:title" content="Perks Reminder — Track every card benefit with zero bank logins">
-  <meta property="og:description" content="Open-source tracker for monthly/quarterly card credits, duplicate physical cards, annual-fee ROI, and loyalty expirations.">
+  <meta property="og:title" content="Perks Reminder — Your AI remembers every credit card perk">
+  <meta property="og:description" content="88 U.S. cards, 376 recurring credits, 44 usage guides, and 14 deterministic MCP tools over local stdio &amp; OAuth 2.1 Remote MCP. Glama A (#1), zero bank logins.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clifan.com/perks-reminder/">
   <meta property="og:image" content="https://clifan.com/perks-reminder/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Perks Reminder — Track every card benefit with zero bank logins">
-  <meta name="twitter:description" content="Recover annual fees across duplicate household cards with portable JSON backups and zero Plaid bank connections.">
+  <meta name="twitter:title" content="Perks Reminder — Your AI remembers every credit card perk">
+  <meta name="twitter:description" content="Agent-first credit card perks memory with 14 MCP tools, SHA-256 reconciliation, 4d/7d safe-by .ics reminders, 1-click undo, and zero bank logins.">
   <meta name="twitter:image" content="https://clifan.com/perks-reminder/og.jpg">
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    .sp-demo-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--stage-bg);
+    }
+  </style>
   <script type="module" src="../site.js"></script>
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
@@ -40,7 +50,7 @@
           <span data-theme-label>Light</span>
           <kbd aria-hidden="true">T</kbd>
         </button>
-        <a class="nav-button" href="https://www.perks-reminder.com/">Launch App ↗</a>
+        <a class="nav-button" href="https://github.com/lifan-builds/perks-reminder">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -50,163 +60,233 @@
       <div>
         <p class="status-line">
           <span class="status-indicator" aria-hidden="true"></span>
-          <span>OPEN-SOURCE WEB &amp; IOS PWA · 18★ GITHUB · 0 BANK LOGINS</span>
+          <span>LOCAL &amp; REMOTE MCP · GLAMA A (#1) · 21★ GITHUB · 0 BANK LOGINS</span>
         </p>
-        <h1 id="pr-hero-heading">Every card benefit tracked. <span class="cover-headline-accent">Zero bank logins.</span></h1>
-        <p class="subpage-lead">Track recurring monthly, quarterly, and annual card credits, welcome bonuses, and net annual-fee ROI across duplicate household cards—with portable JSON backups instead of Plaid&nbsp;logins.</p>
+        <h1 id="pr-hero-heading">Your AI remembers <span class="cover-headline-accent">every card perk.</span></h1>
+        <p class="subpage-lead">Credit card perks memory for AI agents across 88 U.S. cards, 376 credits, and 44 guides. Run locally over stdio MCP/CLI or sync via OAuth 2.1 Remote&nbsp;MCP.</p>
 
         <div class="subpage-actions">
-          <a class="button primary" href="https://www.perks-reminder.com/">Open Live App (perks-reminder.com) →</a>
-          <a class="button secondary" href="https://github.com/lifan-builds/perks-reminder">GitHub (18★) ↗</a>
-          <a class="button secondary" href="https://clifan.substack.com/p/building-perks-reminder-a-small-open">Build Note ↗</a>
+          <a class="button primary" href="https://github.com/lifan-builds/perks-reminder">View on GitHub (21★) ↗</a>
+          <a class="button secondary" href="https://www.perks-reminder.com/">Open Web Companion ↗</a>
+        </div>
+
+        <div class="sp-install-widget" aria-label="Connect Perks Reminder to your AI agent">
+          <div class="sp-install-bar">
+            <span class="sp-install-prompt" aria-hidden="true">$</span>
+            <code class="sp-install-code" id="pr-install-cmd" aria-live="polite">npx -y perks-reminder mcp</code>
+            <button type="button" class="sp-copy-btn" id="pr-copy-btn" data-copied="false">Copy</button>
+          </div>
+          <div class="sp-install-meta">
+            <div class="sp-install-switch" role="group" aria-label="Select Perks Reminder setup command">
+              <button type="button" class="sp-install-pill" aria-pressed="true" data-cmd="npx -y perks-reminder mcp">Local MCP</button>
+              <button type="button" class="sp-install-pill" aria-pressed="false" data-cmd="claude mcp add perks-reminder -- npx -y perks-reminder mcp">Claude Code</button>
+              <button type="button" class="sp-install-pill" aria-pressed="false" data-cmd="https://www.perks-reminder.com/mcp">Remote MCP</button>
+              <button type="button" class="sp-install-pill" aria-pressed="false" data-cmd="npx -y perks-reminder status --expiring-days 30">CLI Status</button>
+            </div>
+            <span class="sp-install-guard">14 MCP tools · 0 bank logins</span>
+          </div>
         </div>
       </div>
 
       <aside class="sp-bench-panel" aria-labelledby="pr-bench-heading">
         <div class="sp-bench-header">
-          <strong class="sp-bench-title" id="pr-bench-heading">4-Card Household Annual Fee Recovery</strong>
-          <span class="sp-bench-pill">+$1,145 net annual ROI</span>
+          <strong class="sp-bench-title" id="pr-bench-heading">Agent Memory vs. Manual Trackers</strong>
+          <span class="sp-bench-pill">Glama A · #1</span>
         </div>
 
-        <div class="sp-bars" role="list" aria-label="Comparison of claimed card benefits versus annual fees and average forgotten expirations">
+        <div class="sp-bars" role="list" aria-label="Comparison of Perks Reminder MCP against bank-linked trackers and manual spreadsheets">
           <div class="sp-bar-row is-winner" role="listitem">
-            <span class="sp-bar-label">Claimed Credits</span>
+            <span class="sp-bar-label">Perks Reminder</span>
             <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-win" style="width: 100%"></div></div>
-            <span class="sp-bar-val">$2,935 / yr</span>
+            <span class="sp-bar-val">14 MCP tools</span>
           </div>
           <div class="sp-bar-row" role="listitem">
-            <span class="sp-bar-label">Total Annual Fees</span>
-            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-second" style="width: 61%"></div></div>
-            <span class="sp-bar-val">$1,790 / yr</span>
+            <span class="sp-bar-label">Bank-Linked Apps</span>
+            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-second" style="width: 42%"></div></div>
+            <span class="sp-bar-val">Plaid logins</span>
           </div>
           <div class="sp-bar-row" role="listitem">
-            <span class="sp-bar-label">Untracked Breakage</span>
-            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-warn" style="width: 32%"></div></div>
-            <span class="sp-bar-val">-$640 lost</span>
+            <span class="sp-bar-label">Manual Sheets</span>
+            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-warn" style="width: 18%"></div></div>
+            <span class="sp-bar-val">Stale cycles</span>
           </div>
         </div>
 
         <div class="sp-bench-foot">
-          <span>0 Plaid credentials · 1-click JSON export</span>
-          <a href="https://www.perks-reminder.com/">Try live tracker ↗</a>
+          <span>88 cards · 376 credits · 44 guides · 13 issuers</span>
+          <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A (#1) ↗</a>
         </div>
       </aside>
     </section>
 
     <figure class="sp-showcase-figure">
-      <img class="sp-showcase-img" src="cover.jpg" width="1200" height="480" alt="Perks Reminder dashboard tracking monthly, semiannual, and annual card benefits with net annual-fee ROI and duplicate physical card labels">
+      <img class="sp-demo-img" src="assets/local-cli-demo.gif" width="1080" height="680" alt="Perks Reminder local CLI demo adding four sample cards, reconciling statement credits with SHA-256 deduplication, listing 4-day and 7-day safe-by deadlines, and showing snapshot undo entries">
       <figcaption class="sp-showcase-caption">
-        <span>Cycle-aware benefit checklist, duplicate physical-card nicknames, and annual-fee ROI ledger—stored locally with JSON export.</span>
-        <a href="https://www.perks-reminder.com/">Launch perks-reminder.com ↗</a>
+        <span>Real CLI session on a 4-card sample wallet: shorthand add, SHA-256 statement reconciliation, 4d/7d safe-by deadlines, and 1-click snapshot undo.</span>
+        <a href="https://www.perks-reminder.com/">EN / 中文 Web Companion ↗</a>
       </figcaption>
     </figure>
 
-    <section class="subpage-workbench" aria-label="Interactive Perks Reminder benefit cycle workbench">
+    <section class="subpage-workbench" aria-label="Interactive Perks Reminder MCP and CLI workbench">
       <div class="subpage-toolbar">
-        <div class="subpage-tabs" role="tablist" aria-label="Select benefit tracking view">
-          <button type="button" class="subpage-tab" role="tab" aria-selected="true" tabindex="0" data-mode="cycles">1 · Benefit Cycles &amp; ROI</button>
-          <button type="button" class="subpage-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="duplicates">2 · Duplicate Physical Cards</button>
-          <button type="button" class="subpage-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="export">3 · Portable JSON &amp; Catalog</button>
+        <div class="subpage-tabs" role="tablist" aria-label="Select Perks Reminder workflow view">
+          <button type="button" class="subpage-tab" role="tab" aria-selected="true" tabindex="0" data-mode="local">1 · Local MCP &amp; CLI</button>
+          <button type="button" class="subpage-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="remote">2 · Remote OAuth 2.1 MCP</button>
+          <button type="button" class="subpage-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="tools">3 · 14 Tools, .ics &amp; Skill</button>
         </div>
-        <span class="subpage-meta" id="pr-meta">No Plaid · User-owned JSON export</span>
+        <span class="subpage-meta" id="pr-meta">Local JSON ledger · Optional Web pull/push sync</span>
       </div>
       <div class="subpage-stage-box has-chrome" aria-hidden="true">
         <div class="sp-stage-chrome">
           <div class="chrome-dots"><span></span><span></span><span></span></div>
-          <span id="pr-window">perks-reminder.com — Local Benefit &amp; Annual-Fee ROI Ledger</span>
-          <span class="sp-stage-pill" id="pr-pill">● 0 bank logins · JSON backup</span>
+          <span id="pr-window">perks-reminder — ~/.perks-reminder/ledger.json · Local Stdio MCP &amp; CLI</span>
+          <span class="sp-stage-pill" id="pr-pill">● 14 tools · 0 bank logins</span>
         </div>
         <div class="sp-stage-body">
           <div class="subpage-stage-top">
-            <strong id="pr-title">Active Cycle Ledger · Claimed Value vs. Annual Fee</strong>
-            <span id="pr-badge">Net ROI: +$1,145 across 4 physical cards</span>
+            <strong id="pr-title">$ npx -y perks-reminder reconcile amex-dec.csv &amp;&amp; perks-reminder status</strong>
+            <span id="pr-badge">SHA-256 dedupe · 4d/7d safe-by · 1-click undo</span>
           </div>
-          <pre class="subpage-stage-pre" id="pr-pre"><span class="tok-key">CARD (NICKNAME · ENDING)      CYCLE        BENEFIT                    STATUS          CLAIMED</span>
-Amex Platinum (P1 · 4009)     2026-Q4      $50 Saks Semiannual        <span class="tok-warn">● Due in 14d</span>    <span class="tok-num">$0 / $50</span>
-Amex Platinum (P1 · 4009)     2026-11      $20 Digital Entertainment  <span class="tok-ok">✓ Completed</span>     <span class="tok-num">$20 / $20</span>
-CSR (Travel · 8821)           Anniversary  $300 Annual Travel Credit  <span class="tok-ok">✓ Completed</span>     <span class="tok-num">$300 / $300</span>
-Hilton Aspire (Resort · 1104) 2026-H2      $200 Hilton Resort Credit  <span class="tok-cmd">◐ Partial</span>       <span class="tok-num">$140 / $200</span></pre>
+          <pre class="subpage-stage-pre" id="pr-pre"><span class="tok-cmd">$ npx -y</span> perks-reminder reconcile amex-dec.csv
+<span class="tok-ok">✓</span> matched: <span class="tok-num">3</span> · applied: <span class="tok-num">3 ($275)</span> · SHA-256 lineFingerprint dedupe (rev 3)
+
+<span class="tok-cmd">$ npx -y</span> perks-reminder status --expiring-days 30
+Amex Platinum   $300 Semi-Annual Hotel Credit   <span class="tok-num">$300 left</span>  safe by Dec 24 <span class="tok-warn">[7d]</span>
+Chase Reserve   $250 The Edit Hotel Credit      <span class="tok-num">$250 left</span>  safe by Dec 24 <span class="tok-warn">[7d]</span>
+Amex Platinum   $300 Annual Equinox Credit      <span class="tok-num">$300 left</span>  safe by Dec 27 <span class="tok-ok">[4d]</span>
+
+<span class="tok-cmd">$ npx -y</span> perks-reminder undo --list 2
+<span class="tok-key">aud_b9277a3b</span>  reconcile_statement_lines  Reconciled 3 benefit credits ($275.00)
+<span class="tok-key">aud_32042258</span>  set_benefit_usage          Set $300 Annual Travel Credit to $300</pre>
         </div>
       </div>
     </section>
 
-    <section class="subpage-features" aria-label="Core Perks Reminder design choices">
+    <section class="subpage-features" aria-label="Core Perks Reminder capabilities">
       <article class="subpage-feature-card">
         <svg viewBox="0 0 320 76" aria-hidden="true">
           <rect x="0.5" y="0.5" width="319" height="75" rx="6" fill="#0d151d" stroke="#243342"/>
           <rect x="10" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#34d399"/>
-          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">CARD #1 · ••4009</text>
-          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">Independent cycle state</text>
+          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">LOCAL STDIO MCP</text>
+          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">npx -y perks-reminder</text>
           <rect x="166" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#60a5fa"/>
-          <text x="238" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#60a5fa">CARD #2 · ••7102</text>
-          <text x="238" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">Nickname + ending digits</text>
+          <text x="238" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#60a5fa">REMOTE OAUTH 2.1</text>
+          <text x="238" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">perks-reminder.com/mcp</text>
         </svg>
-        <h2>Physical-card isolation</h2>
-        <p>Tracks each physical card separately—even when a household holds multiple copies of the same card—using nickname and ending-digit&nbsp;labels.</p>
+        <h2>Local stdio &amp; Remote MCP</h2>
+        <p>Runs privately against local <code>ledger.json</code> or syncs with the EN/中文 web companion over OAuth 2.1 PKCE, sharing 14 deterministic&nbsp;tools.</p>
       </article>
 
       <article class="subpage-feature-card">
         <svg viewBox="0 0 320 76" aria-hidden="true">
           <rect x="0.5" y="0.5" width="319" height="75" rx="6" fill="#0d151d" stroke="#243342"/>
           <rect x="10" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#60a5fa"/>
-          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#60a5fa">STATIC CATALOG</text>
-          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">Validated PR templates</text>
+          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#60a5fa">88 CARDS · 13 ISSUERS</text>
+          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">376 credits · 44 guides</text>
           <rect x="166" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#34d399"/>
-          <text x="238" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">USAGE GUIDES</text>
-          <text x="238" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#94a8bc">Timing + caveats</text>
+          <text x="238" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">SHA-256 RECONCILE</text>
+          <text x="238" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#94a8bc">CSV · PDF · screenshots</text>
         </svg>
-        <h2>Catalog + usage guides</h2>
-        <p>Pairs monthly, quarterly, semiannual, and anniversary reset logic with practical Benefit Usage Guides covering qualification rules and&nbsp;caveats.</p>
+        <h2>88 cards &amp; SHA-256 reconcile</h2>
+        <p>Tracks P1/P2 duplicate cards across 13 issuers, deduplicates pasted statements by SHA-256 fingerprint, and pairs with read-only connectors without bank&nbsp;logins.</p>
       </article>
 
       <article class="subpage-feature-card">
         <svg viewBox="0 0 320 76" aria-hidden="true">
           <rect x="0.5" y="0.5" width="319" height="75" rx="6" fill="#0d151d" stroke="#243342"/>
-          <rect x="10" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#334155"/>
-          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">0 BANK CREDENTIALS</text>
-          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#94a8bc">No third-party custody</text>
-          <rect x="162" y="14" width="148" height="48" rx="4" fill="#131d28" stroke="#334155"/>
-          <text x="236" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#60a5fa">JSON EXPORT</text>
-          <text x="236" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">Full backup &amp; restore</text>
+          <rect x="10" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#f59e0b"/>
+          <text x="82" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#fcd34d">SAFE-BY .ICS ALERTS</text>
+          <text x="82" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">4d default · 7d slow-post</text>
+          <rect x="166" y="14" width="144" height="48" rx="4" fill="#131d28" stroke="#34d399"/>
+          <text x="238" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">SNAPSHOT AUDIT LOG</text>
+          <text x="238" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#eef3f7">1-click undo_audit_entry</text>
         </svg>
-        <h2>No bank login required</h2>
-        <p>Never asks for bank passwords or third-party aggregators. Export or restore your entire card and benefit history as clean JSON at any&nbsp;time.</p>
+        <h2>Safe-by .ics &amp; snapshot undo</h2>
+        <p>Exports RFC 5545 calendar reminders with 4-day and 7-day posting buffers and stores full pre-write snapshots so any mutation reverts in one&nbsp;call.</p>
       </article>
     </section>
+
+    <p class="sp-scope-note">
+      <strong>Registry, privacy &amp; license:</strong> Listed in the Official MCP Registry (<code>io.github.lifan-builds/perks-reminder</code>) and rated <strong>A (#1)</strong> on <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama</a>. Zero bank logins or Plaid credentials. Core engine, CLI, MCP server, and catalog are open source under <code>AGPL-3.0-only</code>; the portable <code>SKILL.md</code> Agent Skill is <code>MIT</code>; the hosted web companion at <a href="https://www.perks-reminder.com/">perks-reminder.com</a> is proprietary.
+    </p>
   </main>
 
   <footer class="site-footer wrap">
     <span><a href="../">← Back to Lifan Builds (clifan.com)</a></span>
     <div class="footer-links">
-      <a href="https://www.perks-reminder.com/">Live Web App ↗</a>
-      <a href="../nitan-podcast/">Nitan Podcast →</a>
-      <a href="../agent-autofill/">Agent Autofill →</a>
       <a href="https://github.com/lifan-builds/perks-reminder">GitHub ↗</a>
+      <a href="https://www.perks-reminder.com/">Web Companion ↗</a>
+      <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A (#1) ↗</a>
+      <a href="https://www.npmjs.com/package/perks-reminder">npm ↗</a>
+      <a href="../agent-autofill/">Agent Autofill →</a>
     </div>
   </footer>
 
   <script>
     (() => {
+      const pills = [...document.querySelectorAll(".sp-install-pill")];
+      const cmdEl = document.getElementById("pr-install-cmd");
+      const copyBtn = document.getElementById("pr-copy-btn");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
+          if (cmdEl) cmdEl.textContent = pill.dataset.cmd || "";
+        });
+      });
+
+      if (copyBtn && cmdEl) {
+        copyBtn.addEventListener("click", async () => {
+          const text = cmdEl.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            ta.remove();
+          }
+          copyBtn.dataset.copied = "true";
+          copyBtn.textContent = "✓ Copied";
+          clearTimeout(copyBtn._t);
+          copyBtn._t = setTimeout(() => {
+            copyBtn.dataset.copied = "false";
+            copyBtn.textContent = "Copy";
+          }, 1600);
+        });
+      }
+
       const MODES = {
-        cycles: {
-          title: "Active Cycle Ledger · Claimed Value vs. Annual Fee",
-          badge: "Net ROI: +$1,145 across 4 physical cards",
-          meta: "No Plaid · User-owned JSON export",
-          html: `<span class="tok-key">CARD (NICKNAME · ENDING)      CYCLE        BENEFIT                    STATUS          CLAIMED</span>\nAmex Platinum (P1 · 4009)     2026-Q4      $50 Saks Semiannual        <span class="tok-warn">● Due in 14d</span>    <span class="tok-num">$0 / $50</span>\nAmex Platinum (P1 · 4009)     2026-11      $20 Digital Entertainment  <span class="tok-ok">✓ Completed</span>     <span class="tok-num">$20 / $20</span>\nCSR (Travel · 8821)           Anniversary  $300 Annual Travel Credit  <span class="tok-ok">✓ Completed</span>     <span class="tok-num">$300 / $300</span>\nHilton Aspire (Resort · 1104) 2026-H2      $200 Hilton Resort Credit  <span class="tok-cmd">◐ Partial</span>       <span class="tok-num">$140 / $200</span>`
+        local: {
+          window: "perks-reminder — ~/.perks-reminder/ledger.json · Local Stdio MCP & CLI",
+          pill: "● 14 tools · 0 bank logins",
+          title: "$ npx -y perks-reminder reconcile amex-dec.csv && perks-reminder status",
+          badge: "SHA-256 dedupe · 4d/7d safe-by · 1-click undo",
+          meta: "Local JSON ledger · Optional Web pull/push sync",
+          html: `<span class="tok-cmd">$ npx -y</span> perks-reminder reconcile amex-dec.csv\n<span class="tok-ok">✓</span> matched: <span class="tok-num">3</span> · applied: <span class="tok-num">3 ($275)</span> · SHA-256 lineFingerprint dedupe (rev 3)\n\n<span class="tok-cmd">$ npx -y</span> perks-reminder status --expiring-days 30\nAmex Platinum   $300 Semi-Annual Hotel Credit   <span class="tok-num">$300 left</span>  safe by Dec 24 <span class="tok-warn">[7d]</span>\nChase Reserve   $250 The Edit Hotel Credit      <span class="tok-num">$250 left</span>  safe by Dec 24 <span class="tok-warn">[7d]</span>\nAmex Platinum   $300 Annual Equinox Credit      <span class="tok-num">$300 left</span>  safe by Dec 27 <span class="tok-ok">[4d]</span>\n\n<span class="tok-cmd">$ npx -y</span> perks-reminder undo --list 2\n<span class="tok-key">aud_b9277a3b</span>  reconcile_statement_lines  Reconciled 3 benefit credits ($275.00)\n<span class="tok-key">aud_32042258</span>  set_benefit_usage          Set $300 Annual Travel Credit to $300`
         },
-        duplicates: {
-          title: "Multi-Player Household View · Duplicate Card Disambiguation",
-          badge: "Independent BenefitStatus per physical card",
-          meta: "Supports P1/P2 + multiple NLL/upgrade copies",
-          html: `<span class="tok-key">PHYSICAL CARD ID   PRODUCT                 LABEL               ANNUAL FEE   CLAIMED YTD   NET OFFSET</span>\ncard_01H9X_p1a     Amex Hilton Aspire      P1 Main · 1104      <span class="tok-num">$550</span>         <span class="tok-num">$790</span>          <span class="tok-ok">+$240</span>\ncard_01H9X_p1b     Amex Hilton Aspire      P1 Upgrade · 6390   <span class="tok-num">$550</span>         <span class="tok-num">$650</span>          <span class="tok-ok">+$100</span>\ncard_01H9X_p2a     Amex Hilton Aspire      P2 Main · 9012      <span class="tok-num">$550</span>         <span class="tok-num">$740</span>          <span class="tok-ok">+$190</span>`
+        remote: {
+          window: "https://www.perks-reminder.com/mcp — Streamable HTTP OAuth 2.1 MCP",
+          pill: "● OAuth 2.1 PKCE · EN / 中文",
+          title: "POST https://www.perks-reminder.com/mcp (Streamable HTTP)",
+          badge: "Zero-install cloud agents + live EN/中文 companion",
+          meta: "OAuth 2.1 auto-discovery · OpenAPI 3.1 fallback",
+          html: `<span class="tok-comment"># Auto-discovered via /.well-known/oauth-protected-resource</span>\n<span class="tok-key">ENDPOINT</span>   https://www.perks-reminder.com/mcp  <span class="tok-ok">● OAuth 2.1 PKCE</span>\n<span class="tok-key">SCOPES</span>     mcp:tools ledger:read ledger:write  (or PAT from /settings/agents)\n<span class="tok-key">INTAKE</span>     ingest_benefit_status -&gt; cards, credits &amp; read-only statement lines\n<span class="tok-key">COMPANION</span>  Live EN / 中文 dashboard with Audit Log, safe-by queue &amp; 1-click undo\n<span class="tok-key">BOUNDARY</span>   Zero bank logins or Plaid; pairs with generic read-only connectors`
         },
-        export: {
-          title: "$ npm run card-template:validate && cat perks-export.json",
-          badge: "Schema-checked catalog + 1-click JSON portability",
-          meta: "src/lib/static-catalog.ts · Open source",
-          html: `{\n  <span class="tok-key">"schemaVersion"</span>: <span class="tok-num">2</span>,\n  <span class="tok-key">"cards"</span>: [{ <span class="tok-key">"templateKey"</span>: <span class="tok-str">"amex-platinum"</span>, <span class="tok-key">"nickname"</span>: <span class="tok-str">"P1"</span>, <span class="tok-key">"endingDigits"</span>: <span class="tok-str">"4009"</span> }],\n  <span class="tok-key">"benefitStatuses"</span>: [{ <span class="tok-key">"benefitKey"</span>: <span class="tok-str">"uber-cash-monthly"</span>, <span class="tok-key">"cycle"</span>: <span class="tok-str">"2026-11"</span>, <span class="tok-key">"state"</span>: <span class="tok-ok">"COMPLETED"</span> }]\n}`
+        tools: {
+          window: "io.github.lifan-builds/perks-reminder — Official MCP Registry · Glama A",
+          pill: "● AGPL-3.0-only + MIT Skill",
+          title: "Shared 14-Tool Contract (@perks-reminder/core) + Portable SKILL.md",
+          badge: "88 U.S. cards · 376 credits · 44 guides · 13 issuers",
+          meta: "RFC 5545 .ics export · MIT SKILL.md",
+          html: `<span class="tok-key">READ</span>       list_catalog · get_benefit_guide · get_wallet_summary · export_expiring_ics\n<span class="tok-key">WRITE</span>      add_cards · update_card · delete_card · set_benefit_usage · set_tracking_mode\n<span class="tok-key">BULK/UNDO</span>  batch_set_benefit_usage · reconcile_statement_lines · ingest_benefit_status\n           manage_custom_benefit · undo_audit_entry <span class="tok-ok">(full pre-write snapshot revert)</span>\n<span class="tok-key">ICS ALARM</span>  <span class="tok-num">4d</span> default / <span class="tok-num">7d</span> slow-posting floor -&gt; RFC 5545 VALARM (9:00 AM)`
         }
       };
+
       const tabs = [...document.querySelectorAll(".subpage-tab")];
       function select(btn, focus) {
         tabs.forEach((t) => {
@@ -217,11 +297,14 @@ Hilton Aspire (Resort · 1104) 2026-H2      $200 Hilton Resort Credit  <span cla
         if (focus) btn.focus();
         const m = MODES[btn.dataset.mode];
         if (!m) return;
+        document.getElementById("pr-window").textContent = m.window;
+        document.getElementById("pr-pill").textContent = m.pill;
         document.getElementById("pr-title").textContent = m.title;
         document.getElementById("pr-badge").textContent = m.badge;
         document.getElementById("pr-meta").textContent = m.meta;
         document.getElementById("pr-pre").innerHTML = m.html;
       }
+
       tabs.forEach((btn, idx) => {
         btn.addEventListener("click", () => select(btn, false));
         btn.addEventListener("keydown", (e) => {

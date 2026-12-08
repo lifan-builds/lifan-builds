@@ -192,31 +192,31 @@ const BUILD_DATA = {
     route: 'clifan.com/perks-reminder/',
     href: 'perks-reminder/',
     art: 'perks-reminder/cover.jpg',
-    repo: 'https://www.perks-reminder.com/',
-    repoLabel: 'Launch perks-reminder.com ↗',
-    summary: 'Free, open-source credit card benefits, welcome bonus, and annual-fee ROI tracker with duplicate physical-card support and zero bank logins.',
-    pillars: ['local'],
+    repo: 'https://github.com/lifan-builds/perks-reminder',
+    repoLabel: 'lifan-builds/perks-reminder ↗',
+    summary: 'Agent-first open-source credit card perks memory (AGPL-3.0-only core + MIT skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools with zero bank logins.',
+    pillars: ['local', 'agents'],
     diagram: `
-      <rect x="6" y="12" width="124" height="44" rx="6" fill="#13202c" stroke="#60a5fa" stroke-width="1.5"/>
-      <text x="68" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="#93c5fd">PHYSICAL CARDS</text>
-      <text x="68" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">Amex #1 · #2 · CSR</text>
-      <path d="M130 34 L176 13 M130 34 L176 34 M130 34 L176 55" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
-      <rect x="176" y="4" width="148" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
-      <text x="250" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#5eead4">Monthly ($15 Uber · $20 Dining)</text>
-      <rect x="176" y="25" width="148" height="18" rx="4" fill="#13202c" stroke="#f59e0b" stroke-width="1.2"/>
-      <text x="250" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#fcd34d">Quarterly / Semi ($50 Saks)</text>
-      <rect x="176" y="46" width="148" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
-      <text x="250" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#5eead4">Annual ($300 Travel Credit)</text>
-      <path d="M324 13 L372 34 M324 34 L372 34 M324 55 L372 34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
-      <rect x="372" y="12" width="142" height="44" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
-      <text x="443" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="#5eead4">NET ROI +$1,145</text>
-      <text x="443" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">0 Bank Logins · JSON</text>`,
+      <rect x="6" y="12" width="122" height="44" rx="6" fill="#13202c" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="67" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="#93c5fd">LOCAL + REMOTE</text>
+      <text x="67" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">Stdio · OAuth 2.1 MCP</text>
+      <path d="M128 34 L168 13 M128 34 L168 34 M128 34 L168 55" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
+      <rect x="168" y="4" width="164" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
+      <text x="250" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#5eead4">88 Cards · 376 Credits · 44 Guides</text>
+      <rect x="168" y="25" width="164" height="18" rx="4" fill="#13202c" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="250" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#fcd34d">SHA-256 Reconcile · 4d/7d .ics</text>
+      <rect x="168" y="46" width="164" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
+      <text x="250" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#5eead4">1-Click Undo · EN/中文 Web</text>
+      <path d="M332 13 L374 34 M332 34 L374 34 M332 55 L374 34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
+      <rect x="374" y="12" width="140" height="44" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
+      <text x="444" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="#5eead4">14 MCP TOOLS</text>
+      <text x="444" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">Glama A (#1) · 0 Logins</text>`,
     metrics: [
-      { val: '18★ GitHub', lbl: 'Open source' },
-      { val: '0 logins', lbl: 'No Plaid or bank auth' },
-      { val: 'JSON export', lbl: 'Portable user data' }
+      { val: '88 cards', lbl: '376 credits · 13 issuers' },
+      { val: '14 tools', lbl: 'Local + OAuth 2.1 MCP' },
+      { val: 'Glama A', lbl: '#1 rated · 0 bank logins' }
     ],
-    trace: `<span class="tok-comment"># Physical-card benefit cycle &amp; net annual-fee ROI check</span>\n<span class="tok-cmd">$ npm run</span> card-template:validate\n✓ 4 physical cards tracked · Net ROI +$1,145 · JSON backup exported`
+    trace: `<span class="tok-comment"># Local stdio MCP / CLI · SHA-256 reconcile + 1-click undo</span>\n<span class="tok-cmd">$ npx -y</span> perks-reminder status --expiring-days 30\n✓ 88 cards · 376 credits · 4d/7d safe-by .ics · audit snapshot saved`
   },
   brief: {
     name: 'AI Builder Brief',
@@ -694,6 +694,7 @@ const COVER_TICKER_DATA = {
       ['faster-mac-use/', 'Faster Mac Use'],
       ['agent-autofill/', 'Agent Autofill'],
       ['quotaswitch/', 'QuotaSwitch'],
+      ['perks-reminder/', 'Perks Reminder'],
       ['castforge/', 'CastForge']
     ]
   },
