@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-07T08:00:00Z</updated>
+  <updated>2026-12-08T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-08): Google DeepMind launches Nano Banana 3… · vLLM v0.35.0 ships 1,709 commits: Python 3.14, CUDA…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-08.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-08.html</id>
+    <updated>2026-12-08T08:00:00Z</updated>
+    <summary>Model interfaces get granular while agent scaffolding shrinks: DeepMind ships layered Nano Banana 3 and strips 90% of its harness, alongside ast-grep migration gates…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-07): Cohere ships Apache-2.0 Transcribe 2 (2B) and… · Hugging Face publishes Harness Adapters for All,…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-07.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-10-31.html</id>
     <updated>2026-10-31T08:00:00Z</updated>
     <summary>The strongest developments concern what happens between model calls · training-data screening, patch delivery, persistent work, recovery and permissions · rather than another frontier-model launch.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-30): Cursor confirms malicious Claude Code extension… · PostHog shows how shared agent state can invalidate…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-30.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-30.html</id>
-    <updated>2026-10-30T08:00:00Z</updated>
-    <summary>A confirmed coding-extension compromise makes software provenance urgent, while unusually concrete evaluation and memory analyses explain how capable agents can still produce misleading results.</summary>
   </entry>
 </feed>
