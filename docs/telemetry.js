@@ -37,7 +37,34 @@
     postPayload(activeIdx, body);
   };
 
+  const detectInstallMethod = (btn) => {
+    const scope = btn.closest('pre, .code-block, .install-box, .cmd-box, section, div');
+    const txt = `${btn.getAttribute('data-copy') || ''} ${btn.getAttribute('aria-label') || ''} ${scope?.textContent || ''}`.toLowerCase();
+    if (txt.includes('uvx ') || txt.includes('uv tool')) return 'uvx';
+    if (txt.includes('npx ') || txt.includes('npm i')) return 'npx';
+    if (txt.includes('pip install')) return 'pip';
+    if (txt.includes('brew install')) return 'brew';
+    if (txt.includes('mcp') || txt.includes('claude mcp')) return 'mcp';
+    if (txt.includes('curl ') || txt.includes('irm ')) return 'script';
+    return 'command';
+  };
+
+  const LIVE_APP_HOSTS = new Set([
+    'poe2brain.clifan.com',
+    'cn.poe2brain.clifan.com',
+    'www.perks-reminder.com',
+    'perks-reminder.com',
+    'close-snow.clifan.com',
+    'clearcut.clifan.com',
+    'freshpowder.clifan.com',
+    'bigring.clifan.com',
+    'benchdrop.clifan.com',
+  ]);
+
   window.clifanTrack = send;
+  if (!window.umami || typeof window.umami.track !== 'function') {
+    window.umami = { track: send };
+  }
   send('pageview');
 
   document.addEventListener('click', (e) => {
@@ -47,7 +74,19 @@
       const href = el.getAttribute('href') || '';
       if (href.includes('github.com/lifan-builds')) {
         send('github_outbound', { href: href.slice(0, 120), path: location.pathname });
+        return;
       }
+      try {
+        const parsed = new URL(href, location.origin);
+        const h = parsed.hostname.toLowerCase();
+        if (h === 'pypi.org' || h === 'www.npmjs.com' || h === 'npmjs.com' || h === 'glama.ai' || h.endsWith('clawhub.ai')) {
+          send('registry_outbound', { registry: h, path: location.pathname });
+        } else if (h.includes('youtube.com') || h === 'youtu.be' || h.includes('bilibili.com')) {
+          send('video_outbound', { platform: h.includes('bilibili') ? 'bilibili' : 'youtube', path: location.pathname });
+        } else if (LIVE_APP_HOSTS.has(h)) {
+          send('live_demo_outbound', { target: h, path: location.pathname });
+        }
+      } catch {}
       return;
     }
     if (el.hasAttribute('data-lang-btn')) {
@@ -63,7 +102,7 @@
       const idCls = `${el.id || ''} ${el.className || ''} ${el.getAttribute('aria-label') || ''}`.toLowerCase();
       const txt = (el.innerText || '').trim().toLowerCase();
       if (idCls.includes('copy') || txt === 'copy' || txt.startsWith('copy ')) {
-        send('copy_install', { path: location.pathname });
+        send('copy_install', { path: location.pathname, method: detectInstallMethod(el) });
       }
     }
   }, { capture: true, passive: true });
