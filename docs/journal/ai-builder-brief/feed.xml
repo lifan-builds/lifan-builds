@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-08T08:00:00Z</updated>
+  <updated>2026-12-09T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-09): OpenRouter&#x27;s State of AI, 2026 maps 3.13Q tokens:… · GitHub ships Copilot Fusion GA: cache-aware routing…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-09.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-09.html</id>
+    <updated>2026-12-09T08:00:00Z</updated>
+    <summary>Agents now drive 79% of OpenRouter tokens, pushing builders toward cache-stable routing (Copilot Fusion), leaner harnesses (claude.dev), Lean-checked Rust (Anneal), open weight-space models (Theta)…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-08): Google DeepMind launches Nano Banana 3… · vLLM v0.35.0 ships 1,709 commits: Python 3.14, CUDA…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-08.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-01.html</id>
     <updated>2026-11-01T08:00:00Z</updated>
     <summary>The strongest new material explains how agent systems fail, recover and earn trust; seven stories qualify, with no padding from stale releases or yesterday’s…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-10-31): Anthropic’s automated researchers find harmful… · Epoch’s Firefox experiments expose the cost of…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-10-31.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-10-31.html</id>
-    <updated>2026-10-31T08:00:00Z</updated>
-    <summary>The strongest developments concern what happens between model calls · training-data screening, patch delivery, persistent work, recovery and permissions · rather than another frontier-model launch.</summary>
   </entry>
 </feed>

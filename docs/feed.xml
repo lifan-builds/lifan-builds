@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-08T08:00:00Z</updated>
+  <updated>2026-12-09T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-09): OpenRouter&#x27;s State of AI, 2026 maps 3.13Q tokens:… · GitHub ships Copilot Fusion GA: cache-aware routing…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-09.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-09.html</id>
+    <updated>2026-12-09T08:00:00Z</updated>
+    <summary>Agents now drive 79% of OpenRouter tokens, pushing builders toward cache-stable routing (Copilot Fusion), leaner harnesses (claude.dev), Lean-checked Rust (Anneal), open weight-space models (Theta)…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-08): Google DeepMind launches Nano Banana 3… · vLLM v0.35.0 ships 1,709 commits: Python 3.14, CUDA…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-08.html" rel="alternate" type="text/html"/>
@@ -163,13 +170,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-19.html</id>
     <updated>2026-11-19T08:00:00Z</updated>
     <summary>Frontier releases shift toward throughput and unit economics as Google ships Gemini 4 Neon at 127 tok/s, Microsoft prices MAI Code 2 at $0.50/$2.50…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-18): Harvard empirical study finds AI coding agents… · Reverse engineering Windows 11 reveals ETW…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-18.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-18.html</id>
-    <updated>2026-11-18T08:00:00Z</updated>
-    <summary>Builder attention pivots from raw foundation model releases toward execution boundaries, as empirical studies expose code review bottlenecks, diagnostic agent telemetry, and the steep…</summary>
   </entry>
   <entry>
     <title>The only viable way I’ve found to use my Codex quota</title>
