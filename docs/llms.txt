@@ -1,0 +1,26 @@
+# clifan.com — Lifan Builds
+
+> Independent developer portfolio, open-source macOS/AI/consumer tools, and source-linked daily AI Builder Briefs by lifan-builds (https://github.com/lifan-builds).
+
+## Active Projects
+- [Faster Mac Use (fmu)](https://clifan.com/faster-mac-use/): Background-first, multi-cursor browser and native macOS computer-use engine for AI agents (repo: https://github.com/lifan-builds/faster-mac-use)
+- [poe2brain](https://poe2brain.clifan.com/): Agent-native Path of Exile 2 (0.5.5) intelligence engine & live web workbench: headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, crafting EV & 2AM filters (45 CLI+MCP tools, GPL-3.0) (repo: https://github.com/lifan-builds/poe2brain)
+- [EchoFrame](https://clifan.com/echoframe/): Turn an Amazon Echo Show (Vega OS or Fire OS) into an ad-free, zero-crop AI-curated iPhone ambient photo frame (repo: https://github.com/lifan-builds/echoframe)
+- [QuotaSwitch](https://clifan.com/quotaswitch/): Unified quota-driven multi-account switcher, 30s rotator, and local :18455/v1 gateway for Antigravity and Codex (repo: https://github.com/lifan-builds/quotaswitch)
+- [Clearcut & FreshPowder](https://clifan.com/clearcut/): Multi-catalog specialist deal engine powering FreshPowder, Big Ring, and Bench Drop (live: https://freshpowder.clifan.com/; repo: https://github.com/lifan-builds/clearcut)
+- [Perks Reminder](https://clifan.com/perks-reminder/): Open-source credit card perks memory for AI agents — MCP server, CLI, canonical 88-card catalog, and Agent Skill (zero bank logins). (live: https://www.perks-reminder.com; repo: https://github.com/lifan-builds/perks-reminder)
+- [Agent Autofill](https://clifan.com/agent-autofill/): Local-first personal vault and MCP broker for AI agents on macOS with origin-bound credential handoff (repo: https://github.com/lifan-builds/agent-autofill)
+- [CloseSnow](https://clifan.com/close-snow/):  (live: https://close-snow.clifan.com/; repo: private)
+- [Foliofen CLI](https://clifan.com/foliofen-cli/): Foliofen CLI (@lifan-builds/foliofen-cli): export patient-owned Epic MyChart records locally as Markdown or JSONL (repo: https://github.com/lifan-builds/foliofen-cli)
+- [AI Builder Brief](https://clifan.com/ai-builder-brief/): Evidence-gated daily AI developments and audio briefings for builders, powered by CastForge (repo: https://github.com/lifan-builds/ai-builder-brief)
+
+## Journal & Feeds
+- [Journal & Notes](https://clifan.com/journal/): Engineering notes, postmortems, and 83 daily AI Builder Briefs.
+- [Latest AI Builder Brief (2026-12-09)](https://clifan.com/journal/ai-builder-brief/2026-12-09.html)
+- [Atom Feed](https://clifan.com/feed.xml)
+- [Sitemap](https://clifan.com/sitemap.xml)
+
+## Public Profiles
+- GitHub: https://github.com/lifan-builds
+- X: https://x.com/LifanBuilds
+- YouTube: https://www.youtube.com/@WindMoonLab

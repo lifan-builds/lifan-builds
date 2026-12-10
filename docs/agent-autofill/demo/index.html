@@ -513,6 +513,7 @@
       <nav class="toplinks" aria-label="Walkthrough navigation">
         <a href="../">← Product overview</a>
         <a href="https://github.com/lifan-builds/agent-autofill/blob/main/docs/getting-started.md">Docs ↗</a>
+        <a href="https://github.com/lifan-builds/agent-autofill" target="_blank" rel="noopener noreferrer" aria-label="Star Agent Autofill on GitHub">★ Star</a>
         <span class="platform">Synthetic walkthrough · offline</span>
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" title="Toggle theme (T)">
           <span data-theme-label>Light</span>
@@ -1047,6 +1048,16 @@ await mcp.callTool("grant.revoke", {
           }, 1600);
           await writeClipboardText(rawText);
         });
+      }
+
+      const initialStepParam = Number(new URLSearchParams(window.location.search).get("step"));
+      if (Number.isInteger(initialStepParam) && initialStepParam >= 1 && initialStepParam <= 6) {
+        const idx = initialStepParam - 1;
+        state.step = idx;
+        state.maxVisited = idx;
+        if (idx >= 3) state.approved = true;
+        if (idx >= 4) { state.missingChoice = "once"; state.delivered = true; }
+        if (idx >= 5) state.revoked = true;
       }
 
       render();
