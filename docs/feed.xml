@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-09T08:00:00Z</updated>
+  <updated>2026-12-10T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-10): UK AISI: Moonshot AI&#x27;s open-weight Kimi K3.1 Pro… · Google opens Google AI Ultra 30-day pilot to seven…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-10.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-10.html</id>
+    <updated>2026-12-10T08:00:00Z</updated>
+    <summary>Open-weight cyber parity (Kimi K3.1 Pro) raises urgency for code-enforced audit harnesses (Cloudflare), while portable subscriptions (Google AI Ultra), async tool loops, and multi-agent…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-09): OpenRouter&#x27;s State of AI, 2026 maps 3.13Q tokens:… · GitHub ships Copilot Fusion GA: cache-aware routing…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-09.html" rel="alternate" type="text/html"/>
@@ -163,13 +170,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-20.html</id>
     <updated>2026-11-20T08:00:00Z</updated>
     <summary>API platforms add stateful cost controls as Google ships Gemini Tool Retrieval and opens genie-4 to developers, OpenAI introduces gpt-live-1.1 with $0.02/min WebRTC Standby…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-19): Google DeepMind ships Gemini 4 Neon with faster… · Microsoft launches MAI Code 2 and Flash with…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-19.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-19.html</id>
-    <updated>2026-11-19T08:00:00Z</updated>
-    <summary>Frontier releases shift toward throughput and unit economics as Google ships Gemini 4 Neon at 127 tok/s, Microsoft prices MAI Code 2 at $0.50/$2.50…</summary>
   </entry>
   <entry>
     <title>The only viable way I’ve found to use my Codex quota</title>

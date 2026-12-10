@@ -15,8 +15,8 @@
 - [AI Builder Brief](https://clifan.com/ai-builder-brief/): Evidence-gated daily AI developments and audio briefings for builders, powered by CastForge (repo: https://github.com/lifan-builds/ai-builder-brief)
 
 ## Journal & Feeds
-- [Journal & Notes](https://clifan.com/journal/): Engineering notes, postmortems, and 83 daily AI Builder Briefs.
-- [Latest AI Builder Brief (2026-12-09)](https://clifan.com/journal/ai-builder-brief/2026-12-09.html)
+- [Journal & Notes](https://clifan.com/journal/): Engineering notes, postmortems, and 84 daily AI Builder Briefs.
+- [Latest AI Builder Brief (2026-12-10)](https://clifan.com/journal/ai-builder-brief/2026-12-10.html)
 - [Atom Feed](https://clifan.com/feed.xml)
 - [Sitemap](https://clifan.com/sitemap.xml)
 

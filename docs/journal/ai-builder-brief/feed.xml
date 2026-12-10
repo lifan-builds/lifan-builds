@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-09T08:00:00Z</updated>
+  <updated>2026-12-10T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-10): UK AISI: Moonshot AI&#x27;s open-weight Kimi K3.1 Pro… · Google opens Google AI Ultra 30-day pilot to seven…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-10.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-10.html</id>
+    <updated>2026-12-10T08:00:00Z</updated>
+    <summary>Open-weight cyber parity (Kimi K3.1 Pro) raises urgency for code-enforced audit harnesses (Cloudflare), while portable subscriptions (Google AI Ultra), async tool loops, and multi-agent…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-09): OpenRouter&#x27;s State of AI, 2026 maps 3.13Q tokens:… · GitHub ships Copilot Fusion GA: cache-aware routing…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-09.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-02.html</id>
     <updated>2026-11-02T08:00:00Z</updated>
     <summary>Better measurement beats bigger claims today: eight stories qualify, led by an experiment exposing what short-answer benchmarks miss, alongside LongCat’s delivered API upgrade and…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-01): Jepsen finds 96 ParticleDB failures and challenges… · DeepSeek opens a proactive-agent prototype that…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-01.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-01.html</id>
-    <updated>2026-11-01T08:00:00Z</updated>
-    <summary>The strongest new material explains how agent systems fail, recover and earn trust; seven stories qualify, with no padding from stale releases or yesterday’s…</summary>
   </entry>
 </feed>
