@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-10T08:00:00Z</updated>
+  <updated>2026-12-11T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-11): Trail of Bits &amp; OpenAI disclose unpatched RCE and… · GitLab 19.2+ injects hidden gl-hidden AI agent…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-11.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-11.html</id>
+    <updated>2026-12-11T08:00:00Z</updated>
+    <summary>Unpatched orjson flaws and GitLab&#x27;s hidden prompt injection expose supply-chain and agent-trust gaps, while specialized open weights (Infire, ZAYA1.5, Gavel-1, Unsloth GGUF) push fast…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-10): UK AISI: Moonshot AI&#x27;s open-weight Kimi K3.1 Pro… · Google opens Google AI Ultra 30-day pilot to seven…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-10.html" rel="alternate" type="text/html"/>
@@ -163,13 +170,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-21.html</id>
     <updated>2026-11-21T08:00:00Z</updated>
     <summary>Local looped transformers and supply-chain security collide with machine-checked frontier math: Thinking Machines open-sources 26.4B Inkling 2 Mini for 32 GB laptops, Dragos plants…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-20): Google adds on-demand Tool Retrieval to the Gemini… · OpenAI launches GPT-Live-1.1 API with $0.02/minute…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-20.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-20.html</id>
-    <updated>2026-11-20T08:00:00Z</updated>
-    <summary>API platforms add stateful cost controls as Google ships Gemini Tool Retrieval and opens genie-4 to developers, OpenAI introduces gpt-live-1.1 with $0.02/min WebRTC Standby…</summary>
   </entry>
   <entry>
     <title>The only viable way I’ve found to use my Codex quota</title>

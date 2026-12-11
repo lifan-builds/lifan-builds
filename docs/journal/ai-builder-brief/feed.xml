@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-10T08:00:00Z</updated>
+  <updated>2026-12-11T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-11): Trail of Bits &amp; OpenAI disclose unpatched RCE and… · GitLab 19.2+ injects hidden gl-hidden AI agent…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-11.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-11.html</id>
+    <updated>2026-12-11T08:00:00Z</updated>
+    <summary>Unpatched orjson flaws and GitLab&#x27;s hidden prompt injection expose supply-chain and agent-trust gaps, while specialized open weights (Infire, ZAYA1.5, Gavel-1, Unsloth GGUF) push fast…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-10): UK AISI: Moonshot AI&#x27;s open-weight Kimi K3.1 Pro… · Google opens Google AI Ultra 30-day pilot to seven…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-10.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-03.html</id>
     <updated>2026-11-03T08:00:00Z</updated>
     <summary>The most consequential work explains how to inspect, orchestrate and constrain AI systems, while Anthropic’s filing exposes the cost and uncertainty behind rapid capability…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-02): Bifocal tests expose long-reasoning failures hidden… · Meituan delivers LongCat-2.5 API access while…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-02.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-02.html</id>
-    <updated>2026-11-02T08:00:00Z</updated>
-    <summary>Better measurement beats bigger claims today: eight stories qualify, led by an experiment exposing what short-answer benchmarks miss, alongside LongCat’s delivered API upgrade and…</summary>
   </entry>
 </feed>
