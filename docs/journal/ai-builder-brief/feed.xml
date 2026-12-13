@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-11T08:00:00Z</updated>
+  <updated>2026-12-13T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-13): OpenAI ships GPT-6.3 Astra with visual/audio… · OpenAI adds 12 number-theory preprints; MIT&#x27;s…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-13.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-13.html</id>
+    <updated>2026-12-13T08:00:00Z</updated>
+    <summary>OpenAI drops GPT-6.3 Astra and Lean-verified number-theory proofs as builders confront rigged agent search, actively exploited Vite dev servers, and review-bottleneck harnesses.</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-11): Trail of Bits &amp; OpenAI disclose unpatched RCE and… · GitLab 19.2+ injects hidden gl-hidden AI agent…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-11.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-04.html</id>
     <updated>2026-11-04T08:00:00Z</updated>
     <summary>The strongest developments expose what conventional model tests miss, while new app integrations, API migrations and local votes change the practical boundaries for building…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-03): MIT researchers edit Qwen’s weights to remove loops… · OpenAI explains how Pando removes Git bottlenecks…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-03.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-03.html</id>
-    <updated>2026-11-03T08:00:00Z</updated>
-    <summary>The most consequential work explains how to inspect, orchestrate and constrain AI systems, while Anthropic’s filing exposes the cost and uncertainty behind rapid capability…</summary>
   </entry>
 </feed>

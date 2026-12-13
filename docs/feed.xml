@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-11T08:00:00Z</updated>
+  <updated>2026-12-13T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-13): OpenAI ships GPT-6.3 Astra with visual/audio… · OpenAI adds 12 number-theory preprints; MIT&#x27;s…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-13.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-13.html</id>
+    <updated>2026-12-13T08:00:00Z</updated>
+    <summary>OpenAI drops GPT-6.3 Astra and Lean-verified number-theory proofs as builders confront rigged agent search, actively exploited Vite dev servers, and review-bottleneck harnesses.</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-11): Trail of Bits &amp; OpenAI disclose unpatched RCE and… · GitLab 19.2+ injects hidden gl-hidden AI agent…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-11.html" rel="alternate" type="text/html"/>
@@ -163,13 +170,6 @@
     <id>https://clifan.com/journal/#echoframe-juno-ads</id>
     <updated>2026-11-21T18:00:00Z</updated>
     <summary>You put an Echo Show in the kitchen for timers and family photos, and half the day it’s pitching dish sponges while cropping vertical iPhone shots right across people’s foreheads. Meanwhile 5,000+ photos sit unseen on your phone because nobody keeps up with hand-sorting albums every month.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-21): Thinking Machines Lab open-sources Inkling 2 Mini… · Dragos canary-token audit uncovers three AI…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-21.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-21.html</id>
-    <updated>2026-11-21T08:00:00Z</updated>
-    <summary>Local looped transformers and supply-chain security collide with machine-checked frontier math: Thinking Machines open-sources 26.4B Inkling 2 Mini for 32 GB laptops, Dragos plants…</summary>
   </entry>
   <entry>
     <title>The only viable way I’ve found to use my Codex quota</title>
