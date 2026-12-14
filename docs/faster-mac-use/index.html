@@ -306,21 +306,102 @@
               Run <code>fmu doctor</code> to check permissions. Native controls need Accessibility access.
             </p>
           </div>
-          <div class="tab-group" role="tablist" aria-label="Select MCP client or CLI example">
-            <button type="button" class="config-tab" id="tab-config-mcp" role="tab" aria-selected="true" aria-controls="config-panel" tabindex="0" data-config="mcp">MCP</button>
-            <button type="button" class="config-tab" id="tab-config-skills" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="skills">Skills</button>
-            <button type="button" class="config-tab" id="tab-config-cli" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="cli">CLI</button>
+          <div class="tab-group" role="tablist" aria-label="Setup destination">
+            <button type="button" class="config-tab" id="tab-config-claude" role="tab" aria-selected="true" aria-controls="config-claude" tabindex="0">Claude Code</button>
+            <button type="button" class="config-tab" id="tab-config-cursor" role="tab" aria-selected="false" aria-controls="config-cursor" tabindex="-1">Cursor</button>
+            <button type="button" class="config-tab" id="tab-config-codex" role="tab" aria-selected="false" aria-controls="config-codex" tabindex="-1">Codex</button>
+            <button type="button" class="config-tab" id="tab-config-skills" role="tab" aria-selected="false" aria-controls="config-skills" tabindex="-1">Skills</button>
+            <button type="button" class="config-tab" id="tab-config-cli" role="tab" aria-selected="false" aria-controls="config-cli" tabindex="-1">CLI</button>
           </div>
         </div>
 
-        <div class="config-box" id="config-panel" role="tabpanel" aria-labelledby="tab-config-mcp">
+        <div class="config-box" id="config-claude" role="tabpanel" aria-labelledby="tab-config-claude">
           <div class="code-toolbar">
-            <span id="config-label">Claude Code or Cursor</span>
-            <button type="button" class="copy-btn" data-copy-target="config-code">
-              <span class="copy-label">Copy snippet</span>
+            <span id="snippet-claude-label">Claude Code MCP · Terminal</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-claude" aria-describedby="snippet-claude-label">
+              <span class="copy-label">Copy command</span>
             </button>
           </div>
-          <pre class="trace-code" id="config-code"></pre>
+          <pre class="trace-code" id="snippet-claude">claude mcp add faster-mac-use -- uvx faster-mac-use mcp</pre>
+        </div>
+        <div class="config-box" id="config-cursor" role="tabpanel" aria-labelledby="tab-config-cursor" hidden>
+          <div class="code-toolbar">
+            <span id="snippet-cursor-label">Cursor · .cursor/mcp.json</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cursor" aria-describedby="snippet-cursor-label">
+              <span class="copy-label">Copy JSON</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cursor">{
+  "mcpServers": {
+    "faster-mac-use": {
+      "command": "uvx",
+      "args": ["faster-mac-use", "mcp"]
+    }
+  }
+}</pre>
+          <p class="config-note">Existing file? Merge the entry into <code>mcpServers</code> to keep your other servers.</p>
+        </div>
+        <div class="config-box" id="config-codex" role="tabpanel" aria-labelledby="tab-config-codex" hidden>
+          <div class="code-toolbar">
+            <span id="snippet-codex-label">Codex MCP · Terminal</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-codex" aria-describedby="snippet-codex-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-codex">codex mcp add faster-mac-use -- uvx faster-mac-use mcp</pre>
+        </div>
+        <div class="config-box" id="config-skills" role="tabpanel" aria-labelledby="tab-config-skills" hidden>
+          <div class="code-toolbar">
+            <span id="snippet-skills-label">Install agent skills · Terminal</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-skills" aria-describedby="snippet-skills-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-skills">npx skills add lifan-builds/faster-mac-use</pre>
+        </div>
+        <div class="config-box" id="config-cli" role="tabpanel" aria-labelledby="tab-config-cli" hidden>
+          <div class="code-toolbar">
+            <span id="snippet-cli-1-label">Check setup with npx</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-1" aria-describedby="snippet-cli-1-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-1">npx -y faster-mac-use doctor</pre>
+          <div class="code-toolbar">
+            <span id="snippet-cli-2-label">Check installed FMU</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-2" aria-describedby="snippet-cli-2-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-2">fmu doctor</pre>
+          <div class="code-toolbar">
+            <span id="snippet-cli-3-label">Read Hacker News</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-3" aria-describedby="snippet-cli-3-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-3">fmu opencli hackernews top --limit 5</pre>
+          <div class="code-toolbar">
+            <span id="snippet-cli-4-label">Discover Linux.do reads</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-4" aria-describedby="snippet-cli-4-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-4">fmu headlessify probe https://linux.do/latest.json</pre>
+          <div class="code-toolbar">
+            <span id="snippet-cli-5-label">Read Linux.do after discovery</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-5" aria-describedby="snippet-cli-5-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-5">fmu site linux-do latest --limit 5</pre>
+          <div class="code-toolbar">
+            <span id="snippet-cli-6-label">Use Calculator</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-cli-6" aria-describedby="snippet-cli-6-label">
+              <span class="copy-label">Copy command</span>
+            </button>
+          </div>
+          <pre class="trace-code" id="snippet-cli-6">fmu app Calculator click 7 Multiply 6 Equals</pre>
         </div>
         <p id="hero-agent-prompt">Install Faster Mac Use with <code>brew install lifan-builds/tap/fmu</code>, check permissions with <code>fmu doctor</code> and connect the MCP server with <code>uvx faster-mac-use mcp</code>.</p>
         <button type="button" class="copy-btn" data-copy-target="hero-agent-prompt">
@@ -341,6 +422,13 @@
       </div>
     </footer>
   </div>
+
+  <dialog id="manual-copy" aria-labelledby="manual-title" aria-describedby="manual-hint">
+    <h2 id="manual-title">Copy manually</h2>
+    <p id="manual-hint">Automatic copy failed. Press ⌘C or choose Copy from the selection menu.</p>
+    <textarea readonly autofocus aria-label="Text to copy" aria-describedby="manual-hint" rows="7"></textarea>
+    <form method="dialog"><button type="submit" class="copy-btn">Close</button></form>
+  </dialog>
 
   <script>
     const WORKLOADS = {
@@ -855,46 +943,6 @@ let ocr = await app.ocr();`,
       }
     };
 
-    const CONFIG_SNIPPETS = {
-      mcp: {
-        label: "Claude Code or Cursor",
-        code: `# Claude Code (1 line)
-claude mcp add faster-mac-use -- uvx faster-mac-use mcp
-
-# Or add to .cursor/mcp.json / mcp_config.json:
-{
-  "mcpServers": {
-    "faster-mac-use": {
-      "command": "uvx",
-      "args": ["faster-mac-use", "mcp"]
-    }
-  }
-}`
-      },
-      skills: {
-        label: "4 MIT Agent Skills (skills.sh) + Codex CLI",
-        code: `# Install all 4 MIT skills (browser-routing, mac-background-use, website-to-cli, zero-token-web-qa)
-npx skills add lifan-builds/faster-mac-use
-
-# Codex CLI MCP registration
-codex mcp add faster-mac-use -- uvx faster-mac-use mcp
-
-# Or thin MIT npx launcher (delegates to fmu / uvx)
-npx -y faster-mac-use doctor`
-      },
-      cli: {
-        label: "3 Real-World CLI Recipes (Zero Mock Fixtures)",
-        code: `# 1. Run 171+ popular sites (HN, Bilibili, Reddit, XHS, V2EX) — 0 extra daemons
-fmu opencli hackernews top --limit 5
-
-# 2. Graduate any repeated URL into a 0-tab, ~300 ms CLI adapter
-fmu headlessify probe https://linux.do/latest.json && fmu site linux-do latest --limit 5
-
-# 3. Drive native macOS apps + verify Chrome MV3 & AX at 0.0 px cursor drift
-fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
-      }
-    };
-
     const MODEL_PRICES = { sonnet: 3.0, opus: 15.0, gpt5: 2.5 };
 
     let activeRaceKey = "web-10op";
@@ -917,34 +965,60 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       } catch {}
     }
 
-    async function writeClipboardText(text) {
-      if (navigator.clipboard?.writeText) {
-        try { await navigator.clipboard.writeText(text); return true; } catch {}
-      }
+    const manualCopy = document.getElementById("manual-copy");
+
+    function fallbackCopy(text) {
       const area = document.createElement("textarea");
       area.value = text;
-      area.setAttribute("readonly", "");
+      area.readOnly = true;
       area.style.position = "fixed";
       area.style.opacity = "0";
       document.body.append(area);
       area.select();
-      let ok = false;
-      try { ok = document.execCommand("copy"); } catch {}
-      area.remove();
-      return ok;
+      try {
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      } finally {
+        area.remove();
+      }
     }
 
-    function flashButton(btn, label) {
-      const span = btn.querySelector(".copy-label") || btn;
-      const prev = btn.dataset.origLabel || span.textContent;
-      btn.dataset.origLabel = prev;
-      btn.classList.add("is-copied");
-      span.textContent = label || "Copied!";
-      clearTimeout(btn._t);
-      btn._t = setTimeout(() => {
-        btn.classList.remove("is-copied");
-        span.textContent = prev;
-      }, 1400);
+    let currentCopy;
+    function clearCopyFeedback() {
+      if (!currentCopy) return;
+      const { button, label, original, timer } = currentCopy;
+      clearTimeout(timer);
+      button.classList.remove("is-copied");
+      label.textContent = original;
+      currentCopy = null;
+    }
+
+    async function copyText(button, text) {
+      clearCopyFeedback();
+      const label = button.querySelector(".copy-label");
+      const request = { button, label, original: label.textContent };
+      currentCopy = request;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        if (currentCopy !== request) return;
+        const copied = fallbackCopy(text);
+        button.focus({ preventScroll: true });
+        if (!copied) {
+          clearCopyFeedback();
+          const field = manualCopy.querySelector("textarea");
+          field.value = text;
+          manualCopy.showModal();
+          field.select();
+          return;
+        }
+      }
+
+      if (currentCopy !== request) return;
+      button.classList.add("is-copied");
+      label.textContent = "Copied!";
+      request.timer = setTimeout(clearCopyFeedback, 1400);
     }
 
     function renderBenchmarks(key) {
@@ -1096,21 +1170,10 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       detail.querySelector("#sd-cmd").textContent = entry.cmd;
       detail.querySelector("#sd-out").textContent = entry.output;
 
-      detail.querySelector("#sd-copy-cmd").addEventListener("click", async (e) => {
-        const button = e.currentTarget;
-        await writeClipboardText(entry.cmd);
-        flashButton(button, "Copied!");
-      });
-      detail.querySelector("#sd-copy-prompt").addEventListener("click", async (e) => {
-        const button = e.currentTarget;
-        await writeClipboardText(agentPrompt);
-        flashButton(button, "Prompt Copied!");
-      });
-      detail.querySelector("#sd-copy-link").addEventListener("click", async (e) => {
-        const button = e.currentTarget;
-        await writeClipboardText(deepUrl);
-        flashButton(button, "Link Copied!");
-      });
+      for (const [id, text] of [["sd-copy-cmd", entry.cmd], ["sd-copy-prompt", agentPrompt], ["sd-copy-link", deepUrl]]) {
+        const button = document.getElementById(id);
+        button.addEventListener("click", () => copyText(button, text));
+      }
     }
 
     const pageSize = 8;
@@ -1157,7 +1220,6 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       document.getElementById("trace-label").textContent = trace.label;
       document.getElementById("trace-guard").textContent = trace.guard;
       const codeEl = document.getElementById("trace-code");
-      codeEl.dataset.rawCode = trace.code;
       codeEl.textContent = trace.code;
       document.getElementById("trace-metrics").textContent = trace.metrics;
       document.getElementById("trace-saving").textContent = trace.saving;
@@ -1191,6 +1253,7 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
           next.click();
         });
         btn.addEventListener("click", () => {
+          clearCopyFeedback();
           btns.forEach((b) => {
             const on = b === btn;
             b.setAttribute("aria-selected", String(on));
@@ -1207,6 +1270,7 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     const installBtns = Array.from(document.querySelectorAll(".install-tab"));
     installBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
+        clearCopyFeedback();
         installBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         document.getElementById("hero-cmd").textContent = btn.dataset.cmd || "";
       });
@@ -1240,20 +1304,16 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     document.getElementById("slider-ops").addEventListener("input", renderCalculator);
     document.getElementById("slider-steps").addEventListener("input", renderCalculator);
 
-    document.getElementById("copy-race-link").addEventListener("click", async (e) => {
-      const button = e.currentTarget;
+    document.getElementById("copy-race-link").addEventListener("click", (e) => {
       const ops = document.getElementById("slider-ops").value;
       const url = `${location.origin}${location.pathname}?race=${encodeURIComponent(activeRaceKey)}&ops=${ops}&model=${activeModel}#race`;
-      await writeClipboardText(url);
-      flashButton(button, "Deep Link Copied!");
+      copyText(e.currentTarget, url);
     });
-    document.getElementById("copy-race-embed").addEventListener("click", async (e) => {
-      const button = e.currentTarget;
+    document.getElementById("copy-race-embed").addEventListener("click", (e) => {
       const ops = document.getElementById("slider-ops").value;
       const src = `https://clifan.com/faster-mac-use/?race=${encodeURIComponent(activeRaceKey)}&ops=${ops}&embed=1`;
       const code = `<iframe src="${src}" width="100%" height="560" style="border:1px solid #31475e;border-radius:12px;" loading="lazy" title="Faster Mac Use 4-Way Race"></iframe>`;
-      await writeClipboardText(code);
-      flashButton(button, "Embed Copied!");
+      copyText(e.currentTarget, code);
     });
 
     // Site explorer bindings
@@ -1273,22 +1333,15 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     bindTabs(".workload-tab", (btn) => renderBenchmarks(btn.dataset.workload));
     bindTabs(".trace-tab", (btn) => renderTrace(btn.dataset.trace));
     bindTabs(".config-tab", (btn) => {
-      const entry = CONFIG_SNIPPETS[btn.dataset.config];
-      if (entry) {
-        document.getElementById("config-label").textContent = entry.label;
-        const el = document.getElementById("config-code");
-        el.dataset.rawCode = entry.code;
-        el.textContent = entry.code;
+      for (const panel of document.querySelectorAll("#quickstart [role=tabpanel]")) {
+        panel.hidden = panel.id !== btn.getAttribute("aria-controls");
       }
     });
 
-    // Generic copy buttons
-    for (const btn of document.querySelectorAll("[data-copy-target]")) {
-      btn.addEventListener("click", async () => {
-        const target = document.getElementById(btn.dataset.copyTarget);
-        if (!target) return;
-        await writeClipboardText(target.dataset.rawCode || target.textContent || "");
-        flashButton(btn, "Copied!");
+    for (const button of document.querySelectorAll("[data-copy-target]")) {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        copyText(button, target.textContent);
       });
     }
 
@@ -1382,9 +1435,6 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     renderCalculator();
     renderSiteList();
     renderTrace("swarm");
-    const initCfg = document.getElementById("config-code");
-    initCfg.dataset.rawCode = CONFIG_SNIPPETS.mcp.code;
-    initCfg.textContent = CONFIG_SNIPPETS.mcp.code;
   </script>
 </body>
 </html>
