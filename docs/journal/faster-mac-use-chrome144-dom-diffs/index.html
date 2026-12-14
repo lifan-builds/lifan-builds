@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Field telemetry from 23,186 local agent calls on macOS: bypassing Chrome 144 remote-debugging consent popups via an outbound MV3 bridge, cutting browser context burn 78%–94% with CRC-32 DOM diffs, and driving native macOS apps at 0.0 px cursor drift.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control">
+  <meta property="og:description" content="Engineering postmortem from building faster-mac-use: outbound MV3 Chrome bridging, WeakMap @uid + CRC-32 diffs (5,161 vs 23,288 vs 231,305 tokens), Swift AXObserver, and zero-tab site CLIs.">
+  <meta property="og:url" content="https://clifan.com/journal/faster-mac-use-chrome144-dom-diffs/">
+  <meta property="og:image" content="https://clifan.com/faster-mac-use/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control">
+  <meta name="twitter:description" content="Engineering notes from 23,186 local macOS agent calls: Chrome 144 outbound MV3 bridging, 78%–94% token reduction via DOM diffs, and 0.0 px cursor drift.">
+  <meta name="twitter:image" content="https://clifan.com/faster-mac-use/og.jpg">
+  <link rel="canonical" href="https://clifan.com/journal/faster-mac-use-chrome144-dom-diffs/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <title>What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control — Lifan Chen</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("clifan-theme");
+      if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../site.js"></script>
+  <script type="module" src="../../telemetry.js"></script>
+  <style>
+    .essay-shell {
+      width: min(780px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 4.5rem;
+    }
+
+    .essay-eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      color: var(--accent, #095c49);
+      margin: 0 0 0.65rem;
+    }
+
+    .essay-shell h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.9rem;
+    }
+
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted, #556575);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border, #d5dde6);
+      margin-bottom: 1.75rem;
+    }
+
+    .essay-shell h2 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 2.4rem 0 0.8rem;
+      letter-spacing: -0.015em;
+    }
+
+    .essay-shell h3 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .essay-shell p {
+      margin: 0 0 1.1rem;
+      line-height: 1.72;
+      font-size: 1.04rem;
+    }
+
+    .essay-shell ul,
+    .essay-shell ol {
+      margin: 0 0 1.25rem;
+      padding-left: 1.35rem;
+      line-height: 1.68;
+    }
+
+    .essay-shell li {
+      margin: 0.42rem 0;
+    }
+
+    .essay-shell code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+
+    .essay-shell pre {
+      margin: 1rem 0 1.4rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 10px;
+      background: #0f1822;
+      color: #e6f0f7;
+      border: 1px solid #26384b;
+      overflow-x: auto;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .essay-shell pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .stat-box {
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border, #d5dde6);
+      background: var(--surface, var(--card, rgba(127, 127, 127, 0.06)));
+      min-width: 0;
+    }
+
+    .stat-num {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--accent, #095c49);
+    }
+
+    .stat-cap {
+      font-size: 0.8rem;
+      color: var(--muted, #556575);
+      margin-top: 0.2rem;
+      line-height: 1.35;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin: 1.1rem 0 1.5rem;
+      border: 1px solid var(--border, #d5dde6);
+      border-radius: 10px;
+    }
+
+    .essay-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .essay-table th,
+    .essay-table td {
+      padding: 0.62rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border, #d5dde6);
+    }
+
+    .essay-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .essay-table th {
+      font-size: 0.8rem;
+      color: var(--muted, #556575);
+      background: color-mix(in srgb, currentColor 4%, transparent);
+    }
+
+    .essay-table .num {
+      text-align: right;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .essay-fig {
+      margin: 1.4rem 0 1.7rem;
+      border: 1px solid var(--border, #d5dde6);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f1822;
+    }
+
+    .essay-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .essay-fig figcaption {
+      padding: 0.7rem 0.95rem;
+      font-size: 0.84rem;
+      color: #c5d4e2;
+      border-top: 1px solid #26384b;
+      line-height: 1.48;
+    }
+
+    .callout {
+      margin: 1.4rem 0;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border, #d5dde6);
+      background: color-mix(in srgb, var(--accent, #095c49) 7%, transparent);
+      font-size: 0.95rem;
+      line-height: 1.62;
+    }
+
+    .embed-frame-wrap {
+      margin: 1.5rem 0 1.8rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border, #d5dde6);
+      background: #0a1017;
+    }
+
+    .embed-frame {
+      display: block;
+      width: 100%;
+      height: 580px;
+      border: 0;
+    }
+
+    .essay-footer-links {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border, #d5dde6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 720px) {
+      .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .embed-frame {
+        height: 660px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Back to Lifan Builds home">
+        <span class="pixel-mark" aria-hidden="true">LB</span>
+        <span>Lifan Chen</span>
+        <span class="wordmark-role">Engineering Notes</span>
+      </a>
+      <nav aria-label="Article navigation">
+        <a href="../../faster-mac-use/">Playground</a>
+        <a href="../">Journal</a>
+        <a href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle color theme">
+          <span data-theme-label>Light</span>
+          <kbd aria-hidden="true">T</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="essay-shell">
+      <p class="essay-eyebrow">Engineering Postmortem · macOS · Browser &amp; Native Agent Tooling</p>
+      <h1>What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control</h1>
+      <div class="essay-meta">
+        <span>By Lifan Chen</span>
+        <span>·</span>
+        <time datetime="2026-12-13">December 13, 2026</time>
+        <span>·</span>
+        <a href="https://github.com/lifan-builds/faster-mac-use">lifan-builds/faster-mac-use (v1.0.1)</a>
+        <span>·</span>
+        <a href="../../faster-mac-use/?race=web-10op">Interactive 4-Way Race ↗</a>
+      </div>
+
+      <p>
+        For the past few months I have been running coding agents on my own MacBook all day — not inside a clean headless sandbox, but against the real Chrome profile where GitHub, Linear, cloud consoles, and community sites are already signed in, alongside native macOS apps like Calculator, Notes, and Finder.
+      </p>
+      <p>
+        Most browser and computer-use harnesses break down in the exact same three places once you leave toy benchmarks and use them while actively typing in an editor:
+      </p>
+      <ol>
+        <li><strong>They steal the machine out from under you.</strong> Moving the physical OS cursor, raising windows, overwriting <code>NSPasteboard</code>, or triggering Chrome 144's <em>"Allow remote debugging?"</em> consent modal interrupts whatever you were typing.</li>
+        <li><strong>They flood the context window with unchanged UI.</strong> Re-serializing an entire ARIA accessibility tree after every click turns a trivial 10-step SaaS workflow into <code>231,305</code> cumulative input tokens.</li>
+        <li><strong>They keep opening full browser tabs for endpoints that only need HTTP.</strong> Half of my agent's daily browser traffic was reading the exact same JSON feeds and dashboards over and over.</li>
+      </ol>
+      <p>
+        I built <a href="https://github.com/lifan-builds/faster-mac-use"><code>faster-mac-use</code> (<code>fmu</code>)</a> to fix those three failure modes and left local JSONL telemetry (<code>~/.fmu/logs/perf-*.jsonl</code>) enabled on my own Mac. Over a 7-day sample ending December 13, 2026, it recorded <strong>23,186 real calls</strong>. Here is what the numbers actually looked like, what broke when Chrome 144 shipped, and the architecture that held up.
+      </p>
+
+      <div class="stat-strip" aria-label="Key measured telemetry">
+        <div class="stat-box">
+          <div class="stat-num">23,186</div>
+          <div class="stat-cap">7-day local calls logged on one M-series Mac</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">404.3 tok</div>
+          <div class="stat-cap">Mean output tokens/call (77.5% diffs or unchanged)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">0.0 px</div>
+          <div class="stat-cap">Max cursor drift across 1,260 samples at 50 Hz</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">300.2 ms</div>
+          <div class="stat-cap">Median zero-tab HTTP read via <code>fmu site</code></div>
+        </div>
+      </div>
+
+      <h2>1. Where latency actually goes across 23,186 local calls</h2>
+      <p>
+        Before optimizing anything, I instrumented every call path in <code>fmu</code> so <code>fmu --perf 7</code> breaks down median engine latency and observation mode locally (no remote telemetry — the logs never leave <code>~/.fmu/logs/</code>). Across those 23,186 calls:
+      </p>
+      <div class="table-scroll">
+        <table class="essay-table">
+          <thead>
+            <tr>
+              <th>Execution lane</th>
+              <th class="num">Field p50</th>
+              <th class="num">Tabs opened</th>
+              <th>Primary use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Headless Chromium worker</td>
+              <td class="num">84.5 ms</td>
+              <td class="num">0 visible</td>
+              <td>Localhost dev QA, <code>layoutAudit()</code>, console errors</td>
+            </tr>
+            <tr>
+              <td>Native macOS Swift <code>AXObserver</code></td>
+              <td class="num">137.8 ms</td>
+              <td class="num">0</td>
+              <td>Background Calculator, Notes, Finder, native dialogs (<code>&lt;1 ms</code> warm dirty diff)</td>
+            </tr>
+            <tr>
+              <td>Learned <code>fmu site</code> T1 HTTP (<code>curl_cffi</code>)</td>
+              <td class="num">300.2 ms</td>
+              <td class="num">0</td>
+              <td>Repeated public/token JSON feeds after tab close</td>
+            </tr>
+            <tr>
+              <td>Zero-tab Chrome MV3 SW <code>cua.fetch()</code></td>
+              <td class="num">375.0 ms</td>
+              <td class="num">0</td>
+              <td>Authenticated reads using live Chrome cookies &amp; TLS fingerprint</td>
+            </tr>
+            <tr>
+              <td>Signed-in Chrome MV3 background tab</td>
+              <td class="num">540.0 ms</td>
+              <td class="num">1 BG tab</td>
+              <td>Interactive signed-in SPAs inside an unfocused <code>"Agent"</code> tab group</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two findings stood out immediately. First, <strong>77.5%</strong> of all recorded snapshot observations were either compact <code>+/~/-</code> deltas or literal <code>unchanged</code> markers — proving that sending full accessibility snapshots on every turn is mostly paying to re-read static navigation chrome. Second, pushing repeated reads down to <code>0</code> tabs cut both latency and context size by more than an order of magnitude compared to driving a live DOM.
+      </p>
+
+      <h2>2. Chrome 144 broke inbound CDP — so we inverted the bridge</h2>
+      <p>
+        Historically, attaching an agent to your real logged-in Chrome meant either launching Chrome with <code>--remote-debugging-port</code>, probing <code>DevToolsActivePort</code>, or using Chrome's <code>--autoConnect</code> flag. In Chrome 144, Google tightened local CDP attachment with an interactive <em>"Allow remote debugging?"</em> consent modal that steals foreground focus whenever a fresh client attaches.
+      </p>
+      <p>
+        Instead of fighting inbound CDP flags or asking users to relaunch Chrome with unsafe debug ports, <code>fmu</code> inverts the connection direction:
+      </p>
+      <pre><code>Agent (CLI / stdio MCP)
+  └── Unix socket (/tmp/fmu-runtime.sock) ─► Warm Python runtime daemon
+        ├── Loopback WebSocket server (ws://127.0.0.1:19222/ext)
+        │     ◄── Outbound connection from MV3 extension (extension/background.js)
+        │           ├── Background "Agent" tab groups (active: false, 0 focus steals)
+        │           ├── Zero-tab MV3 Service Worker fetch (real cookies/TLS, 0 tabs)
+        │           └── Optional loopback CDP relay for 171+ OpenCLI adapters
+        └── Unix socket (/tmp/fmu-ax.sock) ─► Universal2 Swift AXObserver daemon</code></pre>
+      <p>
+        Because the MV3 extension initiates an outbound loopback WebSocket connection to <code>127.0.0.1:19222/ext</code> (authenticated with a local pairing token), Chrome 144 never shows the remote-debugging consent modal on that path. Each caller's PID is read via <code>LOCAL_PEERPID</code> on the Unix socket so multiple concurrent agents (say Claude Code and Codex running at the same time) get isolated tab namespaces (<code>codex1:t1</code>, <code>claude1:t1</code>), color-coded <code>"Agent"</code> tab groups, and scoped cleanup: <code>cua.closeMyTabs()</code> only closes tabs created by that session and refuses to touch user-opened tabs unless explicitly forced.
+      </p>
+
+      <h2>3. Why full accessibility snapshots burn 231,305 tokens in 10 clicks</h2>
+      <p>
+        In a single-step demo, sending a 20,000-token accessibility tree looks harmless. In a 10-step agent loop, conversation history accumulates quadratically: turn 1's snapshot is re-billed on turns 2 through 10, turn 2's snapshot on turns 3 through 10, and so on.
+      </p>
+      <p>
+        We built a reproducible local benchmark suite (<a href="https://github.com/lifan-builds/faster-mac-use/tree/main/benchmarks"><code>benchmarks/</code></a>) and a paired local desktop benchmark (<a href="https://github.com/lifan-builds/faster-mac-use/blob/main/benchmarks/paired/RESULTS.md"><code>benchmarks/paired/RESULTS.md</code></a>) counting every input and returned token with <code>o200k_base</code>:
+      </p>
+      <div class="table-scroll">
+        <table class="essay-table">
+          <thead>
+            <tr>
+              <th>Workload &amp; Tool</th>
+              <th>Mode</th>
+              <th class="num">Engine time</th>
+              <th class="num">Tokens (<code>o200k_base</code>)</th>
+              <th class="num">vs. FMU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Web 10-op · <code>faster-mac-use</code> (WebMCP)</strong></td>
+              <td>live</td>
+              <td class="num">104 ms</td>
+              <td class="num">3,382 cum.</td>
+              <td class="num">1.0×</td>
+            </tr>
+            <tr>
+              <td><strong>Web 10-op · <code>faster-mac-use</code> (DOM diff)</strong></td>
+              <td>live</td>
+              <td class="num">281 ms</td>
+              <td class="num">5,161 cum.</td>
+              <td class="num">1.0× (diff)</td>
+            </tr>
+            <tr>
+              <td>Web 10-op · <code>agent-browser v0.41.2</code></td>
+              <td>live</td>
+              <td class="num">1,608 ms</td>
+              <td class="num">23,288 cum.</td>
+              <td class="num">4.5× tok · 5.7× slower</td>
+            </tr>
+            <tr>
+              <td>Web 10-op · <code>@playwright/mcp v0.0.84</code></td>
+              <td>protocol-exact</td>
+              <td class="num">1,850 ms</td>
+              <td class="num">231,305 cum.</td>
+              <td class="num">44.8× tok · 6.6× slower</td>
+            </tr>
+            <tr>
+              <td><strong>Paired Native Save · <code>faster-mac-use</code></strong></td>
+              <td>live (10/10)</td>
+              <td class="num">161.5 ms</td>
+              <td class="num">61 ret. / 34 in</td>
+              <td class="num">1.0×</td>
+            </tr>
+            <tr>
+              <td>Paired Native Save · <code>Cua Driver v0.73.7</code></td>
+              <td>live (10/10)</td>
+              <td class="num">1,116.4 ms</td>
+              <td class="num">1,044 ret. / 2,032 in</td>
+              <td class="num">17× ret. tok · 6.9× slower</td>
+            </tr>
+            <tr>
+              <td><strong>Closed-Tab Repeat · <code>fmu site</code></strong></td>
+              <td>live (20/20)</td>
+              <td class="num">20.7–31.5 ms</td>
+              <td class="num">8–92 ret. (0 tabs)</td>
+              <td class="num">0 browser DOM tokens</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Three small design choices account for almost all of that token gap:
+      </p>
+      <ul>
+        <li><strong>WeakMap-pinned short IDs (<code>@u1..@uN</code>):</strong> Every interactive DOM node keeps its short handle across mutations so follow-up commands reference <code>@u14</code> instead of verbose ARIA paths or CSS selectors.</li>
+        <li><strong>CRC-32 structural diffs:</strong> After the first snapshot, actions return only <code>+</code> added, <code>~</code> mutated, or <code>-</code> removed rows. When nothing changed, <code>diff()</code> hashes the tree and returns <code>= unchanged</code> in ~2.0 ms.</li>
+        <li><strong>18-token history tombstones &amp; single batched REPL tool:</strong> Instead of exposing 25+ separate MCP tools (4,000+ schema tokens before turn 1), <code>fmu</code> exposes one <code>cua</code> tool (1,315 schema tokens) that batches chained clicks, fills, and waits in one round-trip while masking superseded snapshots.</li>
+      </ul>
+
+      <div class="embed-frame-wrap">
+        <iframe
+          class="embed-frame"
+          src="../../faster-mac-use/?race=web-10op&amp;embed=1"
+          loading="lazy"
+          title="Interactive 4-Way Faster Mac Use Drag Race and Context-Bill Calculator">
+        </iframe>
+      </div>
+
+      <h2>4. Driving native Mac apps at &lt;1 ms dirty diff and proving 0.0 px drift at 50 Hz</h2>
+      <p>
+        For native macOS apps, spawning an AppleScript or re-crawling the full Accessibility tree on every step is both slow (often 1–14 seconds) and fragile. <code>fmu</code> compiles a universal2 Swift helper (<code>src/fmu/native/fmu_ax.swift</code>) once and keeps it warm on <code>/tmp/fmu-ax.sock</code> with a 4,000-handle LRU cache of <code>AXUIElement</code> references and a dedicated <code>CFRunLoop</code> thread subscribed to <code>AXObserver</code> dirty-subtree notifications.
+      </p>
+      <p>
+        Follow-up diffs only re-walk dirty subtrees (under 1 ms warm), dispatch button presses via <code>AXPress</code> in the background without touching <code>NSPasteboard</code>, and fall back to local Apple Silicon <code>Vision.framework</code> OCR (<code>app.ocr()</code>, &lt;70 ms, 0 vision tokens sent to the LLM) when a window is custom-rendered or GPU-backed.
+      </p>
+      <p>
+        To keep myself honest about "zero intrusion", I wrote <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/src/fmu/guard.py"><code>BackgroundIntrusionGuard</code></a>, which polls CoreGraphics pointer coordinates and <code>lsappinfo front</code> on a background thread at <strong>50 Hz</strong> while an agent executes. During the split-screen capture below — driving 8 native Calculator operations (<code>7 × 6 = 42</code>, <code>+ 8 = 50</code>) and multiple signed-in Chrome MV3 navigations — the guard collected <strong>1,260 samples</strong> and verified <strong>0.0 px maximum pointer movement</strong> and <strong>0 foreground focus switches</strong>:
+      </p>
+
+      <figure class="essay-fig">
+        <img src="../../faster-mac-use/assets/demo1-hero.webp" width="1200" height="675" alt="1x-speed Mac split-screen capture showing live TypeScript typing on the left while fmu drives signed-in Chrome and native macOS Calculator in the background with 0.0 px cursor drift">
+        <figcaption>
+          Real 1×-speed Mac capture: active typing on the left while <code>fmu</code> drives signed-in Chrome (<code>"Agent"</code> tab group, 0 Chrome 144 popups) and unfocused native <code>Calculator.app</code> on the right. 50 Hz <code>BackgroundIntrusionGuard</code>: 1,260 samples, <code>0.0 px</code> drift, <code>0</code> focus steals.
+        </figcaption>
+      </figure>
+
+      <h2>5. Graduating repeated sites to zero-tab CLIs (<code>fmu headlessify</code> + 171 OpenCLI sites)</h2>
+      <p>
+        Even a 281 ms DOM diff is wasteful if your agent checks the same forum, dashboard, or creator stats ten times a day. Browser DOM interaction is great for discovery and fallback, not steady-state repetition.
+      </p>
+      <p>
+        <code>fmu headlessify</code> observes repeated read-only JSON endpoints and probes them down a 5-tier ladder:
+      </p>
+      <ol>
+        <li><strong>T0:</strong> Official CLI or 2026 W3C WebMCP (<code>navigator.modelContext</code> / <code>&lt;form toolname&gt;</code>).</li>
+        <li><strong>T1:</strong> Direct HTTP via <code>curl_cffi</code> (<code>0</code> browser tabs, ~300 ms median).</li>
+        <li><strong>T2:</strong> Zero-tab Chrome MV3 Service Worker <code>cua.fetch()</code> — executes <code>fetch(url, { credentials: "include" })</code> inside Chrome's background worker with real cookies and TLS fingerprint while opening <strong>0 tabs</strong> (~375 ms median).</li>
+        <li><strong>T3 / T4:</strong> In-tab <code>tab.fetch()</code> (when Origin/CSRF bindings require a live frame) or compiled virtual WebMCP macro.</li>
+      </ol>
+      <p>
+        Verified read-only actions save as secret-audited, shareable YAML files (<code>~/.fmu/sites/&lt;domain&gt;.yaml</code>; banking, auth, and checkout hosts are strictly skipped, and write actions require dry-run + explicit confirmation). For breadth across 171+ popular websites (Hacker News, Bilibili, Reddit, V2EX, Xiaohongshu, LINUX DO, etc.), <code>fmu opencli</code> bridges <a href="https://github.com/jackwener/OpenCLI"><code>jackwener/OpenCLI</code></a> directly through FMU's existing MV3 extension via a temporary loopback CDP relay (<code>OPENCLI_CDP_ENDPOINT</code>) — zero second extension and zero extra daemon.
+      </p>
+
+      <figure class="essay-fig">
+        <img src="../../faster-mac-use/assets/demo3-zero-tab-cli.webp" width="1200" height="675" alt="Real capture showing fmu headlessify probe, closing all Chrome tabs to 0 tabs open, then running fmu site and fmu opencli for Hacker News and Bilibili">
+        <figcaption>
+          Probing <code>linux.do/latest.json</code> once, closing every Chrome tab (<code>0</code> tabs open), and querying structured JSON via <code>fmu site</code> + <code>fmu opencli</code> (171+ sites over the same MV3 bridge).
+        </figcaption>
+      </figure>
+
+      <h2>6. Honest trade-offs: when NOT to use this</h2>
+      <div class="callout">
+        <strong>Use a VM instead when running untrusted prompts.</strong> <code>faster-mac-use</code> is intentionally designed for driving <em>your own</em> logged-in Mac apps and browser profile while you keep working — which means it shares your local session trust boundary. If you are executing untrusted third-party prompts, scraping hostile sites, or need OS-level isolation, run a sandboxed VM (such as <a href="https://github.com/trycua/cua">Cua / Lume</a>) instead.
+      </div>
+      <ul>
+        <li><strong>macOS-only native layer:</strong> The Swift <code>AXObserver</code> daemon and Apple Silicon <code>Vision.framework</code> OCR require macOS (14+ recommended) with Accessibility permission granted once via <code>fmu doctor --fix</code>.</li>
+        <li><strong>Chrome MV3 setup today:</strong> Until Chrome Web Store review completes, signed-in Chrome uses <code>fmu extension install</code> (unpacked <code>~/.fmu/extension</code>); headless mode works with zero extension.</li>
+        <li><strong>Licensing clarity:</strong> Core daemon, Swift AX, and MV3 extension code is <code>AGPL-3.0-only</code> (running <code>fmu</code> locally as a CLI or MCP server does not apply AGPL to your own repositories). Top-level agent skills (<code>skills/**</code>), starter site adapters (<code>sites/*.yaml</code>), and the thin <code>npx</code> launcher (<code>npm/faster-mac-use/</code>) are <strong>MIT</strong> and exempt from <code>CLA.md</code>.</li>
+      </ul>
+
+      <h3>Try it or inspect the benchmarks</h3>
+      <pre><code># 4 standalone MIT agent skills (Claude Code, Cursor, Codex, OpenClaw)
+npx skills add lifan-builds/faster-mac-use
+
+# Universal stdio MCP server (or: brew install lifan-builds/tap/fmu)
+uvx faster-mac-use mcp
+
+# Three real CLI checks (0 mock fixtures)
+fmu opencli hackernews top --limit 5
+fmu headlessify probe https://linux.do/latest.json &amp;&amp; fmu site linux-do latest --limit 5
+fmu app Calculator click 7 Multiply 6 Equals &amp;&amp; fmu doctor</code></pre>
+
+      <div class="essay-footer-links">
+        <a href="../../faster-mac-use/">Interactive Playground (4-Way Race &amp; 186 Site CLIs) →</a>
+        <a href="https://github.com/lifan-builds/faster-mac-use">GitHub Repository ↗</a>
+        <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/benchmarks/paired/RESULTS.md">Paired Benchmark Results ↗</a>
+        <a href="../">← All Journal Notes</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span><a href="../">← Journal</a></span>
+    <div class="footer-links">
+      <a href="../../faster-mac-use/">FMU Playground</a>
+      <a href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
+      <a href="https://x.com/LifanBuilds">X ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
