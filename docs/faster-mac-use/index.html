@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="faster-mac-use (fmu): background Chrome MV3, 171+ zero-tab site CLIs, and native macOS automation for AI agents — 0.0 px cursor drift, 0 Chrome 144 popups, 78%–94% fewer tokens.">
-  <meta property="og:title" content="Faster Mac Use (fmu) — Interactive 4-Way Race &amp; 186-Site Zero-Tab CLI Playground">
-  <meta property="og:description" content="Scrub a real 4-way Mac drag race (FMU vs agent-browser vs Cua Driver vs Playwright MCP) and explore 186 zero-tab site &amp; native macOS CLI recipes with zero install.">
+  <meta name="description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
+  <meta property="og:title" content="Faster Mac Use | Background Chrome and Mac automation for AI agents">
+  <meta property="og:description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clifan.com/faster-mac-use/">
   <meta property="og:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Faster Mac Use (fmu) — Interactive 4-Way Race &amp; 186-Site Zero-Tab CLI Playground">
-  <meta name="twitter:description" content="Drive signed-in Chrome, 171+ site CLIs, and native macOS apps in background at 0.0 px drift and 78%–94% fewer tokens.">
+  <meta name="twitter:title" content="Faster Mac Use | Background Chrome and Mac automation for AI agents">
+  <meta name="twitter:description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
   <meta name="twitter:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <link rel="canonical" href="https://clifan.com/faster-mac-use/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -35,7 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="../telemetry.js"></script>
-  <title>Faster Mac Use (fmu) — Background Chrome, 186 Zero-Tab Site CLIs &amp; Native Mac Playground</title>
+  <title>Faster Mac Use | Background Chrome and Mac automation for AI agents</title>
+  <meta name="copyright" content="Copyright (c) 2026 lifan-builds. All Rights Reserved.">
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
 </head>
@@ -44,17 +45,16 @@
     <header class="top-bar">
       <div class="brand-trail">
         <a href="../">← clifan.com</a>
-        <span aria-hidden="true">/</span>
-        <a href="https://github.com/lifan-builds/faster-mac-use">faster-mac-use</a>
-        <span class="version-pill">v1.0.1</span>
+        <a href="https://github.com/lifan-builds/faster-mac-use">Faster Mac Use</a>
       </div>
-      <nav class="site-nav" aria-label="Page sections">
-        <a href="#race">4-Way Race</a>
-        <a href="#sites">186 Site CLIs</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#workbench">Live Trace</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#quickstart">Quick Start</a>
+      <button type="button" class="menu-toggle" aria-controls="page-links" aria-expanded="false">Menu</button>
+      <nav class="site-nav" id="page-links" aria-label="Page sections">
+        <a href="#benchmarks">Results</a>
+        <a href="#race">Replay</a>
+        <a href="#architecture">Routing</a>
+        <a href="#sites">Recipes</a>
+        <a href="#workbench">Agents</a>
+        <a href="#quickstart">Setup</a>
         <a class="star-cta" id="gh-star-link" href="https://github.com/lifan-builds/faster-mac-use" target="_blank" rel="noopener">
           ★ Star <span id="gh-star-count">on GitHub</span>
         </a>
@@ -68,9 +68,9 @@
     <main>
       <section class="hero-grid" aria-labelledby="hero-heading">
         <div class="hero-copy">
-          <h1 id="hero-heading">Drive signed-in Chrome, 171+ site CLIs &amp; Mac apps at 0.0 px drift.</h1>
+          <h1 id="hero-heading">Keep typing while your agent works on your Mac.</h1>
           <p class="hero-lead">
-            Claude Code, Cursor, Codex, and OpenClaw work in background <strong>"Agent"</strong> tabs, zero-tab <code>fmu site</code> / <code>fmu opencli</code> CLIs, and native macOS apps while you keep typing — <strong>0 Chrome 144 popups</strong>, <strong>78%–94% fewer tokens</strong>.
+            Faster Mac Use lets agents check orders in background Chrome tabs or use Calculator as you code. Open source for macOS, via CLI or MCP.
           </p>
 
           <div class="install-widget" aria-label="Install faster-mac-use">
@@ -88,82 +88,69 @@
             <div class="install-meta">
               <div class="install-switch" role="group" aria-label="Install method">
                 <button type="button" class="install-tab" aria-pressed="true" data-cmd="uvx faster-mac-use mcp">uvx MCP</button>
-                <button type="button" class="install-tab" aria-pressed="false" data-cmd="npx skills add lifan-builds/faster-mac-use">skills.sh (4 MIT)</button>
+                <button type="button" class="install-tab" aria-pressed="false" data-cmd="npx skills add lifan-builds/faster-mac-use">Skills</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="brew install lifan-builds/tap/fmu">Homebrew</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="npx -y faster-mac-use doctor">npx</button>
               </div>
-              <code class="guard-inline">23,186 calls · 404.3 avg tok · 0.0 px drift</code>
             </div>
-          </div>
-
-          <div class="agent-prompt-box">
-            <div class="agent-prompt-head">
-              <span>1-Click Agent Install Prompt (Claude Code / Cursor / Codex / OpenClaw)</span>
-              <button type="button" class="copy-btn" data-copy-target="hero-agent-prompt">
-                <span class="copy-label">Copy Prompt for My Agent</span>
-              </button>
-            </div>
-            <p class="agent-prompt-text" id="hero-agent-prompt">Install faster-mac-use (`npx skills add lifan-builds/faster-mac-use` and `uvx faster-mac-use mcp`), verify with `fmu doctor`, and use `fmu` for background Chrome, zero-tab site CLIs, and native macOS apps.</p>
           </div>
 
           <div class="cta-row">
-            <a class="btn-primary" href="#race">▶ Scrub 4-Way Live Race</a>
-            <a class="btn-secondary" href="#sites">Explore 186 Site CLIs</a>
-            <a class="btn-secondary" href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
+            <a class="btn-primary" href="#quickstart">Set up FMU</a>
+            <a class="btn-secondary" href="#benchmarks">See results</a>
           </div>
-
-          <p class="agpl-clarify">
-            Running <code>fmu</code> locally as a CLI or MCP server does not apply AGPL to your proprietary code. Top-level <code>skills/**</code>, <code>sites/*.yaml</code>, and the <code>npx</code> launcher are <strong>MIT</strong> and CLA-exempt.
-          </p>
         </div>
+        <figure class="demo">
+          <video class="broll-video" id="fmu-broll-video" controls muted playsinline preload="metadata" poster="assets/demo1-hero.jpg" aria-label="Background Chrome and Calculator demo" src="assets/demo1-hero.mp4"></video>
+          <figcaption>1× · FMU aims to leave your keyboard focus and pointer alone. This run recorded 0 focus steals and 0.0 px pointer movement over 1,260 samples at 50 Hz.</figcaption>
+        </figure>
+      </section>
 
-        <aside class="hero-media-col" aria-label="Real-screen 1x macOS capture and benchmark summary">
-          <figure class="hero-media-card" style="margin:0 0 1rem;">
-            <img class="hero-media-img" src="assets/demo1-hero.webp" alt="Real 1x-speed Mac split-screen capture: live coding on the left while faster-mac-use drives signed-in Chrome and native macOS Calculator in background at 0.0 px cursor drift" width="1200" height="675" loading="eager">
-            <figcaption class="hero-media-cap">
-              <span><strong>Real 1× Mac capture:</strong> live coding left · signed-in Chrome + Calculator right</span>
-              <code>50Hz Guard: 1,260 samples · 0.0 px</code>
-            </figcaption>
+      <section id="benchmarks" class="section-block demo-grid" aria-labelledby="bench-heading">
+        <div>
+          <h2 id="bench-heading">One order, ten steps, three turns</h2>
+          <p>The warm FMU daemon processed a ten-step web order in <strong>281 ms</strong> of local engine time. The transcript used <strong>5,161 estimated input tokens</strong> in total (<code>o200k_base</code>). The test excluded model time and billing.</p>
+          <p>The REPL batches actions, returns DOM or Accessibility changes and masks stale snapshots. The five primary FMU runs (A–E) recorded zero focus changes and 0.0 px pointer movement.</p>
+          <figure class="demo">
+            <video class="broll-video" controls muted playsinline preload="metadata" poster="assets/demo2-4way-race.jpg" aria-label="Four-way benchmark replay" src="assets/demo2-4way-race.mp4"></video>
+            <figcaption>1× · Four-way replay. The animation stretches engine time for readability and includes separate paired tests.</figcaption>
           </figure>
-
-          <div id="benchmarks" class="hero-bench" aria-labelledby="bench-heading">
-            <div class="bench-top">
-              <div>
-                <strong id="bench-heading" class="bench-card-title">Verified benchmark summary</strong>
-                <p class="bench-sub" id="bench-subtitle">Workload A · 10-op SaaS console</p>
-              </div>
-              <div class="tab-group" role="tablist" aria-label="Select benchmark workload">
-                <button type="button" class="workload-tab" id="tab-workload-a" role="tab" aria-selected="true" aria-controls="bench-bars" tabindex="0" data-workload="A">Web 10-op</button>
-                <button type="button" class="workload-tab" id="tab-workload-d" role="tab" aria-selected="false" aria-controls="bench-bars" tabindex="-1" data-workload="D">Swarm</button>
-                <button type="button" class="workload-tab" id="tab-workload-b" role="tab" aria-selected="false" aria-controls="bench-bars" tabindex="-1" data-workload="B">macOS</button>
-              </div>
+        </div>
+        <div class="hero-bench" aria-labelledby="bench-heading">
+          <div class="bench-top">
+            <div>
+              <strong class="bench-card-title">Estimated input tokens</strong>
+              <p class="bench-sub" id="bench-subtitle">Workload A · 10-op SaaS console</p>
             </div>
-            <div class="bench-win-strip">
-              <span class="win-dot" aria-hidden="true"></span>
-              <code class="bench-win-badge" id="bench-win-badge">45×–68× fewer tokens vs Playwright MCP · 4.5× vs agent-browser</code>
-            </div>
-            <div class="bar-chart" id="bench-bars" role="tabpanel" aria-labelledby="tab-workload-a" aria-live="polite"></div>
-            <div class="bench-foot">
-              <span><code>√</code>-scaled · <code>o200k_base</code> · measured arm64 Mac</span>
-              <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/benchmarks/results/latest_benchmark.md">Full data ↗</a>
+            <div class="tab-group" role="tablist" aria-label="Select benchmark workload">
+              <button type="button" class="workload-tab" id="tab-workload-a" role="tab" aria-selected="true" aria-controls="bench-bars" tabindex="0" data-workload="A">Web 10-op</button>
+              <button type="button" class="workload-tab" id="tab-workload-d" role="tab" aria-selected="false" aria-controls="bench-bars" tabindex="-1" data-workload="D">Swarm</button>
+              <button type="button" class="workload-tab" id="tab-workload-b" role="tab" aria-selected="false" aria-controls="bench-bars" tabindex="-1" data-workload="B">macOS</button>
             </div>
           </div>
-        </aside>
+          <div class="bench-win-strip">
+            <span class="win-dot" aria-hidden="true"></span>
+            <code class="bench-win-badge" id="bench-win-badge">Warm daemon · DOM changes and masking</code>
+          </div>
+          <div class="bar-chart" id="bench-bars" role="tabpanel" aria-labelledby="tab-workload-a" aria-live="polite"></div>
+          <div class="bench-foot">
+            <span><code>√</code>-scaled · <code>o200k_base</code> · measured arm64 Mac</span>
+            <a href="https://github.com/lifan-builds/faster-mac-use/blob/9cc2ffe205d8f277371dc423681e9d97885c25bc/benchmarks/results/latest_benchmark.md">Run data ↗</a>
+          </div>
+        </div>
       </section>
 
       <!-- Interactive 4-Way Drag Race & Context-Bill Calculator -->
       <section id="race" class="section-block" aria-labelledby="race-heading">
         <div class="section-head">
           <div>
-            <h2 id="race-heading">Interactive 4-Way <code>fmu replay</code> Drag Race &amp; Token Bill Calculator</h2>
-            <p class="section-intro">
-              Press <kbd>Space</kbd> or scrub the timeline to inspect real recorded millisecond timings, <code>+/~/-</code> DOM/AX diffs, and cumulative <code>o200k_base</code> token burn side-by-side.
-            </p>
+            <h2 id="race-heading">Replay the comparison</h2>
+            <p class="section-intro">Scrub through simulated progress. Test conditions vary.</p>
           </div>
           <div class="tab-group" role="tablist" aria-label="Select race scenario">
-            <button type="button" class="race-tab" id="tab-race-web" role="tab" aria-selected="true" data-race="web-10op">Web 10-Op</button>
-            <button type="button" class="race-tab" id="tab-race-native" role="tab" aria-selected="false" data-race="native-save">Native Mac Save</button>
-            <button type="button" class="race-tab" id="tab-race-zero" role="tab" aria-selected="false" data-race="zero-tab">0-Tab Repeat CLI</button>
+            <button type="button" class="race-tab" id="tab-race-web" role="tab" aria-selected="true" data-race="web-10op">Web</button>
+            <button type="button" class="race-tab" id="tab-race-native" role="tab" aria-selected="false" data-race="native-save">Save</button>
+            <button type="button" class="race-tab" id="tab-race-zero" role="tab" aria-selected="false" data-race="zero-tab">Repeat read</button>
           </div>
         </div>
 
@@ -182,13 +169,13 @@
             <div class="race-diff-box" id="race-diff-box"></div>
 
             <div class="embed-chip">
-              <a class="star-cta" href="https://clifan.com/faster-mac-use/" target="_blank" rel="noopener">Open in Faster Mac Use Playground ↗</a>
+              <a class="star-cta" href="https://clifan.com/faster-mac-use/" target="_blank" rel="noopener">Open replay</a>
             </div>
           </div>
 
           <aside class="calc-card" aria-labelledby="calc-heading">
-            <h3 id="calc-heading" class="calc-title">My Agent Context-Bill Savings</h3>
-            <p class="calc-sub">Estimate monthly input tokens &amp; API cost saved by switching from full-tree browser MCPs to <code>fmu</code> DOM/AX diffs.</p>
+            <h3 id="calc-heading" class="calc-title">Monthly input cost</h3>
+            <p class="calc-sub">Estimate from web orders over 30 days at sample rates.</p>
 
             <div class="model-pills" role="group" aria-label="Select LLM pricing">
               <button type="button" class="model-pill" aria-pressed="true" data-model="sonnet">Claude Sonnet ($3/M)</button>
@@ -197,68 +184,88 @@
             </div>
 
             <div class="calc-slider">
-              <label for="slider-ops"><span>Agent browser/app tasks per day</span><code id="val-ops">40 / day</code></label>
+              <label for="slider-ops"><span>Daily tasks</span><code id="val-ops">40 / day</code></label>
               <input type="range" id="slider-ops" min="5" max="200" step="5" value="40">
             </div>
 
             <div class="calc-slider">
-              <label for="slider-steps"><span>Average UI steps per task</span><code id="val-steps">10 steps</code></label>
+              <label for="slider-steps"><span>Steps per task</span><code id="val-steps">10 steps</code></label>
               <input type="range" id="slider-steps" min="5" max="30" step="1" value="10">
             </div>
 
             <div class="calc-receipt" id="calc-receipt"></div>
 
             <div class="share-actions">
-              <button type="button" class="copy-btn" id="copy-race-link"><span class="copy-label">Copy Deep Link</span></button>
-              <button type="button" class="copy-btn" id="copy-race-embed"><span class="copy-label">Copy &lt;iframe&gt; Embed</span></button>
+              <button type="button" class="copy-btn" id="copy-race-link"><span class="copy-label">Copy link</span></button>
+              <button type="button" class="copy-btn" id="copy-race-embed"><span class="copy-label">Copy embed</span></button>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- Searchable 186-Site Zero-Tab CLI & Native Mac Recipe Explorer -->
+      <section id="architecture" class="section-block demo-grid" aria-labelledby="arch-heading">
+        <div>
+          <h2 id="arch-heading">Smart routing</h2>
+          <dl class="routes">
+            <dt>Browser</dt>
+            <dd>Use the MV3 extension for signed-in Chrome or headless Chromium for public pages.</dd>
+            <dt>Repeat reads</dt>
+            <dd>Verify a read with <code>fmu headlessify probe</code>, then run <code>fmu site</code> without opening a tab.</dd>
+            <dt>Mac apps</dt>
+            <dd>Use Accessibility (AX) for controls, OCR for text and Screenshot-Action when you need visual input.</dd>
+          </dl>
+        </div>
+        <figure class="demo">
+          <video class="broll-video" controls muted playsinline preload="metadata" poster="assets/demo3-zero-tab-cli.jpg" aria-label="Repeat reads with zero tabs" src="assets/demo3-zero-tab-cli.mp4"></video>
+          <figcaption>1× · Read posts with Chrome tabs closed.</figcaption>
+        </figure>
+      </section>
+
       <section id="sites" class="section-block" aria-labelledby="sites-heading">
         <div class="section-head">
           <div>
-            <h2 id="sites-heading">Searchable 186-Site Zero-Tab CLI &amp; Native Mac Recipe Explorer</h2>
-            <p class="section-intro">
-              171+ <code>fmu opencli</code> adapters (over FMU’s existing MV3 extension, zero extra daemon) + 10 MIT <code>sites/*.yaml</code> starters + 5 native macOS AX recipes. Click any entry for its live command, recorded output, and deep link.
-            </p>
+            <h2 id="sites-heading">Find a command</h2>
+            <p class="section-intro">Browse sample output.</p>
           </div>
-          <code class="version-pill" id="sites-count-pill">186 recipes indexed</code>
+          <code class="version-pill" id="sites-count-pill">Recipes</code>
         </div>
 
         <div class="sites-card">
           <div class="sites-toolbar">
-            <input type="search" id="site-search-input" class="site-search" placeholder="Filter 186 sites &amp; Mac apps (e.g. bilibili, hackernews, linux-do, xiaohongshu, notes, 2fa)..." aria-label="Search site and Mac app recipes">
+            <input type="search" id="site-search-input" class="site-search" placeholder="Search sites and apps" aria-label="Search site and Mac app recipes">
             <div class="model-pills" style="margin:0;" role="group" aria-label="Filter category">
-              <button type="button" class="cat-pill" aria-pressed="true" data-cat="all">All (186)</button>
+              <button type="button" class="cat-pill" aria-pressed="true" data-cat="all">All</button>
               <button type="button" class="cat-pill" aria-pressed="false" data-cat="yaml">Zero-Tab YAML</button>
-              <button type="button" class="cat-pill" aria-pressed="false" data-cat="opencli">OpenCLI 171+</button>
+              <button type="button" class="cat-pill" aria-pressed="false" data-cat="opencli">OpenCLI</button>
               <button type="button" class="cat-pill" aria-pressed="false" data-cat="zh">ZH Sites</button>
               <button type="button" class="cat-pill" aria-pressed="false" data-cat="macos">Native macOS</button>
             </div>
           </div>
 
           <div class="sites-split">
-            <div class="site-list" id="site-list" role="listbox" aria-label="Matching recipes"></div>
+            <div>
+              <div class="site-list" id="site-list" role="group" aria-label="Matching recipes"></div>
+              <div class="pager">
+                <button class="cat-pill" id="prev-page" type="button">Previous</button>
+                <span id="page-range" aria-live="polite"></span>
+                <button class="cat-pill" id="next-page" type="button">Next</button>
+              </div>
+            </div>
             <div class="site-detail" id="site-detail" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <!-- Live Trace & Multi-Cursor Workbench (existing anchor preserved) -->
+      <!-- Multi-agent example -->
       <section id="workbench" class="section-block" aria-labelledby="workbench-heading">
         <div class="section-head">
           <div>
-            <h2 id="workbench-heading">One compact <code>cua</code> tool across Chrome and macOS.</h2>
-            <p class="section-intro">
-              Coordinate unfocused Chrome tabs, zero-tab site CLIs, and background native Mac apps in one stateful turn.
-            </p>
+            <h2 id="workbench-heading">Three agents, one Mac</h2>
+            <p class="section-intro">Three agents use separate sessions and virtual cursors to work in two Chrome tabs and Calculator in parallel. They still share app state.</p>
           </div>
           <div class="tab-group" role="tablist" aria-label="Select execution trace">
-            <button type="button" class="trace-tab" id="tab-trace-swarm" role="tab" aria-selected="true" aria-controls="workbench-panel" tabindex="0" data-trace="swarm">3-Cursor Swarm</button>
-            <button type="button" class="trace-tab" id="tab-trace-saas" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="saas">Zero-Tab &amp; OpenCLI</button>
+            <button type="button" class="trace-tab" id="tab-trace-swarm" role="tab" aria-selected="true" aria-controls="workbench-panel" tabindex="0" data-trace="swarm">Parallel</button>
+            <button type="button" class="trace-tab" id="tab-trace-saas" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="saas">Sites</button>
             <button type="button" class="trace-tab" id="tab-trace-macos" role="tab" aria-selected="false" aria-controls="workbench-panel" tabindex="-1" data-trace="macos">macOS AX</button>
           </div>
         </div>
@@ -276,7 +283,7 @@
 
           <div class="workbench-telemetry-col">
             <div class="telemetry-header">
-              <span>Isolated Virtual Cursors &amp; Diff Output</span>
+              <span>Virtual cursors</span>
               <code class="guard-badge" id="trace-guard">0.0 px physical drift</code>
             </div>
             <div class="cursor-list" id="trace-cursors" aria-live="polite"></div>
@@ -287,100 +294,44 @@
           </div>
         </div>
 
-        <figure class="broll-showcase">
-          <video class="broll-video" id="fmu-broll-video" autoplay loop muted playsinline poster="assets/demo1-hero.webp">
-            <source src="assets/demo1-hero.mp4" type="video/mp4">
-          </video>
-          <figcaption class="broll-caption">
-            <span>Real 1×-speed Mac split-screen: coding in foreground while <code>fmu</code> drives signed-in Chrome &amp; Calculator in background</span>
-            <code>Δ 0.0 px drift · 1,260 samples (50 Hz) · 0 focus steals</code>
-          </figcaption>
-        </figure>
+        <p><strong>Live View</strong> updates a floating picture-in-picture (PiP) preview. The menu bar’s <strong>Stop</strong> blocks new FMU actions across agents until Resume. It can’t undo actions or quit the host.</p>
       </section>
 
-      <!-- Architecture (existing anchor preserved) -->
-      <section id="architecture" class="section-block" aria-labelledby="arch-heading">
-        <h2 id="arch-heading">Background isolation and sub-millisecond diffs.</h2>
-        <p class="section-intro">
-          Outbound MV3 Chrome bridge, warm Swift <code>AXObserver</code> daemon, and automatic 5-tier zero-tab site graduation.
-        </p>
-
-        <div class="arch-grid">
-          <article class="arch-col">
-            <h3>Chrome MV3 &amp; 171+ Adapters</h3>
-            <p class="arch-lead">Unfocused Chrome tabs, zero-tab fetches, and OpenCLI.</p>
-            <ul>
-              <li>Outbound <code>:19222/ext</code> skips Chrome 144 consent modals and runs <code>fmu opencli</code>.</li>
-              <li>Zero-tab <code>fmu site</code> auto-learning (<code>~300 ms</code> p50) and 2026 W3C WebMCP.</li>
-            </ul>
-          </article>
-
-          <article class="arch-col">
-            <h3>Swift AXObserver &amp; Vision OCR</h3>
-            <p class="arch-lead">Universal2 Swift daemon with a 4k LRU cache.</p>
-            <ul>
-              <li><code>&lt;1 ms</code> dirty subtree diffs; <code>NSPasteboard</code> and mouse cursor untouched.</li>
-              <li>Apple Silicon <code>Vision.framework</code> OCR returns clickable <code>@ocr</code> targets at 0 image tokens.</li>
-            </ul>
-          </article>
-
-          <article class="arch-col">
-            <h3>4 MIT Skills &amp; Parallel Swarms</h3>
-            <p class="arch-lead">Drop into Claude Code, Cursor, Codex, or OpenClaw in one command.</p>
-            <ul>
-              <li><code>npx skills add lifan-builds/faster-mac-use</code> installs 4 task-scoped MIT skills.</li>
-              <li><code>{"parallel": [...]}</code> spans Chrome tabs + native macOS apps with 50 Hz intrusion guard.</li>
-            </ul>
-          </article>
-        </div>
-
-        <dl class="boundary-strip" aria-label="Platform and licensing boundaries">
-          <div class="boundary-cell">
-            <dt>macOS 14+ AX</dt>
-            <dd>Grant Accessibility once (<code>fmu doctor --fix</code> opens Privacy &amp; Security).</dd>
-          </div>
-          <div class="boundary-cell">
-            <dt>MV3 vs. Headless</dt>
-            <dd>MV3 (<code>:19222/ext</code>) drives signed-in Chrome; headless works with zero extension.</dd>
-          </div>
-          <div class="boundary-cell">
-            <dt>Clear License Boundary</dt>
-            <dd>Core runtime is AGPL-3.0 (local CLI/MCP doesn’t copyleft your repo); <code>skills/**</code>, <code>sites/*.yaml</code>, and <code>npx</code> launcher are MIT &amp; CLA-exempt.</dd>
-          </div>
-        </dl>
-      </section>
-
-      <!-- Quick Start (existing anchor preserved, zero obsolete --from --antigravity) -->
+      <!-- Quick Start -->
       <section id="quickstart" class="section-block" aria-labelledby="quickstart-heading">
         <div class="section-head">
           <div>
-            <h2 id="quickstart-heading">Add to your agent in 30 seconds.</h2>
+            <h2 id="quickstart-heading">Connect your agent</h2>
             <p class="section-intro">
-              Works with Claude Code, Cursor, Codex, Windsurf, OpenClaw, and Antigravity.
+              Run <code>fmu doctor</code> to check permissions. Native controls need Accessibility access.
             </p>
           </div>
           <div class="tab-group" role="tablist" aria-label="Select MCP client or CLI example">
-            <button type="button" class="config-tab" id="tab-config-mcp" role="tab" aria-selected="true" aria-controls="config-panel" tabindex="0" data-config="mcp">Claude / Cursor MCP</button>
-            <button type="button" class="config-tab" id="tab-config-skills" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="skills">skills.sh + Codex</button>
-            <button type="button" class="config-tab" id="tab-config-cli" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="cli">3-Line CLI Recipes</button>
+            <button type="button" class="config-tab" id="tab-config-mcp" role="tab" aria-selected="true" aria-controls="config-panel" tabindex="0" data-config="mcp">MCP</button>
+            <button type="button" class="config-tab" id="tab-config-skills" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="skills">Skills</button>
+            <button type="button" class="config-tab" id="tab-config-cli" role="tab" aria-selected="false" aria-controls="config-panel" tabindex="-1" data-config="cli">CLI</button>
           </div>
         </div>
 
         <div class="config-box" id="config-panel" role="tabpanel" aria-labelledby="tab-config-mcp">
           <div class="code-toolbar">
-            <span id="config-label">Claude Code / Cursor / Windsurf stdio MCP</span>
+            <span id="config-label">Claude Code or Cursor</span>
             <button type="button" class="copy-btn" data-copy-target="config-code">
               <span class="copy-label">Copy snippet</span>
             </button>
           </div>
           <pre class="trace-code" id="config-code"></pre>
         </div>
+        <p id="hero-agent-prompt">Install Faster Mac Use with <code>brew install lifan-builds/tap/fmu</code>, check permissions with <code>fmu doctor</code> and connect the MCP server with <code>uvx faster-mac-use mcp</code>.</p>
+        <button type="button" class="copy-btn" data-copy-target="hero-agent-prompt">
+          <span class="copy-label">Copy setup prompt</span>
+        </button>
       </section>
     </main>
 
     <footer class="site-footer">
       <div>
-        Built by <a href="https://clifan.com">Lifan Builds</a> · Core <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/LICENSE">AGPL-3.0</a> · Skills, Starter Sites &amp; npx Launcher <a href="https://github.com/lifan-builds/faster-mac-use/tree/main/skills">MIT</a>
+        Built by <a href="https://clifan.com">Lifan Builds</a> · Core <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/LICENSE">AGPL-3.0-only</a> · Skills, Starter Sites &amp; npx Launcher <a href="https://github.com/lifan-builds/faster-mac-use/tree/main/skills">MIT</a>
       </div>
       <div class="footer-links">
         <a href="https://github.com/lifan-builds/faster-mac-use">GitHub</a>
@@ -394,18 +345,18 @@
   <script>
     const WORKLOADS = {
       A: {
-        subtitle: "Workload A · 10-op SaaS console (latest_benchmark.md)",
-        winBadge: "45×–68× fewer tokens vs Playwright MCP · 4.5× vs agent-browser",
+        subtitle: "A · Web orders",
+        winBadge: "Warm daemon · DOM changes and masking",
         rows: [
           { name: "faster-mac-use (WebMCP)", note: "live · 2 turns", ours: true, tok: 3382, ms: "104 ms" },
           { name: "faster-mac-use (DOM diff)", note: "live · 3 turns", ours: true, tok: 5161, ms: "281 ms" },
           { name: "agent-browser v0.41.2", note: "live · 4 turns", ours: false, tok: 23288, ms: "1,608 ms" },
-          { name: "@playwright/mcp v0.0.84", note: "protocol-exact · 10 turns", ours: false, tok: 231305, ms: "1,850 ms" }
+          { name: "Playwright MCP", note: "protocol-exact · 10 turns", ours: false, tok: 231305, ms: "1,850 ms" }
         ]
       },
       D: {
         subtitle: "Workload D · 25-op 3-agent parallel swarm across Web + macOS",
-        winBadge: "82× fewer tokens vs stacked MCPs · 5.6× vs serialized Codex CUA",
+        winBadge: "Parallel browser and Mac actions",
         rows: [
           { name: "faster-mac-use", note: "live · 3 virtual cursors", ours: true, tok: 3590, ms: "626 ms" },
           { name: "OpenAI Codex CUA", note: "serialized 1 session", ours: false, tok: 20192, ms: "1,842 ms" },
@@ -415,7 +366,7 @@
       },
       B: {
         subtitle: "Workload B · 11-op native macOS Calculator in background",
-        winBadge: "14.4× fewer tokens & 41× faster vs open-computer-use",
+        winBadge: "Background Calculator",
         rows: [
           { name: "faster-mac-use", note: "live · Swift AXObserver", ours: true, tok: 3358, ms: "359 ms" },
           { name: "Peekaboo", note: "AXorcist Swift MCP", ours: false, tok: 9540, ms: "980 ms" },
@@ -427,48 +378,48 @@
 
     const RACES = {
       "web-10op": {
-        label: "Web 10-Op Console (Live & Protocol-Exact)",
+        label: "Web Console (Live & Protocol-Exact)",
         maxMs: 1850,
         maxTok: 231305,
         lanes: [
           {
-            name: "faster-mac-use v1.0.1",
-            note: "Live · MV3 DOM diff + mask",
+            name: "FMU",
+            note: "Live DOM changes",
             ours: true,
             ms: 281,
             tok: 5161,
             steps: [
               { at: 0.05, msg: "t=45ms · snapshot @u1..@u24 (2,311 peak tok) · 0 Chrome 144 popups" },
               { at: 0.12, msg: "t=165ms · batch fill/click/select -> +/~/- diff only (0.0 px drift)" },
-              { at: 0.16, msg: "✓ DONE in 281 ms · 5,161 cum tok · 0 focus steals · 0.0 px drift" }
+              { at: 0.16, msg: "Order approved in three turns" }
             ]
           },
           {
-            name: "trycua/cua-driver v0.73.7",
-            note: "Paired Protocol 1 · web form",
+            name: "Cua Driver",
+            note: "Paired form",
             ours: false,
             ms: 762,
             tok: 5345,
             steps: [
               { at: 0.10, msg: "t=210ms · 6 separate driver calls for warm form (vs FMU 2 calls / 73.1 ms)" },
-              { at: 0.42, msg: "DONE in 762 ms (10.4× slower than FMU's 73.1 ms warm form; 3/10 unavailable)" }
+              { at: 0.42, msg: "Separate form test, 3/10 unavailable" }
             ]
           },
           {
-            name: "vercel-labs/agent-browser v0.41.2",
-            note: "Live · full snapshots each turn",
+            name: "agent-browser",
+            note: "Live",
             ours: false,
             ms: 1608,
             tok: 23288,
             steps: [
               { at: 0.15, msg: "t=410ms · full snapshot #1 (5,810 tok)" },
               { at: 0.48, msg: "t=920ms · click + re-dump full snapshot #2 (13,572 peak tok)" },
-              { at: 0.87, msg: "DONE in 1,608 ms · 23,288 tok (4.5× more tokens; live attach focus steal #1247)" }
+              { at: 0.87, msg: "Four full snapshots" }
             ]
           },
           {
-            name: "@playwright/mcp v0.0.84",
-            note: "Protocol-exact · 10 full AX dumps",
+            name: "Playwright MCP",
+            note: "Protocol-exact",
             ours: false,
             warn: true,
             ms: 1850,
@@ -476,14 +427,14 @@
             steps: [
               { at: 0.12, msg: "! Chrome 144 modal: 'Allow remote debugging?' (focus stolen)" },
               { at: 0.50, msg: "t=940ms · turn 5/10 full ARIA tree re-serialized (118,400 tok)" },
-              { at: 1.00, msg: "DONE in 1,850 ms · 231,305 tok (44.8× FMU DOM diff · 68.4× FMU WebMCP)" }
+              { at: 1.00, msg: "Ten full trees" }
             ]
           }
         ],
         diffSample: (pct) => {
           if (pct < 25) return "# FMU step 1/3 (45 ms · @u1..@u24 indexed, 0 Chrome 144 popups)\n@u2 input \"Filter orders\" val=\"\"\n@u3 button \"Approve Payout\"\n@u7 badge \"Pending\"";
           if (pct < 65) return "# FMU step 2/3 (165 ms · batched fill + click -> compact CRC-32 diff)\n~ @u2 input \"Filter orders\" val=\"\" -> val=\"ORD-403\"\n~ @u7 badge \"Pending\" -> \"Approved\"  (Δ 61 tok · 0.0 px cursor drift)";
-          return "# FMU step 3/3 COMPLETE at 281 ms · 5,161 cum tok (vs 23,288 agent-browser · 231,305 Playwright MCP)\n= unchanged (crc=71b7bd09, 2.0 ms warm diff) · BackgroundIntrusionGuard: 0.0 px drift, 0 focus steals";
+          return "Order ORD-403 approved. Final DOM check unchanged.";
         }
       },
       "native-save": {
@@ -492,7 +443,7 @@
         maxTok: 48466,
         lanes: [
           {
-            name: "faster-mac-use v1.0.1",
+            name: "FMU",
             note: "Live · Swift AXObserver (<1 ms dirty diff)",
             ours: true,
             ms: 161.5,
@@ -503,7 +454,7 @@
             ]
           },
           {
-            name: "trycua/cua-driver v0.73.7",
+            name: "Cua Driver",
             note: "Paired Protocol 1 · 4 calls",
             ours: false,
             ms: 1116.4,
@@ -824,7 +775,7 @@
 
     const TRACES = {
       swarm: {
-        label: "1-turn parallel swarm: 2 Chrome tabs + macOS Calculator",
+        label: "Two tabs and Calculator",
         guard: "0.0 px drift · 3 virtual cursors",
         cursors: [
           { agent: "agent-1 · Chrome Tab 1", pos: "Virtual (368, 224) · Agent [teal] · ~ @u14 'Approved'", lines: [3, 7] },
@@ -850,8 +801,8 @@
         await calc.click(k);\` }
   ]
 });`,
-        metrics: "25 UI ops in 2 turns · 3,590 cumulative tokens · 626 ms",
-        saving: "82× fewer tokens than stacked MCPs (293,950 tok)"
+        metrics: "25 actions · 3,590 estimated tokens · 626 ms",
+        saving: "Workload D · warm daemon"
       },
       saas: {
         label: "Zero-tab fmu site, 171+ OpenCLI MV3 relay & 2026 W3C WebMCP",
@@ -906,7 +857,7 @@ let ocr = await app.ocr();`,
 
     const CONFIG_SNIPPETS = {
       mcp: {
-        label: "Claude Code / Cursor / Windsurf / OpenClaw stdio MCP",
+        label: "Claude Code or Cursor",
         code: `# Claude Code (1 line)
 claude mcp add faster-mac-use -- uvx faster-mac-use mcp
 
@@ -1036,7 +987,7 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
         }
         const div = document.createElement("div");
         div.className = "race-lane" + (lane.ours ? " is-ours" : "") + (lane.warn ? " is-warn" : "");
-        const doneTag = laneFrac >= 1 ? " · DONE" : "";
+        const doneTag = laneFrac >= 1 ? " ✓" : "";
         div.innerHTML = `
           <div class="race-lane-head">
             <div><span class="race-lane-title"></span><span class="race-lane-note"></span></div>
@@ -1102,9 +1053,9 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       const fmtM = (n) => `${(n / 1_000_000).toFixed(1)}M tok`;
       const receipt = document.getElementById("calc-receipt");
       receipt.innerHTML = `
-        <div class="receipt-row"><span>Playwright MCP / mo</span><span>${fmtM(pwTok)}</span></div>
-        <div class="receipt-row"><span>agent-browser / mo</span><span>${fmtM(abTok)}</span></div>
-        <div class="receipt-row"><span>faster-mac-use / mo</span><span class="receipt-highlight">${fmtM(fmuTok)}</span></div>
+        <div class="receipt-row"><span>Playwright MCP</span><span>${fmtM(pwTok)}</span></div>
+        <div class="receipt-row"><span>agent-browser</span><span>${fmtM(abTok)}</span></div>
+        <div class="receipt-row"><span>faster-mac-use</span><span class="receipt-highlight">${fmtM(fmuTok)}</span></div>
         <div class="receipt-row"><span>Saved vs agent-browser</span><span class="receipt-highlight">-${fmtM(savedVsAbTok)} ($${savedVsAbUsd.toFixed(0)}/mo)</span></div>
         <div class="receipt-row"><span>Saved vs Playwright MCP</span><span class="receipt-highlight">-${fmtM(savedVsPwTok)} ($${savedVsPwUsd.toFixed(0)}/mo)</span></div>
       `;
@@ -1116,7 +1067,7 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       if (pushUrl) updateUrlQuery({ site: entry.slug });
 
       document.querySelectorAll("#site-list .site-item").forEach((el) => {
-        el.setAttribute("aria-selected", String(el.dataset.slug === entry.slug));
+        el.setAttribute("aria-pressed", String(el.dataset.slug === entry.slug));
       });
 
       const agentPrompt = `Install faster-mac-use (npx skills add lifan-builds/faster-mac-use and uvx faster-mac-use mcp), verify with fmu doctor, and run: ${entry.cmd}`;
@@ -1135,31 +1086,37 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
         </div>
         <pre class="site-output" id="sd-out"></pre>
         <div class="share-actions">
-          <button type="button" class="play-btn" id="sd-copy-prompt"><span class="copy-label">Copy Prompt for My Agent</span></button>
-          <button type="button" class="copy-btn" id="sd-copy-link"><span class="copy-label">Copy ?site=${entry.slug} Link</span></button>
+          <button type="button" class="play-btn" id="sd-copy-prompt"><span class="copy-label">Copy prompt</span></button>
+          <button type="button" class="copy-btn" id="sd-copy-link"><span class="copy-label">Copy link</span></button>
         </div>
       `;
       detail.querySelector("h3").textContent = entry.name;
       detail.querySelector(".site-badge").textContent = entry.tier;
-      detail.querySelector("#sd-meta").textContent = `Latency: ${entry.latency}  ·  Footprint: ${entry.tokens}`;
+      detail.querySelector("#sd-meta").textContent = `${entry.latency} · ${entry.tokens}`;
       detail.querySelector("#sd-cmd").textContent = entry.cmd;
       detail.querySelector("#sd-out").textContent = entry.output;
 
       detail.querySelector("#sd-copy-cmd").addEventListener("click", async (e) => {
+        const button = e.currentTarget;
         await writeClipboardText(entry.cmd);
-        flashButton(e.currentTarget, "Copied!");
+        flashButton(button, "Copied!");
       });
       detail.querySelector("#sd-copy-prompt").addEventListener("click", async (e) => {
+        const button = e.currentTarget;
         await writeClipboardText(agentPrompt);
-        flashButton(e.currentTarget, "Prompt Copied!");
+        flashButton(button, "Prompt Copied!");
       });
       detail.querySelector("#sd-copy-link").addEventListener("click", async (e) => {
+        const button = e.currentTarget;
         await writeClipboardText(deepUrl);
-        flashButton(e.currentTarget, "Link Copied!");
+        flashButton(button, "Link Copied!");
       });
     }
 
-    function renderSiteList() {
+    const pageSize = 8;
+    const previousPage = document.getElementById("prev-page");
+    const nextPage = document.getElementById("next-page");
+    function renderSiteList(direction = 0) {
       const q = (document.getElementById("site-search-input").value || "").trim().toLowerCase();
       const filtered = ALL_SITES.filter((s) => {
         const catOk = activeCat === "all" || s.cat.includes(activeCat);
@@ -1171,26 +1128,27 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       const listEl = document.getElementById("site-list");
       listEl.replaceChildren();
 
-      for (const s of filtered.slice(0, 60)) {
+      const index = filtered.findIndex(s => s.slug === activeSiteSlug);
+      const start = (Math.floor(Math.max(index, 0) / pageSize) + direction) * pageSize;
+      const entries = filtered.slice(start, start + pageSize);
+      previousPage.disabled = start === 0;
+      nextPage.disabled = start + pageSize >= filtered.length;
+      document.getElementById("page-range").textContent = entries.length
+        ? `${start + 1}–${start + entries.length} of ${filtered.length}` : "No matches";
+      if (!entries.length) {
+        document.getElementById("site-detail").textContent = "Try another site or category.";
+        return;
+      }
+      for (const entry of entries) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "site-item";
-        btn.role = "option";
-        btn.dataset.slug = s.slug;
-        btn.setAttribute("aria-selected", String(s.slug === activeSiteSlug));
-        btn.innerHTML = `<div><span class="site-item-name"></span><span class="site-item-sub"></span></div><span class="site-badge"></span>`;
-        btn.querySelector(".site-item-name").textContent = s.name;
-        btn.querySelector(".site-item-sub").textContent = s.cmd.length > 52 ? s.cmd.slice(0, 52) + "…" : s.cmd;
-        btn.querySelector(".site-badge").textContent = s.latency.split("·")[0].trim();
-        btn.addEventListener("click", () => selectSite(s.slug, true));
+        btn.dataset.slug = entry.slug;
+        btn.textContent = entry.name;
+        btn.addEventListener("click", () => selectSite(entry.slug, true));
         listEl.append(btn);
       }
-
-      if (filtered.length > 0 && !filtered.some((s) => s.slug === activeSiteSlug)) {
-        selectSite(filtered[0].slug, false);
-      } else {
-        selectSite(activeSiteSlug, false);
-      }
+      selectSite(direction || index < 0 ? entries[0].slug : activeSiteSlug, false);
     }
 
     function renderTrace(key) {
@@ -1218,12 +1176,28 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     function bindTabs(selector, onSelect) {
       const btns = Array.from(document.querySelectorAll(selector));
       btns.forEach((btn) => {
+        btn.addEventListener("keydown", event => {
+          const index = btns.indexOf(btn);
+          const keys = {
+            ArrowLeft: (index + btns.length - 1) % btns.length,
+            ArrowRight: (index + 1) % btns.length,
+            Home: 0,
+            End: btns.length - 1
+          };
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          const next = btns[keys[event.key]];
+          next.focus();
+          next.click();
+        });
         btn.addEventListener("click", () => {
           btns.forEach((b) => {
             const on = b === btn;
             b.setAttribute("aria-selected", String(on));
             b.setAttribute("tabindex", on ? "0" : "-1");
           });
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          if (panel) panel.setAttribute("aria-labelledby", btn.id);
           onSelect(btn);
         });
       });
@@ -1267,21 +1241,23 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
     document.getElementById("slider-steps").addEventListener("input", renderCalculator);
 
     document.getElementById("copy-race-link").addEventListener("click", async (e) => {
+      const button = e.currentTarget;
       const ops = document.getElementById("slider-ops").value;
       const url = `${location.origin}${location.pathname}?race=${encodeURIComponent(activeRaceKey)}&ops=${ops}&model=${activeModel}#race`;
       await writeClipboardText(url);
-      flashButton(e.currentTarget, "Deep Link Copied!");
+      flashButton(button, "Deep Link Copied!");
     });
     document.getElementById("copy-race-embed").addEventListener("click", async (e) => {
+      const button = e.currentTarget;
       const ops = document.getElementById("slider-ops").value;
       const src = `https://clifan.com/faster-mac-use/?race=${encodeURIComponent(activeRaceKey)}&ops=${ops}&embed=1`;
       const code = `<iframe src="${src}" width="100%" height="560" style="border:1px solid #31475e;border-radius:12px;" loading="lazy" title="Faster Mac Use 4-Way Race"></iframe>`;
       await writeClipboardText(code);
-      flashButton(e.currentTarget, "Embed Copied!");
+      flashButton(button, "Embed Copied!");
     });
 
     // Site explorer bindings
-    const catBtns = Array.from(document.querySelectorAll(".cat-pill"));
+    const catBtns = Array.from(document.querySelectorAll("[data-cat]"));
     catBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         catBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -1289,7 +1265,9 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
         renderSiteList();
       });
     });
-    document.getElementById("site-search-input").addEventListener("input", renderSiteList);
+    document.getElementById("site-search-input").addEventListener("input", () => renderSiteList());
+    previousPage.addEventListener("click", () => renderSiteList(-1));
+    nextPage.addEventListener("click", () => renderSiteList(1));
 
     // Benchmarks, traces, config tabs
     bindTabs(".workload-tab", (btn) => renderBenchmarks(btn.dataset.workload));
@@ -1314,6 +1292,27 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
       });
     }
 
+    const menu = document.querySelector(".menu-toggle");
+    const links = document.getElementById("page-links");
+    function closeMenu() {
+      menu.setAttribute("aria-expanded", "false");
+    }
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    document.addEventListener("click", event => {
+      if (event.target !== menu && !event.target.closest(".theme-toggle")) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menu.focus();
+      }
+    });
+    document.querySelector(".top-bar").addEventListener("focusout", event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+    });
+
     // Theme toggle + keyboard shortcuts (T = theme, Space = play/pause race)
     (function initKeysAndTheme() {
       const root = document.documentElement;
@@ -1334,7 +1333,7 @@ fmu app Calculator click 7 Multiply 6 Equals && fmu doctor`
         if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
         if (e.key === "t" || e.key === "T") {
           applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
-        } else if (e.code === "Space") {
+        } else if (e.code === "Space" && t === document.body) {
           e.preventDefault();
           toggleRacePlay();
         }
