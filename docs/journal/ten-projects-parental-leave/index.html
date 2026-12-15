@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <meta name="description" content="Seven new builds, one adapted Go CLI, and two rebuilds around parental leave, from Chrome 144 tabs to offline demos.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Ten Projects Around My Parental Leave Taught Me">
+  <meta property="og:description" content="Seven new builds, one adapted Go CLI, and two rebuilds around parental leave, from Chrome 144 tabs to offline demos.">
+  <meta property="og:url" content="https://clifan.com/journal/ten-projects-parental-leave/">
+  <meta property="og:image" content="https://clifan.com/assets/og-journal.jpg">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Ten Projects Around My Parental Leave Taught Me">
+  <meta name="twitter:description" content="Seven new builds, one adapted Go CLI, and two rebuilds around parental leave, from Chrome 144 tabs to offline demos.">
+  <meta name="twitter:image" content="https://clifan.com/assets/og-journal.jpg">
+  <link rel="canonical" href="https://clifan.com/journal/ten-projects-parental-leave/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Lifan Builds — Journal &amp; AI Builder Brief" href="https://clifan.com/feed.xml">
+  <title>What Ten Projects Around My Parental Leave Taught Me — Lifan Builds</title>
+  <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../site.js"></script>
+  <script type="module" src="../../telemetry.js"></script>
+  <style>
+    .essay-shell {
+      width: min(660px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4.5rem;
+    }
+
+    .essay-shell .essay-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      max-width: none;
+      margin: 0 0 0.75rem;
+    }
+
+    .essay-shell h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 1rem;
+    }
+
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .essay-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .essay-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .essay-shell h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.2vw, 1.48rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 2.35rem 0 0.85rem;
+    }
+
+    .essay-shell p {
+      font-family: var(--font-serif);
+      font-size: 1.07rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+      margin: 0 0 1.2rem;
+      overflow-wrap: break-word;
+    }
+
+    .essay-shell p a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+
+    .essay-shell p a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .essay-shell code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .essay-footer-links {
+      margin-top: 2.75rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .essay-footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .essay-footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .essay-shell {
+        width: min(660px, calc(100% - 1.75rem));
+        padding: 1.75rem 0 3.25rem;
+      }
+
+      .essay-shell p {
+        font-size: 1.01rem;
+        line-height: 1.74;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Back to Lifan Builds home">
+        <span class="pixel-mark" aria-hidden="true">LB</span>
+        <span>Lifan Builds</span>
+        <span class="wordmark-role">Builder Journal</span>
+      </a>
+      <nav aria-label="Article navigation">
+        <a href="../../#quests">Builds</a>
+        <a href="../">Journal</a>
+        <a href="../ai-builder-brief/">Daily Briefs</a>
+        <a href="../../#about">About</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle color theme">
+          <span data-theme-label>Light</span>
+          <kbd aria-hidden="true">T</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="essay-shell">
+      <p class="essay-eyebrow">Builder Retrospective · Local-First Tools &amp; Agent Workflows</p>
+      <h1>What Ten Projects Around My Parental Leave Taught Me</h1>
+      <div class="essay-meta">
+        <span>By Lifan Builds</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-12-15">December 15, 2026</time>
+        <span aria-hidden="true">·</span>
+        <span>4 min read</span>
+        <span aria-hidden="true">·</span>
+        <a href="../">All journal notes</a>
+      </div>
+
+      <p>
+        When Chrome 144 tightened local remote debugging, attaching an automation script to my regular browser popped up a permission modal and yanked keyboard focus out of my editor mid-sentence.
+      </p>
+      <p>
+        Flipping the connection fixed it. I put an unpacked extension inside Chrome that dials outward to a local WebSocket and works inside an unfocused tab group.
+      </p>
+      <p>
+        That small inversion set the tone for ten projects I shipped or reworked around my parental leave. I built seven from scratch, adapted one open-source Go CLI, and rebuilt two older projects.
+      </p>
+
+      <h2>Keeping tools quiet on my Mac</h2>
+      <p>
+        That Chrome 144 bridge became <a href="https://clifan.com/faster-mac-use/">Faster Mac Use</a>. Its background guard samples pointer coordinates at 50 Hz and checks frontmost-app focus every fifth tick, keeping cursor movement and window focus measurable while tasks run.
+      </p>
+      <p>
+        Quiet tabs exposed another snag around logins and SMS codes. I built <a href="https://github.com/lifan-builds/agent-autofill">Agent Autofill</a> around a Keychain-encrypted SQLite vault that hands logins to Chrome via one-time origin-bound handles. It reads SMS codes from <code>Messages.app</code> over Accessibility without Full Disk Access to <code>chat.db</code>. The parser strips quoted Tapback reactions, copyright years, and order or ZIP numbers before returning one code, and it pauses before submit so a person approves the click.
+      </p>
+      <p>
+        <a href="https://github.com/lifan-builds/foliofen-cli">Foliofen CLI</a> exports visible MyChart records into local Markdown and JSONL files with <code>0600</code> permissions. Parsing tables was straightforward, while accounts with proxy access carry a quiet risk where switching tabs could mix two charts into one store. An active-patient check verifies the visible chart label before writing, locking each export to the intended chart.
+      </p>
+      <p>
+        Living inside local assistants led me to revisit <a href="https://github.com/lifan-builds/perks-reminder">Perks Reminder</a>, a credit-card perks tracker I started in April 2025 without bank logins. Even a clean web app goes stale when you forget another tab before a monthly reset. In December 2026 I moved the web app to a private repo and rebuilt the public one around a TypeScript core, CLI, and MCP server with snapshot undo. That rewrite caught unscoped tips attaching HSBC instructions to Chase travel credits, so I keyed each guide by card and issuer.
+      </p>
+
+      <h2>Grounding agent work in checks</h2>
+      <p>
+        Parallel coding sessions hit quota limits quickly. I adapted Ahmad Fikril's MIT-licensed <code>agy-auth</code> into <a href="https://github.com/lifan-builds/quotaswitch">QuotaSwitch</a>, extending his Go switcher across Antigravity and OpenAI Codex accounts with a local gateway. To delegate tests and small edits safely, I added file-scoped execution. Read-only checks run in a sandbox, and edits run in a temporary Git checkout rejecting patches outside an explicit file list.
+      </p>
+      <p>
+        In Path of Exile 2, general models mixed older rules into build advice. Inspired by <code>某雷</code> and <code>pob4agents</code>, I built <a href="https://github.com/lifan-builds/poe2brain">poe2brain</a> to wrap headless LuaJIT Path of Building 2, an offline mechanics index, and crafting tools. On a paired six-task offline slice in <a href="https://github.com/lifan-builds/poe-bench">PoE-Bench</a> across five models, runs without local tools passed 0 of 30 trials while runs with the engine passed 29 of 30.
+      </p>
+
+      <h2>Showing uncertainty and raw sources</h2>
+      <p>
+        Mountain snow charts bothered me because eight inches tomorrow and eight inches ten days out look identical near freezing. I built <a href="https://close-snow.clifan.com/">CloseSnow</a> to blend six weather models with a <code>±1σ</code> band on each daily bar so model spread stays visible.
+      </p>
+      <p>
+        Retail sale pages hide bad math. In March 2026 I built a ski-gear scraper called <code>FreshPowder</code>, then rebuilt it in November into <a href="https://github.com/lifan-builds/clearcut">Clearcut</a>. One out-of-stock size can fake a deep discount badge, and rounding a 39.98 percent markdown up to 40 percent would clear a 40 percent filter. Binding sale price, reference price, stock, and URL to one size variant before unrounded decimal checks kept rankings honest.
+      </p>
+      <p>
+        Away from my desk, I wanted an Echo Show counter screen to show old iPhone photos without sponsored banners or cropped foreheads. Before writing <a href="https://github.com/lifan-builds/echoframe">EchoFrame</a>, I unpacked Vega OS 1.3 and Fire OS 5.5 bundles to see why forum fixes fail. Sinkholing four outbound ad-beacon domains at DNS stopped ad fill while keeping photos. Pairing vertical portraits around faces into <code>16:10</code> diptychs let the screen run with my laptop closed.
+      </p>
+      <p>
+        Morning reading broke down when recaps repeated unchecked benchmarks. I built <a href="https://clifan.com/journal/ai-builder-brief/">AI Builder Brief</a> on <code>CastForge</code>, an audio pipeline I later archived. Within 72 hours, an item qualifies only when it links a primary artifact like a release tag, paper, or filing, or matches two independent reports under one event ID.
+      </p>
+
+      <h2>Starting a repo offline</h2>
+      <p>
+        What stuck is how I start a repo. Before wiring a live account, API key, or device, I add an offline <code>demo</code> command into the real pipeline. Running <code>echoframe demo</code> pushes synthetic receipts, blurry frames, and portrait pairs through curation offline. Running <code>agent-autofill demo</code> runs an approved read, login handoff, and revocation in memory. Building that offline path first catches faulty assumptions before real data touches disk.
+      </p>
+
+      <nav class="essay-footer-links" aria-label="Related links">
+        <a href="../">← All Journal Notes</a>
+        <a href="../../faster-mac-use/">Faster Mac Use →</a>
+        <a href="../../#quests">All Builds →</a>
+        <a href="https://github.com/lifan-builds">GitHub ↗</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-base-bar">
+      <span class="footer-copy"><a href="../">← Back to Builder Journal</a> · <a href="../../">clifan.com</a> · 0 third-party trackers</span>
+      <button type="button" class="back-up-btn" data-back-to-top aria-label="Scroll back to top">
+        <svg class="pixel-up-icon" viewBox="0 0 9 9" width="11" height="11" aria-hidden="true">
+          <path fill="currentColor" d="M4 1h1v1H4zM3 2h3v1H3zM2 3h1v1H2zm2 0h1v5H4zm2 0h1v1H6zM1 4h1v1H1zm6 0h1v1H7z"/>
+        </svg>
+        <span>Back up</span>
+        <span class="back-up-pct" data-scroll-pct>TOP</span>
+      </button>
+    </div>
+  </footer>
+</body>
+</html>
