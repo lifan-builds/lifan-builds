@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-14T08:00:00Z</updated>
+  <updated>2026-12-15T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-15): OpenAI launches Skydive real-time voice/text macOS… · Anthropic adds /eval-builder in Claude Code…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-15.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-15.html</id>
+    <updated>2026-12-15T08:00:00Z</updated>
+    <summary>OpenAI ships Skydive real-time macOS computer use, Anthropic adds /eval-builder to Claude Code, npm sets a Feb 28, 2027 2FA-bypass cutoff, and the UK…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-14): DeepSeek ships MIT-licensed… · AIR Research exposes live AI Hulud worm poisoning…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-14.html" rel="alternate" type="text/html"/>
@@ -149,13 +156,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-24.html</id>
     <updated>2026-11-24T08:00:00Z</updated>
     <summary>Autonomous agents cross from code generation into live zero-day exploitation and kernel defense: Amazon Threat Intelligence documents Chinese-nexus operators using the open-source Cairn framework…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-23): Z.ai launches GLM-5.4, looping 28 layers twice… · OpenAI Chief Scientist publishes internal…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-23.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-23.html</id>
-    <updated>2026-11-23T08:00:00Z</updated>
-    <summary>Looped architectures, agent runtimes, and pre-install security gates dominate Monday&#x27;s releases: Z.ai ships GLM-5.4 by looping 28 layers of its 750B base twice with…</summary>
   </entry>
   <entry>
     <title>Turning unused Codex quotas into a bounded execution worker</title>
