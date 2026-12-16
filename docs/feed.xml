@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-15T18:00:00Z</updated>
+  <updated>2026-12-16T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-16): Google DeepMind launches Gemini Decision 2… · Google DeepMind unveils Gemini Titanium…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-16.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-16.html</id>
+    <updated>2026-12-16T08:00:00Z</updated>
+    <summary>Google ships Gemini Decision 2 and cyber-defense model Gemini Titanium alongside NVIDIA&#x27;s open-weight Nemotron 3.5 Decision 8B, while OpenAI demos runtime heap-exploit adaptation and…</summary>
+  </entry>
   <entry>
     <title>Growth and influence are still hard to hand off to AI</title>
     <link href="https://clifan.com/journal/#ai-growth-influence" rel="alternate" type="text/html"/>
@@ -170,13 +177,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-25.html</id>
     <updated>2026-11-25T08:00:00Z</updated>
     <summary>Frontier math drops, ultra-compact ternary coding weights, and sandbox-isolation limits anchor today&#x27;s engineering cycle: OpenAI posts eight November 24 Lean-backed preprints led by a…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-24): Autonomous Cairn agents discover and exploit MONAI… · OpenAI and Cisco open-source Shirudo eBPF runtime…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-24.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-24.html</id>
-    <updated>2026-11-24T08:00:00Z</updated>
-    <summary>Autonomous agents cross from code generation into live zero-day exploitation and kernel defense: Amazon Threat Intelligence documents Chinese-nexus operators using the open-source Cairn framework…</summary>
   </entry>
   <entry>
     <title>Turning unused Codex quotas into a bounded execution worker</title>
