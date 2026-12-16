@@ -22,7 +22,7 @@
     <link href="https://clifan.com/journal/ten-projects-parental-leave/" rel="alternate" type="text/html"/>
     <id>https://clifan.com/journal/ten-projects-parental-leave/</id>
     <updated>2026-12-15T18:00:00Z</updated>
-    <summary>Seven new builds, Ahmad Fikril&#x27;s Go CLI adapted into QuotaSwitch, and rebuilds of Perks Reminder and Clearcut around my parental leave.</summary>
+    <summary>Seven new builds, one adapted Go CLI, and two rebuilds around parental leave, from Chrome 144 tabs to offline demos.</summary>
   </entry>
   <entry>
     <title>AI Builder Brief (2026-12-15): OpenAI launches Skydive real-time voice/text macOS… · Anthropic adds /eval-builder in Claude Code…</title>
@@ -37,6 +37,13 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-12-14.html</id>
     <updated>2026-12-14T08:00:00Z</updated>
     <summary>DeepSeek ships MIT-licensed DeepSeek-V4.1-Flash-1214 as the AI Hulud worm poisons 385+ repos&#x27; agent configs, Microsoft tests Fool&#x27;s Gold against weight edits, and benchmarks show…</summary>
+  </entry>
+  <entry>
+    <title>What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control</title>
+    <link href="https://clifan.com/journal/faster-mac-use-chrome144-dom-diffs/" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/faster-mac-use-chrome144-dom-diffs/</id>
+    <updated>2026-12-13T18:00:00Z</updated>
+    <summary>Field telemetry from 23,186 local agent calls on macOS: bypassing Chrome 144 remote-debugging consent popups via an outbound MV3 bridge, cutting browser context burn 78%–94% with CRC-32 DOM diffs, and driving native macOS apps at 0.0 px cursor drift.</summary>
   </entry>
   <entry>
     <title>AI Builder Brief (2026-12-13): OpenAI ships GPT-6.3 Astra with visual/audio… · OpenAI adds 12 number-theory preprints; MIT&#x27;s…</title>
