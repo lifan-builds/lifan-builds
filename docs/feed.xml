@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-16T08:00:00Z</updated>
+  <updated>2026-12-17T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-17): Google DeepMind launches Gemini Live Duplex 1 and… · Meta launches Muse Ember 1.1 (1M ctx, $0.07/$0.35…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-17.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-17.html</id>
+    <updated>2026-12-17T08:00:00Z</updated>
+    <summary>Google ships full-duplex Gemini Live Duplex 1, Meta launches flat-rate Muse Ember 1.1, and Hugging Face brings Diffusers.js to WebGPU as Dirty Wrap and…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-16): Google DeepMind launches Gemini Decision 2… · Google DeepMind unveils Gemini Titanium…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-16.html" rel="alternate" type="text/html"/>
@@ -170,13 +177,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-26.html</id>
     <updated>2026-11-26T08:00:00Z</updated>
     <summary>Verification bottlenecks, mandatory MCP gateways, and multi-tenant inference bugs define today&#x27;s build cycle: Google Research&#x27;s Cogentic drops six November 25 complexity and number-theory preprints…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-25): OpenAI publishes Lean-checked 9/4… · PrismML ships Apache-2.0 Ternary Bonsai 2.5 27B at…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-25.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-25.html</id>
-    <updated>2026-11-25T08:00:00Z</updated>
-    <summary>Frontier math drops, ultra-compact ternary coding weights, and sandbox-isolation limits anchor today&#x27;s engineering cycle: OpenAI posts eight November 24 Lean-backed preprints led by a…</summary>
   </entry>
   <entry>
     <title>Turning unused Codex quotas into a bounded execution worker</title>

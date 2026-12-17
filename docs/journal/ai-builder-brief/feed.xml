@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-16T08:00:00Z</updated>
+  <updated>2026-12-17T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-17): Google DeepMind launches Gemini Live Duplex 1 and… · Meta launches Muse Ember 1.1 (1M ctx, $0.07/$0.35…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-17.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-17.html</id>
+    <updated>2026-12-17T08:00:00Z</updated>
+    <summary>Google ships full-duplex Gemini Live Duplex 1, Meta launches flat-rate Muse Ember 1.1, and Hugging Face brings Diffusers.js to WebGPU as Dirty Wrap and…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-16): Google DeepMind launches Gemini Decision 2… · Google DeepMind unveils Gemini Titanium…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-16.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-13.html</id>
     <updated>2026-11-13T08:00:00Z</updated>
     <summary>The most useful advances show how to measure agent scaffolding, deploy models under your own controls, and test defenses against persistent automated adversaries.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-12): AWS makes real service behavior the test oracle for… · AlphaProof Code verifies Signal properties while…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-12.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-12.html</id>
-    <updated>2026-11-12T08:00:00Z</updated>
-    <summary>The strongest advances put independent specifications, realistic feedback and explicit control around agents; Google&#x27;s new execution models make those architectural choices more immediately useful.</summary>
   </entry>
 </feed>
