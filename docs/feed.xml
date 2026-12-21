@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-17T08:00:00Z</updated>
+  <updated>2026-12-20T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-20): Meta releases Apache-2.0 Muse Glimmer 1.5; Unsloth… · Lukas Schwab maps linear per-task API costs across…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-20.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-20.html</id>
+    <updated>2026-12-20T08:00:00Z</updated>
+    <summary>Local 30B agents, code-graph MCP indexing, and macOS cloud VMs expand builder capacity, while per-task API bills, silent agent choices, and sudden cloud or…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-17): Google DeepMind launches Gemini Live Duplex 1 and… · Meta launches Muse Ember 1.1 (1M ctx, $0.07/$0.35…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-17.html" rel="alternate" type="text/html"/>
@@ -170,13 +177,6 @@
     <id>https://clifan.com/journal/#fmu-browser-routing</id>
     <updated>2026-11-26T18:00:00Z</updated>
     <summary>Antigravity’s built-in computer-use harness is pretty rough: it runs in a slow isolated webview that can’t see your logged-in Chrome tabs, and even after installing a fast MCP server, models still fall back to it or open a full browser just to read a YouTube transcript or search Google.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-26): Google Research Cogentic drops six preprints led by… · Anthropic migrates its Messages API from Python to…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-26.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-26.html</id>
-    <updated>2026-11-26T08:00:00Z</updated>
-    <summary>Verification bottlenecks, mandatory MCP gateways, and multi-tenant inference bugs define today&#x27;s build cycle: Google Research&#x27;s Cogentic drops six November 25 complexity and number-theory preprints…</summary>
   </entry>
   <entry>
     <title>Turning unused Codex quotas into a bounded execution worker</title>
