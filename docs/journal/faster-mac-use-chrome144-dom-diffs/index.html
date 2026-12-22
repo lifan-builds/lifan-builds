@@ -42,8 +42,8 @@
       border: 1px solid #26384b;
       overflow-x: auto;
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
+      font-size: 0.9rem;
+      line-height: 1.65;
     }
 
     .essay-shell pre code {
@@ -137,7 +137,7 @@
 
     .essay-fig figcaption {
       padding: 0.7rem 0.95rem;
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       color: #c5d4e2;
       border-top: 1px solid #26384b;
       line-height: 1.48;
@@ -207,7 +207,16 @@
         <time datetime="2026-12-13">December 13, 2026</time>
         <a href="https://github.com/lifan-builds/faster-mac-use">lifan-builds/faster-mac-use (v1.0.1)</a>
         <a href="../../faster-mac-use/?race=web-10op">Interactive 4-Way Race ↗</a>
+        <nav class="essay-toc" aria-label="On this page">
+          <a href="#section-1"><span>01</span> Latency by task</a>
+          <a href="#section-2"><span>02</span> Chrome 144</a>
+          <a href="#section-3"><span>03</span> Token costs</a>
+          <a href="#section-4"><span>04</span> Cursor drift</a>
+          <a href="#section-5"><span>05</span> Zero-tab CLIs</a>
+          <a href="#section-6"><span>06</span> Trade-offs</a>
+        </nav>
       </div>
+      <div class="essay-text">
 
       <p>
         For the past few months I have been running coding agents on my own MacBook all day — not inside a clean headless sandbox, but against the real Chrome profile where GitHub, Linear, cloud consoles, and community sites are already signed in, alongside native macOS apps like Calculator, Notes, and Finder.
@@ -243,7 +252,7 @@
         </div>
       </div>
 
-      <h2>1. Where latency actually goes across 23,186 local calls</h2>
+      <h2 id="section-1">1. Where latency actually goes across 23,186 local calls</h2>
       <p>
         Before optimizing anything, I instrumented every call path in <code>fmu</code> so <code>fmu --perf 7</code> breaks down median engine latency and observation mode locally (no remote telemetry — the logs never leave <code>~/.fmu/logs/</code>). Across those 23,186 calls:
       </p>
@@ -295,7 +304,7 @@
         Two findings stood out immediately. First, <strong>77.5%</strong> of all recorded snapshot observations were either compact <code>+/~/-</code> deltas or literal <code>unchanged</code> markers — proving that sending full accessibility snapshots on every turn is mostly paying to re-read static navigation chrome. Second, pushing repeated reads down to <code>0</code> tabs cut both latency and context size by more than an order of magnitude compared to driving a live DOM.
       </p>
 
-      <h2>2. Chrome 144 broke inbound CDP — so we inverted the bridge</h2>
+      <h2 id="section-2">2. Chrome 144 broke inbound CDP — so we inverted the bridge</h2>
       <p>
         Historically, attaching an agent to your real logged-in Chrome meant either launching Chrome with <code>--remote-debugging-port</code>, probing <code>DevToolsActivePort</code>, or using Chrome's <code>--autoConnect</code> flag. In Chrome 144, Google tightened local CDP attachment with an interactive <em>"Allow remote debugging?"</em> consent modal that steals foreground focus whenever a fresh client attaches.
       </p>
@@ -314,7 +323,7 @@
         Because the MV3 extension initiates an outbound loopback WebSocket connection to <code>127.0.0.1:19222/ext</code> (authenticated with a local pairing token), Chrome 144 never shows the remote-debugging consent modal on that path. Each caller's PID is read via <code>LOCAL_PEERPID</code> on the Unix socket so multiple concurrent agents (say Claude Code and Codex running at the same time) get isolated tab namespaces (<code>codex1:t1</code>, <code>claude1:t1</code>), color-coded <code>"Agent"</code> tab groups, and scoped cleanup: <code>cua.closeMyTabs()</code> only closes tabs created by that session and refuses to touch user-opened tabs unless explicitly forced.
       </p>
 
-      <h2>3. Why full accessibility snapshots burn 231,305 tokens in 10 clicks</h2>
+      <h2 id="section-3">3. Why full accessibility snapshots burn 231,305 tokens in 10 clicks</h2>
       <p>
         In a single-step demo, sending a 20,000-token accessibility tree looks harmless. In a 10-step agent loop, conversation history accumulates quadratically: turn 1's snapshot is re-billed on turns 2 through 10, turn 2's snapshot on turns 3 through 10, and so on.
       </p>
@@ -403,7 +412,7 @@
         </iframe>
       </div>
 
-      <h2>4. Driving native Mac apps at &lt;1 ms dirty diff and proving 0.0 px drift at 50 Hz</h2>
+      <h2 id="section-4">4. Driving native Mac apps at &lt;1 ms dirty diff and proving 0.0 px drift at 50 Hz</h2>
       <p>
         For native macOS apps, spawning an AppleScript or re-crawling the full Accessibility tree on every step is both slow (often 1–14 seconds) and fragile. <code>fmu</code> compiles a universal2 Swift helper (<code>src/fmu/native/fmu_ax.swift</code>) once and keeps it warm on <code>/tmp/fmu-ax.sock</code> with a 4,000-handle LRU cache of <code>AXUIElement</code> references and a dedicated <code>CFRunLoop</code> thread subscribed to <code>AXObserver</code> dirty-subtree notifications.
       </p>
@@ -421,7 +430,7 @@
         </figcaption>
       </figure>
 
-      <h2>5. Graduating repeated sites to zero-tab CLIs (<code>fmu headlessify</code> + 171 OpenCLI sites)</h2>
+      <h2 id="section-5">5. Graduating repeated sites to zero-tab CLIs (<code>fmu headlessify</code> + 171 OpenCLI sites)</h2>
       <p>
         Even a 281 ms DOM diff is wasteful if your agent checks the same forum, dashboard, or creator stats ten times a day. Browser DOM interaction is great for discovery and fallback, not steady-state repetition.
       </p>
@@ -445,7 +454,7 @@
         </figcaption>
       </figure>
 
-      <h2>6. Honest trade-offs: when NOT to use this</h2>
+      <h2 id="section-6">6. Honest trade-offs: when NOT to use this</h2>
       <div class="callout">
         <strong>Use a VM instead when running untrusted prompts.</strong> <code>faster-mac-use</code> is intentionally designed for driving <em>your own</em> logged-in Mac apps and browser profile while you keep working — which means it shares your local session trust boundary. If you are executing untrusted third-party prompts, scraping hostile sites, or need OS-level isolation, run a sandboxed VM (such as <a href="https://github.com/trycua/cua">Cua / Lume</a>) instead.
       </div>
@@ -472,6 +481,7 @@ fmu app Calculator click 7 Multiply 6 Equals &amp;&amp; fmu doctor</code></pre>
         <a href="https://github.com/lifan-builds/faster-mac-use">GitHub Repository ↗</a>
         <a href="https://github.com/lifan-builds/faster-mac-use/blob/main/benchmarks/paired/RESULTS.md">Paired Benchmark Results ↗</a>
         <a href="../">← All Journal Notes</a>
+      </div>
       </div>
     </article>
   </main>

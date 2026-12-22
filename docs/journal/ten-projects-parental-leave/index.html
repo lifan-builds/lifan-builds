@@ -58,7 +58,14 @@
         <time datetime="2026-12-15">December 15, 2026</time>
         <span>4 min read</span>
         <a href="../">All journal notes</a>
+        <nav class="essay-toc" aria-label="On this page">
+          <a href="#section-1"><span>01</span> Quiet Mac tools</a>
+          <a href="#section-2"><span>02</span> Checking agent work</a>
+          <a href="#section-3"><span>03</span> Uncertainty and sources</a>
+          <a href="#section-4"><span>04</span> Starting offline</a>
+        </nav>
       </div>
+      <div class="essay-text">
 
       <p>
         When Chrome 144 tightened local remote debugging, attaching an automation script to my regular browser popped up a permission modal and yanked keyboard focus out of my editor mid-sentence.
@@ -70,7 +77,7 @@
         That small inversion set the tone for ten projects I shipped or reworked around my parental leave. I built seven from scratch, adapted one open-source Go CLI, and rebuilt two older projects.
       </p>
 
-      <h2>Keeping tools quiet on my Mac</h2>
+      <h2 id="section-1">Keeping tools quiet on my Mac</h2>
       <p>
         That Chrome 144 bridge became <a href="https://clifan.com/faster-mac-use/">Faster Mac Use</a>. Its background guard samples pointer coordinates at 50 Hz and checks frontmost-app focus every fifth tick, keeping cursor movement and window focus measurable while tasks run.
       </p>
@@ -84,7 +91,7 @@
         Living inside local assistants led me to revisit <a href="https://github.com/lifan-builds/perks-reminder">Perks Reminder</a>, a credit-card perks tracker I started in April 2025 without bank logins. Even a clean web app goes stale when you forget another tab before a monthly reset. In December 2026 I moved the web app to a private repo and rebuilt the public one around a TypeScript core, CLI, and MCP server with snapshot undo. That rewrite caught unscoped tips attaching HSBC instructions to Chase travel credits, so I keyed each guide by card and issuer.
       </p>
 
-      <h2>Grounding agent work in checks</h2>
+      <h2 id="section-2">Grounding agent work in checks</h2>
       <p>
         Parallel coding sessions hit quota limits quickly. I adapted Ahmad Fikril's MIT-licensed <code>agy-auth</code> into <a href="https://github.com/lifan-builds/quotaswitch">QuotaSwitch</a>, extending his Go switcher across Antigravity and OpenAI Codex accounts with a local gateway. To delegate tests and small edits safely, I added file-scoped execution. Read-only checks run in a sandbox, and edits run in a temporary Git checkout rejecting patches outside an explicit file list.
       </p>
@@ -92,7 +99,7 @@
         In Path of Exile 2, general models mixed older rules into build advice. Inspired by <code>某雷</code> and <code>pob4agents</code>, I built <a href="https://github.com/lifan-builds/poe2brain">poe2brain</a> to wrap headless LuaJIT Path of Building 2, an offline mechanics index, and crafting tools. On a paired six-task offline slice in <a href="https://github.com/lifan-builds/poe-bench">PoE-Bench</a> across five models, runs without local tools passed 0 of 30 trials while runs with the engine passed 29 of 30.
       </p>
 
-      <h2>Showing uncertainty and raw sources</h2>
+      <h2 id="section-3">Showing uncertainty and raw sources</h2>
       <p>
         Mountain snow charts bothered me because eight inches tomorrow and eight inches ten days out look identical near freezing. I built <a href="https://close-snow.clifan.com/">CloseSnow</a> to blend six weather models with a <code>±1σ</code> band on each daily bar so model spread stays visible.
       </p>
@@ -106,7 +113,7 @@
         Morning reading broke down when recaps repeated unchecked benchmarks. I built <a href="https://clifan.com/journal/ai-builder-brief/">AI Builder Brief</a> on <code>CastForge</code>, an audio pipeline I later archived. Within 72 hours, an item qualifies only when it links a primary artifact like a release tag, paper, or filing, or matches two independent reports under one event ID.
       </p>
 
-      <h2>Starting a repo offline</h2>
+      <h2 id="section-4">Starting a repo offline</h2>
       <p>
         What stuck is how I start a repo. Before wiring a live account, API key, or device, I add an offline <code>demo</code> command into the real pipeline. Running <code>echoframe demo</code> pushes synthetic receipts, blurry frames, and portrait pairs through curation offline. Running <code>agent-autofill demo</code> runs an approved read, login handoff, and revocation in memory. Building that offline path first catches faulty assumptions before real data touches disk.
       </p>
@@ -117,6 +124,7 @@
         <a href="../../#quests">All Builds →</a>
         <a href="https://github.com/lifan-builds">GitHub ↗</a>
       </nav>
+      </div>
     </article>
   </main>
 

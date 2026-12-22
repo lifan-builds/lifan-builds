@@ -107,3 +107,6 @@
     }
   }, { capture: true, passive: true });
 })();
+
+// The standalone Brief reader shares this entry point but has no portfolio shell.
+if (document.querySelector('.publication .topbar.reader')) import('./jump.js');
