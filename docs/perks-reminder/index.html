@@ -19,8 +19,18 @@
   <meta name="twitter:description" content="Agent-first credit card perks memory with 14 MCP tools, SHA-256 reconciliation, 4d/7d safe-by .ics reminders, 1-click undo, and zero bank logins.">
   <meta name="twitter:image" content="https://clifan.com/perks-reminder/og.jpg">
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="../styles.css">
   <style>
+    .sp-bench-panel { margin-top: 32px; }
+    @media (min-width: 1100px) {
+      .recording-grid { grid-template-columns: minmax(540px, 46%) minmax(0, 1fr); }
+    }
+    @media (min-width: 901px) {
+      .sp-bars { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .sp-bars .sp-bar-row { display: flex; flex-direction: column; align-items: start; }
+      .sp-bar-val { font-size: 17px; }
+    }
     .sp-demo-img {
       display: block;
       width: 100%;
@@ -56,14 +66,14 @@
   </header>
 
   <main class="subpage-main wrap">
-    <section class="sp-hero-grid" aria-labelledby="pr-hero-heading">
+    <section class="recording-grid" aria-labelledby="pr-hero-heading">
       <div>
+        <h1 id="pr-hero-heading">Your AI remembers <span class="cover-headline-accent">every card perk.</span></h1>
+        <p class="subpage-lead">Credit card perks memory for AI agents across 88 U.S. cards, 376 credits, and 44 guides. Run locally over stdio MCP/CLI or sync via OAuth 2.1 Remote&nbsp;MCP.</p>
         <p class="status-line">
           <span class="status-indicator" aria-hidden="true"></span>
           <span>LOCAL &amp; REMOTE MCP · GLAMA A (#1) · 21★ GITHUB · 0 BANK LOGINS</span>
         </p>
-        <h1 id="pr-hero-heading">Your AI remembers <span class="cover-headline-accent">every card perk.</span></h1>
-        <p class="subpage-lead">Credit card perks memory for AI agents across 88 U.S. cards, 376 credits, and 44 guides. Run locally over stdio MCP/CLI or sync via OAuth 2.1 Remote&nbsp;MCP.</p>
 
         <div class="subpage-actions">
           <a class="button primary" href="https://github.com/lifan-builds/perks-reminder">View on GitHub (21★) ↗</a>
@@ -88,44 +98,41 @@
         </div>
       </div>
 
-      <aside class="sp-bench-panel" aria-labelledby="pr-bench-heading">
-        <div class="sp-bench-header">
-          <strong class="sp-bench-title" id="pr-bench-heading">Agent Memory vs. Manual Trackers</strong>
-          <span class="sp-bench-pill">Glama A · #1</span>
-        </div>
-
-        <div class="sp-bars" role="list" aria-label="Comparison of Perks Reminder MCP against bank-linked trackers and manual spreadsheets">
-          <div class="sp-bar-row is-winner" role="listitem">
-            <span class="sp-bar-label">Perks Reminder</span>
-            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-win" style="width: 100%"></div></div>
-            <span class="sp-bar-val">14 MCP tools</span>
-          </div>
-          <div class="sp-bar-row" role="listitem">
-            <span class="sp-bar-label">Bank-Linked Apps</span>
-            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-second" style="width: 42%"></div></div>
-            <span class="sp-bar-val">Plaid logins</span>
-          </div>
-          <div class="sp-bar-row" role="listitem">
-            <span class="sp-bar-label">Manual Sheets</span>
-            <div class="sp-bar-track" aria-hidden="true"><div class="sp-bar-fill is-warn" style="width: 18%"></div></div>
-            <span class="sp-bar-val">Stale cycles</span>
-          </div>
-        </div>
-
-        <div class="sp-bench-foot">
-          <span>88 cards · 376 credits · 44 guides · 13 issuers</span>
-          <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A (#1) ↗</a>
-        </div>
-      </aside>
+      <figure class="sp-showcase-figure">
+        <img class="sp-demo-img" src="assets/local-cli-demo.gif" width="1080" height="680" alt="Perks Reminder local CLI demo adding four sample cards, reconciling statement credits with SHA-256 deduplication, listing 4-day and 7-day safe-by deadlines, and showing snapshot undo entries">
+        <figcaption class="sp-showcase-caption">
+          <span>Real CLI session on a 4-card sample wallet: shorthand add, SHA-256 statement reconciliation, 4d/7d safe-by deadlines, and 1-click snapshot undo.</span>
+          <a href="https://www.perks-reminder.com/">EN / 中文 Web Companion ↗</a>
+        </figcaption>
+      </figure>
     </section>
 
-    <figure class="sp-showcase-figure">
-      <img class="sp-demo-img" src="assets/local-cli-demo.gif" width="1080" height="680" alt="Perks Reminder local CLI demo adding four sample cards, reconciling statement credits with SHA-256 deduplication, listing 4-day and 7-day safe-by deadlines, and showing snapshot undo entries">
-      <figcaption class="sp-showcase-caption">
-        <span>Real CLI session on a 4-card sample wallet: shorthand add, SHA-256 statement reconciliation, 4d/7d safe-by deadlines, and 1-click snapshot undo.</span>
-        <a href="https://www.perks-reminder.com/">EN / 中文 Web Companion ↗</a>
-      </figcaption>
-    </figure>
+    <aside class="sp-bench-panel" aria-labelledby="pr-bench-heading">
+      <div class="sp-bench-header">
+        <strong class="sp-bench-title" id="pr-bench-heading">Agent Memory vs. Manual Trackers</strong>
+        <span class="sp-bench-pill">Glama A · #1</span>
+      </div>
+
+      <div class="sp-bars" role="list" aria-label="Comparison of Perks Reminder MCP against bank-linked trackers and manual spreadsheets">
+        <div class="sp-bar-row is-winner" role="listitem">
+          <span class="sp-bar-label">Perks Reminder</span>
+          <span class="sp-bar-val">14 MCP tools</span>
+        </div>
+        <div class="sp-bar-row" role="listitem">
+          <span class="sp-bar-label">Bank-Linked Apps</span>
+          <span class="sp-bar-val">Plaid logins</span>
+        </div>
+        <div class="sp-bar-row" role="listitem">
+          <span class="sp-bar-label">Manual Sheets</span>
+          <span class="sp-bar-val">Stale cycles</span>
+        </div>
+      </div>
+
+      <div class="sp-bench-foot">
+        <span>88 cards · 376 credits · 44 guides · 13 issuers</span>
+        <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A (#1) ↗</a>
+      </div>
+    </aside>
 
     <section class="subpage-workbench" aria-label="Interactive Perks Reminder MCP and CLI workbench">
       <div class="subpage-toolbar">

@@ -27,10 +27,11 @@
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <title>Agent Autofill — Local personal-data broker for AI agents</title>
+  <link rel="stylesheet" href="../display.css">
   <style>
     :root {
       color-scheme: light;
-      --bg: #eaf0f4;
+      --bg: #f7f8fb;
       --surface: #f7fafc;
       --surface-strong: #ffffff;
       --code-bg: #101c26;
@@ -59,7 +60,7 @@
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0a1017;
+      --bg: #0d1120;
       --surface: #101923;
       --surface-strong: #15202d;
       --code-bg: #0c141d;
@@ -68,8 +69,8 @@
       --code-control: #1c2d3e;
       --code-control-hover: #263d54;
       --code-border: #2c4359;
-      --ink: #eef4f8;
-      --muted: #9db0c2;
+      --ink: #f7f4ef;
+      --muted: #b9c5d8;
       --bar-neutral: #5c748a;
       --line: #223244;
       --line-strong: #31475e;
@@ -129,7 +130,7 @@
     }
 
     .shell {
-      max-width: 1080px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 24px 20px 72px;
     }
@@ -252,19 +253,25 @@
       text-decoration: underline;
     }
 
-    .hero {
-      padding: 52px 0 40px;
+    .tour-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: clamp(32px, 4vw, 60px);
+      padding: 60px 0;
     }
 
     h1 {
       margin: 0 0 14px;
-      max-width: 18ch;
-      font-size: clamp(2.2rem, 4.5vw, 3.25rem);
-      line-height: 1.08;
+      font-family: "Folio Newsreader", Georgia, serif;
+      font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.04;
       letter-spacing: -0.03em;
-      font-weight: 800;
       text-wrap: balance;
     }
+
+    h1 span { color: var(--accent); }
 
     .lede {
       margin: 0 0 24px;
@@ -336,7 +343,7 @@
       color: var(--code-ink);
       border: none;
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 8px 10px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       font-weight: 600;
@@ -477,7 +484,7 @@
     }
 
     details.transcript {
-      margin: 10px 0 44px;
+      margin: 10px 0 0;
       padding: 10px 14px;
       background-color: var(--surface);
       border: 1px solid var(--line);
@@ -594,6 +601,7 @@
     }
 
     .arch-col p {
+      text-wrap: pretty;
       margin: 0;
       color: var(--muted);
       font-size: 14.5px;
@@ -771,7 +779,8 @@
         border-top: 1px solid var(--line);
       }
 
-      .hero {
+      .tour-layout {
+        grid-template-columns: minmax(0, 1fr);
         padding: 36px 0 28px;
       }
 
@@ -799,6 +808,20 @@
       }
     }
     @media (max-width: 640px) {
+      .topbar { position: relative; gap: 12px; padding-bottom: 8px; }
+      .theme-toggle { position: absolute; right: 0; top: 0; min-height: 36px; }
+      .nav-links { width: 100%; gap: 4px 10px; justify-content: space-between; font-size: 13px; }
+      .nav-links a { padding-block: 10px; }
+      .brand-group { max-width: calc(100% - 64px); font-size: 13px; gap: 6px; }
+      .install-bar { gap: 6px; padding: 8px; }
+      .install-bar code { font-size: 12px; }
+      .copy-btn { padding-inline: 7px; }
+      .guard-inline { font-size: 12px; }
+      .install-meta { padding: 6px; }
+      .install-tab { padding-inline: 7px; }
+      .install-switch { justify-content: space-between; width: 100%; }
+      .install-tab, .copy-btn, .btn, .config-tab { min-height: 44px; }
+      .actions a { width: 100%; }
       .theme-toggle kbd {
         display: none;
       }
@@ -833,8 +856,9 @@
     </header>
 
     <main>
+    <div class="tour-layout">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Give your agent the exact information it needs.</h1>
+      <h1 id="hero-title">Give your agent the <span>exact information</span> it needs.</h1>
       <p class="lede">
         A local-first personal vault and MCP broker for macOS. Share selected profile fields, origin-bound logins, and 2FA codes with Claude, Codex, and Cursor—while keeping final submission yours.
       </p>
@@ -883,6 +907,8 @@
         <p>Every time an AI agent hits a form, you end up retyping your address, pasting a password into chat, or hunting down a verification code. Agent Autofill is a local-first personal vault for AI agents on your Mac. Start from Chrome: it organizes saved addresses, confirms Home versus Work, and remembers those meanings across tasks. When a site needs a login or a two-factor code, it hands off a one-time, origin-bound token and pulls the code from connected email or Messages so your raw password never enters model context. And before anything is submitted, you stay in control.</p>
       </details>
     </section>
+
+    </div>
 
     <section class="section" aria-labelledby="how-title">
       <div class="section-head">

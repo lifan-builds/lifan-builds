@@ -3,8 +3,8 @@ const BUILD_DATA = {
     name: 'Faster Mac Use (fmu)',
     route: 'clifan.com/faster-mac-use/',
     href: 'faster-mac-use/',
-    art: 'faster-mac-use/cover.jpg',
-    artFallback: 'faster-mac-use/assets/swarm-vs-mcp-demo.svg',
+    art: 'assets/project-fmu-diagram.svg',
+    command: 'uvx faster-mac-use mcp',
     repo: 'https://github.com/lifan-builds/faster-mac-use',
     repoLabel: 'lifan-builds/faster-mac-use ↗',
     summary: 'Background multi-cursor browser & macOS computer-use engine with zero-tab fmu site auto-learning, 171+ OpenCLI adapters over one MV3 bridge, and 2026 WebMCP.',
@@ -35,7 +35,8 @@ const BUILD_DATA = {
     name: 'Agent Autofill',
     route: 'clifan.com/agent-autofill/',
     href: 'agent-autofill/',
-    art: 'agent-autofill/cover.jpg',
+    art: 'assets/project-autofill-diagram.svg',
+    command: 'uv tool install agent-autofill',
     repo: 'agent-autofill/demo/',
     repoLabel: 'Interactive approval demo →',
     summary: 'Local-first personal vault and MCP broker for macOS agents. Share scoped fields, origin-bound logins, and 2FA codes with explicit human approval.',
@@ -69,8 +70,8 @@ const BUILD_DATA = {
     name: 'QuotaSwitch',
     route: 'clifan.com/quotaswitch/',
     href: 'quotaswitch/',
-    art: 'quotaswitch/cover.jpg',
-    artFallback: 'assets/project-quotaswitch-diagram.svg',
+    art: 'assets/project-quotaswitch-diagram.svg',
+    command: 'go install github.com/lifan-builds/quotaswitch/cmd/quotaswitch@latest',
     repo: 'https://github.com/lifan-builds/quotaswitch',
     repoLabel: 'lifan-builds/quotaswitch ↗',
     summary: '30s multi-account rotator and local OpenAI-compatible gateway (127.0.0.1:18455/v1) for Antigravity (agy) and Codex with expiry-first API credit draining.',
@@ -100,7 +101,8 @@ const BUILD_DATA = {
     name: 'Clearcut',
     route: 'clifan.com/clearcut/',
     href: 'clearcut/',
-    art: 'clearcut/cover.jpg',
+    art: 'assets/project-clearcut-diagram.svg',
+    command: 'clearcut-hub serve --port 8760',
     repo: 'https://clearcut.clifan.com/',
     repoLabel: 'Launch Clearcut Hub ↗',
     summary: 'Multi-catalog specialist gear deal engine powering 5 worlds—Snow, Cycling, Tools, Camp, and Water—across 100 retailers.',
@@ -131,7 +133,8 @@ const BUILD_DATA = {
     name: 'EchoFrame',
     route: 'clifan.com/echoframe/',
     href: 'echoframe/',
-    art: 'echoframe/cover.jpg',
+    art: 'assets/project-echoframe-diagram.svg',
+    command: 'git clone https://github.com/lifan-builds/echoframe.git',
     repo: 'https://github.com/lifan-builds/echoframe',
     repoLabel: 'lifan-builds/echoframe ↗',
     summary: 'Turn Amazon Echo Show (Vega OS & Fire OS) into an ad-free, zero-crop AI-curated iPhone photo frame with 1600×960 portrait diptychs and Juno DNS sinkholing.',
@@ -160,7 +163,8 @@ const BUILD_DATA = {
     name: 'FreshPowder',
     route: 'clifan.com/freshpowder/',
     href: 'freshpowder/',
-    art: 'freshpowder/cover.jpg',
+    art: 'assets/project-freshpowder-diagram.svg',
+    command: 'open https://freshpowder.clifan.com/',
     repo: 'https://freshpowder.clifan.com/',
     repoLabel: 'Launch live deal finder ↗',
     summary: 'Ski and snowboard deal aggregator across 28 North American retailers, normalized across USD/CAD and filtered by exact size and budget.',
@@ -191,7 +195,8 @@ const BUILD_DATA = {
     name: 'Perks Reminder',
     route: 'clifan.com/perks-reminder/',
     href: 'perks-reminder/',
-    art: 'perks-reminder/cover.jpg',
+    art: 'assets/project-perks-diagram.svg',
+    command: 'npx -y perks-reminder mcp',
     repo: 'https://github.com/lifan-builds/perks-reminder',
     repoLabel: 'lifan-builds/perks-reminder ↗',
     summary: 'Agent-first open-source credit card perks memory (AGPL-3.0-only core + MIT skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools with zero bank logins.',
@@ -222,7 +227,8 @@ const BUILD_DATA = {
     name: 'AI Builder Brief',
     route: 'clifan.com/ai-builder-brief/',
     href: 'ai-builder-brief/',
-    art: 'ai-builder-brief/cover-wide.jpg',
+    art: 'assets/project-brief-diagram.svg',
+    command: 'open https://clifan.com/ai-builder-brief/',
     repo: 'journal/ai-builder-brief/',
     repoLabel: 'Browse 91 daily briefs →',
     summary: 'Source-linked daily AI engineering developments and builder field notes distilled into evidence-gated Top 10 briefs with primary receipts.',
@@ -250,7 +256,8 @@ const BUILD_DATA = {
     name: 'Nitan Podcast (泥潭播客)',
     route: 'clifan.com/nitan-podcast/',
     href: 'nitan-podcast/',
-    art: 'nitan-podcast/cover.jpg',
+    art: 'assets/project-nitan-diagram.svg',
+    command: 'open https://clifan.com/nitan-podcast/',
     repo: 'https://github.com/lifan-builds/nitan-podcast',
     repoLabel: 'lifan-builds/nitan-podcast ↗',
     summary: 'Weekly six-minute Chinese audio digest synthesized from high-signal USCardForum discussions and shipped with verified thread receipts via RSS.',
@@ -286,8 +293,8 @@ const BUILD_DATA = {
     name: 'Foliofen CLI',
     route: 'clifan.com/foliofen-cli/',
     href: 'foliofen-cli/',
-    art: 'foliofen-cli/cover.jpg',
-    artFallback: 'assets/project-foliofen-diagram.svg',
+    art: 'assets/project-foliofen-diagram.svg',
+    command: 'npx @lifan-builds/foliofen-cli demo',
     repo: 'https://github.com/lifan-builds/foliofen-cli',
     repoLabel: 'lifan-builds/foliofen-cli ↗',
     summary: 'Local-first CLI for exporting patient-owned Epic MyChart health records into deterministic Markdown or JSONL with zero cloud custody.',
@@ -317,8 +324,8 @@ const BUILD_DATA = {
     name: 'CastForge',
     route: 'clifan.com/castforge/',
     href: 'castforge/',
-    art: 'castforge/cover.jpg',
-    artFallback: 'assets/project-castforge-diagram.svg',
+    art: 'assets/project-castforge-diagram.svg',
+    command: 'pip install castforge',
     repo: 'https://pypi.org/project/castforge/',
     repoLabel: 'PyPI: castforge 0.1.3 ↗',
     summary: 'Open-source Python framework for source-transparent podcast pipelines with StoryCluster evidence gates, NotebookLM audio, and atomic R2 + RSS checks.',
@@ -350,7 +357,8 @@ const BUILD_DATA = {
     name: 'CloseSnow',
     route: 'clifan.com/close-snow/',
     href: 'close-snow/',
-    art: 'close-snow/cover.jpg',
+    art: 'assets/project-close-snow-diagram.svg',
+    command: 'open https://close-snow.clifan.com/',
     repo: 'https://close-snow.clifan.com/',
     repoLabel: 'Launch close-snow.clifan.com ↗',
     summary: 'Open-physics 15-day mountain snow forecaster across 120 Ikon & Epic ski resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA SNOTEL ground-truth.',
@@ -381,7 +389,8 @@ const BUILD_DATA = {
     name: 'poe2brain',
     route: 'clifan.com/poe2brain/',
     href: 'poe2brain/',
-    art: 'poe2brain/cover.jpg',
+    art: 'assets/project-poe2brain-diagram.svg',
+    command: 'uv run poe2 bootstrap pob2 && uv run poe2 ninja search --preset sleeper',
     repo: 'https://poe2brain.clifan.com/',
     repoLabel: 'Launch poe2brain.clifan.com ↗',
     summary: 'Agent-native Path of Exile 2 (Patch 0.5.5) intelligence engine pairing headless LuaJIT PoB2 dewatering, offline SQLite ground truth, 353 sleeper builds, and 45 MCP tools.',
@@ -477,88 +486,57 @@ if (themeBtn) {
   });
 }
 
-// 2. Interactive Build Stage, Sliding Glider & Project-Specific Architecture Schematics
+// 2. Interactive Build Stage & Project-Specific Architecture Schematics
 const stageTabsContainer = document.querySelector('.stage-tabs');
 const stageTabs = [...document.querySelectorAll('.stage-tab[data-build]')];
 const releaseCards = [...document.querySelectorAll('.release-card[data-build]')];
 const ledgerRows = [...document.querySelectorAll('.ledger-row[data-pillars]')];
+const stageZoom = document.querySelector('.stage-zoom');
+stageZoom?.addEventListener('click', () => {
+  const zoomed = stageZoom.getAttribute('aria-pressed') === 'true';
+  stageZoom.setAttribute('aria-pressed', String(!zoomed));
+  stageZoom.textContent = zoomed ? 'Enlarge diagram' : 'Fit diagram to screen';
+});
+
+const stageCommand = document.getElementById('stage-command');
+const stageCopy = document.getElementById('stage-copy');
+let copyReset;
+
+stageCopy?.addEventListener('click', async () => {
+  const command = stageCommand.textContent;
+  let message;
+  try {
+    await navigator.clipboard.writeText(command);
+    message = 'Copied';
+  } catch {
+    message = 'Select and copy';
+  }
+  if (stageCommand.textContent !== command) return;
+  stageCopy.textContent = message;
+  clearTimeout(copyReset);
+  copyReset = setTimeout(() => { stageCopy.textContent = 'Copy'; }, 2000);
+});
+
 const stageBody = document.getElementById('stage-body-panel');
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function createTabGlider(container, buttons, isActive) {
-  if (!container || buttons.length === 0) return () => {};
-  const glider = document.createElement('span');
-  glider.className = 'tab-glider';
-  glider.setAttribute('aria-hidden', 'true');
-  container.prepend(glider);
-  let ready = false;
+const compactStage = window.matchMedia('(max-width: 900px)');
 
-  const sync = (instant = false) => {
-    const activeBtn = buttons.find(isActive) || buttons[0];
-    if (!activeBtn || activeBtn.offsetWidth === 0) {
-      container.classList.remove('has-glider');
-      glider.style.opacity = '0';
-      ready = false;
-      return;
+function syncStageTabs() {
+  stageTabsContainer.setAttribute('aria-orientation', compactStage.matches ? 'horizontal' : 'vertical');
+  const active = stageTabsContainer.querySelector('[aria-selected="true"]');
+  if (compactStage.matches && active) {
+    const rect = active.getBoundingClientRect();
+    const strip = stageTabsContainer.getBoundingClientRect();
+    if (rect.left < strip.left || rect.right > strip.right) {
+      stageTabsContainer.scrollLeft += rect.left - strip.left - 12;
     }
-    if (instant || !ready) {
-      glider.style.transition = 'none';
-    } else {
-      glider.style.transition = '';
-    }
-    glider.style.width = `${activeBtn.offsetWidth}px`;
-    glider.style.height = `${activeBtn.offsetHeight}px`;
-    glider.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-    glider.style.opacity = '1';
-    container.classList.add('has-glider');
-    if (instant || !ready) {
-      void glider.offsetWidth;
-      glider.style.transition = '';
-      ready = true;
-    }
-  };
-
-  sync(true);
-  window.addEventListener('resize', () => sync(true), { passive: true });
-  return sync;
+  }
 }
 
-const syncStageGlider = createTabGlider(
-  stageTabsContainer,
-  stageTabs,
-  tab => tab.getAttribute('aria-selected') === 'true'
-);
-
-function animateStageMetrics(metricsEl) {
-  if (!metricsEl || prefersReducedMotion()) return;
-  const valEls = [...metricsEl.querySelectorAll('.stage-metric-val')];
-  for (const el of valEls) {
-    const raw = el.dataset.finalVal || el.textContent || '';
-    if (raw.includes(':')) continue;
-    const match = raw.match(/^([<>±\s]*)(\d+(?:\.\d+)?)(.*)$/);
-    if (!match) continue;
-    const [, prefix, numStr, suffix] = match;
-    const target = Number.parseFloat(numStr);
-    if (!Number.isFinite(target) || target === 0) continue;
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-    const start = performance.now();
-    const duration = 260;
-
-    const tick = now => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const cur = target * (0.35 + 0.65 * eased);
-      const formatted = decimals > 0 ? cur.toFixed(decimals) : String(Math.round(cur));
-      el.textContent = `${prefix}${formatted}${suffix}`;
-      if (t < 1) {
-        el._rafId = requestAnimationFrame(tick);
-      } else {
-        el.textContent = raw;
-      }
-    };
-    if (el._rafId) cancelAnimationFrame(el._rafId);
-    el._rafId = requestAnimationFrame(tick);
-  }
+if (stageTabsContainer) {
+  syncStageTabs();
+  compactStage.addEventListener('change', syncStageTabs);
 }
 
 let currentBuildKey = 'fmu';
@@ -574,7 +552,8 @@ function selectBuild(key) {
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
   }
-  syncStageGlider();
+  stageBody?.setAttribute('aria-labelledby', 'tab-' + key);
+  syncStageTabs();
 
   for (const card of releaseCards) {
     card.classList.toggle('is-active', card.dataset.build === key);
@@ -601,27 +580,24 @@ function selectBuild(key) {
   if (nameEl) nameEl.textContent = item.name;
   if (routeEl) routeEl.textContent = item.route;
   if (summaryEl) summaryEl.textContent = item.summary;
-  if (signalSvgEl && item.diagram) signalSvgEl.innerHTML = item.diagram;
-  if (stageArtEl && item.art) {
-    stageArtEl.onerror = item.artFallback
-      ? () => {
-          stageArtEl.onerror = null;
-          stageArtEl.src = item.artFallback;
-        }
-      : null;
-    stageArtEl.src = item.art;
+  if (signalSvgEl && item.diagram) {
+    signalSvgEl.innerHTML = item.diagram;
+    signalSvgEl.parentElement.scrollLeft = 0;
+    signalSvgEl.setAttribute('aria-label', item.name + ' architecture');
   }
+  stageArtEl.src = item.art;
 
   if (metricsEl) {
     metricsEl.innerHTML = item.metrics
       .map(
         m =>
-          `<div class="stage-metric-cell"><span class="stage-metric-val" data-final-val="${m.val.replace(/"/g, '&quot;')}">${m.val}</span><span class="stage-metric-lbl">${m.lbl}</span></div>`
+          `<div class="stage-metric-cell"><span class="stage-metric-val">${m.val}</span><span class="stage-metric-lbl">${m.lbl}</span></div>`
       )
       .join('');
-    if (changed) animateStageMetrics(metricsEl);
   }
   if (traceEl) traceEl.innerHTML = item.trace;
+  stageCommand.textContent = item.command;
+  stageCopy.textContent = 'Copy';
   if (primaryLink) {
     primaryLink.href = item.href;
     primaryLink.textContent = `Open ${item.route} →`;
@@ -632,18 +608,29 @@ function selectBuild(key) {
   }
 }
 
-for (const tab of stageTabs) {
+for (const [index, tab] of stageTabs.entries()) {
   tab.addEventListener('click', () => selectBuild(tab.dataset.build));
+  tab.addEventListener('keydown', event => {
+    moveStageTab(event, index);
+  });
+}
+
+function moveStageTab(event, index) {
+  const next = {
+    [compactStage.matches ? 'ArrowLeft' : 'ArrowUp']: (index + stageTabs.length - 1) % stageTabs.length,
+    [compactStage.matches ? 'ArrowRight' : 'ArrowDown']: (index + 1) % stageTabs.length,
+    Home: 0,
+    End: stageTabs.length - 1
+  }[event.key];
+  if (!Number.isInteger(next)) return;
+  event.preventDefault();
+  selectBuild(stageTabs[next].dataset.build);
+  stageTabs[next].focus();
 }
 
 for (const card of releaseCards) {
   card.addEventListener('mouseenter', () => selectBuild(card.dataset.build));
   card.addEventListener('focusin', () => selectBuild(card.dataset.build));
-  card.addEventListener('pointermove', e => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  });
 }
 
 for (const row of ledgerRows) {
@@ -653,7 +640,7 @@ for (const row of ledgerRows) {
   }
 }
 
-// 3. Interactive Cover Portal, Constellation Canvas & Click-to-Open Workbench
+// 3. Interactive Cover Portal & Click-to-Open Workbench
 const coverPortal = document.getElementById('cover-portal');
 const fullWorkbench = document.getElementById('full-workbench');
 const coverCards = [...document.querySelectorAll('.cover-card[data-open-pillar]')];
@@ -668,18 +655,20 @@ const heroConceptPills = [...document.querySelectorAll('.focus-item[data-concept
 
 const COVER_TICKER_DATA = {
   local: {
-    tag: '01 · LOCAL',
+    tag: 'Local tools',
     links: [
       ['faster-mac-use/', 'Faster Mac Use'],
+      ['poe2brain/', 'poe2brain'],
       ['agent-autofill/', 'Agent Autofill'],
       ['close-snow/', 'CloseSnow'],
       ['quotaswitch/', 'QuotaSwitch'],
       ['perks-reminder/', 'Perks Reminder'],
-      ['foliofen-cli/', 'Foliofen CLI']
+      ['foliofen-cli/', 'Foliofen CLI'],
+      ['echoframe/', 'EchoFrame']
     ]
   },
   ml: {
-    tag: '02 · ML',
+    tag: 'Applied ML',
     links: [
       ['close-snow/', 'CloseSnow'],
       ['ai-builder-brief/', 'AI Builder Brief'],
@@ -689,7 +678,7 @@ const COVER_TICKER_DATA = {
     ]
   },
   agents: {
-    tag: '03 · AGENTS',
+    tag: 'AI agents',
     links: [
       ['faster-mac-use/', 'Faster Mac Use'],
       ['agent-autofill/', 'Agent Autofill'],
@@ -699,33 +688,25 @@ const COVER_TICKER_DATA = {
     ]
   },
   eval: {
-    tag: '04 · EVALS',
+    tag: 'Evaluation',
     links: [
       ['faster-mac-use/', '114× token benchmark'],
       ['close-snow/', '2.37" SNOTEL MAE'],
-      ['journal/ai-builder-brief/', '91 primary-source briefs']
+      ['journal/ai-builder-brief/', document.querySelector('[data-brief-count]')?.textContent + ' primary-source briefs']
     ]
   }
 };
 
-function updateConceptDOM(concept) {
+function updateConceptDOM(concept, leadBuild = CONCEPT_LEAD_BUILD[concept]) {
   for (const chip of conceptChips) {
     chip.setAttribute('aria-pressed', String(chip.dataset.concept === concept));
   }
   for (const pill of heroConceptPills) {
     pill.classList.toggle('is-active', concept === 'all' ? pill.dataset.conceptPill === 'local' : pill.dataset.conceptPill === concept);
   }
-  for (const card of releaseCards) {
-    const pillars = (card.dataset.pillars || '').split(/\s+/);
-    const match = concept === 'all' || pillars.includes(concept);
-    card.classList.toggle('is-dimmed', !match);
+  for (const entry of [...releaseCards, ...ledgerRows]) {
+    entry.hidden = concept !== 'all' && !entry.dataset.pillars.split(/\s+/).includes(concept);
   }
-  for (const row of ledgerRows) {
-    const pillars = (row.dataset.pillars || '').split(/\s+/);
-    const match = concept === 'all' || pillars.includes(concept);
-    row.classList.toggle('is-dimmed', !match);
-  }
-  const leadBuild = CONCEPT_LEAD_BUILD[concept];
   if (leadBuild) selectBuild(leadBuild);
 }
 
@@ -750,8 +731,6 @@ function applyConceptFilter(concept) {
   runViewTransition(() => updateConceptDOM(concept));
 }
 
-let startCoverLoop = null;
-
 function syncWorkbenchUrl(isOpen, concept = 'all', hash = '') {
   const url = new URL(window.location.href);
   if (isOpen) {
@@ -766,21 +745,24 @@ function syncWorkbenchUrl(isOpen, concept = 'all', hash = '') {
   history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
 
-function openWorkbench(concept = 'all', scrollSelector = null) {
+function openWorkbench(concept = 'all', scrollSelector = null, build) {
   if (!coverPortal || !fullWorkbench) return;
   const doOpen = () => {
     document.body.setAttribute('data-cover', 'open');
     coverPortal.hidden = true;
     fullWorkbench.hidden = false;
-    updateConceptDOM(concept);
-    syncStageGlider(true);
+    updateConceptDOM(concept, build);
     syncWorkbenchUrl(true, concept, scrollSelector && scrollSelector.startsWith('#') ? scrollSelector : '');
     if (typeof updateScrollTelemetry === 'function') updateScrollTelemetry();
   };
   const scrollAfterOpen = () => {
     const target = scrollSelector && document.querySelector(scrollSelector);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (target) target.scrollIntoView({ behavior, block: 'start' });
+    else {
+      window.scrollTo({ top: 0, behavior });
+      stageTabsContainer.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    }
   };
 
   runViewTransition(doOpen, scrollAfterOpen);
@@ -793,41 +775,59 @@ function closeWorkbench() {
     fullWorkbench.hidden = true;
     coverPortal.hidden = false;
     syncWorkbenchUrl(false);
-    if (startCoverLoop) startCoverLoop();
+    coverOpenAllBtn.focus({ preventScroll: true });
     if (typeof updateScrollTelemetry === 'function') updateScrollTelemetry();
   };
   runViewTransition(doClose);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
-for (const card of coverCards) {
-  const pillar = card.dataset.openPillar;
-  const syncTicker = () => {
-    for (const c of coverCards) c.classList.toggle('is-focused', c === card);
-    const info = COVER_TICKER_DATA[pillar];
-    if (info && coverTickerTag && coverTickerText && coverTickerTag.textContent !== info.tag) {
-      coverTickerTag.textContent = info.tag;
-      coverTickerText.classList.add('is-swapping');
-      window.clearTimeout(coverTickerText._swapTimer);
-      coverTickerText._swapTimer = window.setTimeout(() => {
-        coverTickerText.innerHTML = info.links
-          .map(([href, label]) => `<a href="${href}">${label}</a>`)
-          .join('');
-        coverTickerText.classList.remove('is-swapping');
-      }, 85);
-    }
-  };
-  card.addEventListener('mouseenter', syncTicker);
-  card.addEventListener('focus', syncTicker);
-  card.addEventListener('pointermove', e => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  });
-  card.addEventListener('click', () => {
-    openWorkbench(pillar, '#quests');
+function showCategory(card) {
+  if (card.getAttribute('aria-selected') === 'true') return;
+  for (const tab of coverCards) {
+    tab.setAttribute('aria-selected', String(tab === card));
+    tab.tabIndex = tab === card ? 0 : -1;
+  }
+
+  const info = COVER_TICKER_DATA[card.dataset.openPillar];
+  document.getElementById('cover-ticker').setAttribute('aria-labelledby', card.id);
+  coverTickerTag.textContent = info.tag;
+  coverTickerText.replaceChildren(...info.links.map(([href, label]) => {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    return link;
+  }));
+  if (!prefersReducedMotion()) {
+    coverTickerText.animate([{ opacity: .55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 220, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+  }
+}
+
+for (const [index, card] of coverCards.entries()) {
+  card.addEventListener('click', () => showCategory(card));
+  card.addEventListener('keydown', event => {
+    const step = window.matchMedia('(max-width: 960px)').matches ? 2 : 1;
+    const next = {
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      ArrowUp: index - step,
+      ArrowDown: index + step,
+      Home: 0,
+      End: coverCards.length - 1
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    const target = coverCards[(next + coverCards.length) % coverCards.length];
+    showCategory(target);
+    target.focus();
   });
 }
+
+document.getElementById('cover-filter')?.addEventListener('click', () => {
+  const active = coverCards.find(card => card.getAttribute('aria-selected') === 'true');
+  openWorkbench(active.dataset.openPillar, '#quests');
+});
 
 if (coverOpenAllBtn) {
   coverOpenAllBtn.addEventListener('click', () => openWorkbench('all'));
@@ -868,7 +868,7 @@ if (coverPortal && fullWorkbench) {
     if (pillar && CONCEPT_LEAD_BUILD[pillar]) {
       updateConceptDOM(pillar);
     }
-    requestAnimationFrame(() => syncStageGlider(true));
+    requestAnimationFrame(syncStageTabs);
   }
 }
 
@@ -878,107 +878,6 @@ for (const chip of conceptChips) {
     applyConceptFilter(concept);
     syncWorkbenchUrl(true, concept, window.location.hash);
   });
-}
-
-// Interactive Signal Constellation Canvas on Cover Portal
-const coverCanvas = document.getElementById('cover-canvas');
-if (coverCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const ctx = coverCanvas.getContext('2d');
-  let width = 0;
-  let height = 0;
-  const pointer = { x: -999, y: -999 };
-  const nodes = Array.from({ length: 24 }, (_, i) => ({
-    x: ((i * 97) % 100) / 100,
-    y: ((i * 53 + 17) % 100) / 100,
-    vx: ((i % 2 === 0 ? 1 : -1) * (0.08 + (i % 5) * 0.02)),
-    vy: (((i % 3 === 0 ? 1 : -1)) * (0.06 + (i % 4) * 0.02)),
-    r: i % 4 === 0 ? 2.6 : 1.8
-  }));
-
-  function resizeCanvas() {
-    const rect = coverCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = rect.width;
-    height = rect.height;
-    coverCanvas.width = width * dpr;
-    coverCanvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-  if (coverPortal) {
-    coverPortal.addEventListener('pointermove', e => {
-      const rect = coverCanvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    });
-    coverPortal.addEventListener('pointerleave', () => {
-      pointer.x = -999;
-      pointer.y = -999;
-    });
-  }
-
-  let coverRafId = 0;
-
-  function drawCoverField() {
-    coverRafId = 0;
-    if (!coverPortal || coverPortal.hidden) return;
-    ctx.clearRect(0, 0, width, height);
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    const dotColor = isDark ? 'rgba(102, 166, 255, 0.36)' : 'rgba(8, 71, 196, 0.24)';
-    const lineColor = isDark ? 'rgba(52, 211, 153, 0.14)' : 'rgba(8, 102, 78, 0.11)';
-
-    for (const n of nodes) {
-      n.x += n.vx / Math.max(width, 300);
-      n.y += n.vy / Math.max(height, 300);
-      if (n.x < 0.02 || n.x > 0.98) n.vx *= -1;
-      if (n.y < 0.04 || n.y > 0.96) n.vy *= -1;
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      const ax = a.x * width;
-      const ay = a.y * height;
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const bx = b.x * width;
-        const by = b.y * height;
-        const dist = Math.hypot(ax - bx, ay - by);
-        if (dist < 155) {
-          ctx.strokeStyle = lineColor;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(bx, by);
-          ctx.stroke();
-        }
-      }
-      if (pointer.x > 0) {
-        const pDist = Math.hypot(ax - pointer.x, ay - pointer.y);
-        if (pDist < 180) {
-          ctx.strokeStyle = dotColor;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = dotColor;
-      ctx.beginPath();
-      ctx.arc(ax, ay, a.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    coverRafId = requestAnimationFrame(drawCoverField);
-  }
-  startCoverLoop = () => {
-    if (!coverRafId && coverPortal && !coverPortal.hidden) {
-      resizeCanvas();
-      coverRafId = requestAnimationFrame(drawCoverField);
-    }
-  };
-  startCoverLoop();
 }
 
 // 4. Interactive Evaluation Loop (About Me)
@@ -1034,25 +933,20 @@ for (let i = 0; i < loopBtns.length; i++) {
 }
 
 // 5. Journal Filter Pills (/journal/), EN/ZH Thought Toggles & Brief Archive Search (/journal/ai-builder-brief/)
-const filterPillsContainer = document.querySelector('.filter-pills');
 const filterBtns = [...document.querySelectorAll('.filter-pill[data-filter]')];
-const syncJournalGlider = createTabGlider(
-  filterPillsContainer,
-  filterBtns,
-  btn => btn.getAttribute('aria-pressed') === 'true'
-);
-
 if (filterBtns.length > 0) {
   const thoughtsSec = document.getElementById('journal-thoughts-section');
   const essaysSec = document.getElementById('journal-essays-section');
   const briefsSec = document.getElementById('journal-briefs-section');
+  document.querySelector('a[href="#thoughts"]').addEventListener('click', () => {
+    if (thoughtsSec.hidden) filterBtns.find(btn => btn.dataset.filter === 'thoughts').click();
+  });
   for (const btn of filterBtns) {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.filter;
       for (const b of filterBtns) {
         b.setAttribute('aria-pressed', String(b === btn));
       }
-      syncJournalGlider();
       if (thoughtsSec) thoughtsSec.hidden = mode !== 'all' && mode !== 'thoughts';
       if (essaysSec) essaysSec.hidden = mode !== 'all' && mode !== 'essays';
       if (briefsSec) briefsSec.hidden = mode !== 'all' && mode !== 'briefs';
@@ -1120,13 +1014,19 @@ window.addEventListener('keydown', event => {
     return;
   }
 
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-  const idx = keys.indexOf(event.key);
-  if (idx !== -1 && stageTabs[idx]) {
+  if (tag === 'BODY' && event.key.startsWith('Arrow') && fullWorkbench && !fullWorkbench.hidden && stageBody.getBoundingClientRect().bottom > 0) {
+    moveStageTab(event, stageTabs.findIndex(tab => tab.tabIndex === 0));
+  }
+
+  if (!/^[0-9]$/.test(event.key)) return;
+  const shortcut = stageTabs.find(tab => tab.querySelector('.stage-tab-key')?.textContent === event.key);
+  if (shortcut) {
     if (document.body.getAttribute('data-cover') === 'closed') {
-      openWorkbench('all');
+      openWorkbench('all', null, shortcut.dataset.build);
+    } else {
+      selectBuild(shortcut.dataset.build);
+      shortcut.focus({ preventScroll: true });
     }
-    selectBuild(stageTabs[idx].dataset.build);
   }
 });
 

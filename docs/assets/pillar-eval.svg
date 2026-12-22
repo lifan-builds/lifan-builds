@@ -1,23 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" role="img" aria-label="Benchmarks and evaluation receipts">
-  <defs>
-    <linearGradient id="bg-eval" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1520"/>
-      <stop offset="100%" stop-color="#081018"/>
-    </linearGradient>
-  </defs>
-  <rect width="260" height="120" fill="url(#bg-eval)"/>
-  <g opacity="0.14" stroke="#355068" stroke-width="1">
-    <path d="M14 28H246M14 58H246M14 88H246"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" role="img" aria-label="10-step token benchmark, log scale. fmu 1,510. cua_repl 5,732. Playwright 231,125.">
+  <style>
+    text { font: 13px ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; fill: #deecf6 }
+    @media (max-width: 210px) { text { font-size: 16px } }
+  </style>
+  <rect width="260" height="120" fill="#08121e"/>
+  <text x="12" y="21" style="fill:#a9bed1">10-step tokens</text>
+  <text x="248" y="21" text-anchor="end" style="fill:#a9bed1">log scale</text>
+  <text x="12" y="49">fmu</text>
+  <text x="12" y="77">cua_repl</text>
+  <text x="12" y="105">playwright</text>
+  <g text-anchor="end">
+    <text x="248" y="49" style="fill:#43e3b0">1,510</text>
+    <text x="248" y="77" style="fill:#93c5fd">5,732</text>
+    <text x="248" y="105">231,125</text>
   </g>
-  <text x="14" y="22" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.8" fill="#8ca2b5">10-STEP TOKENS</text>
-  <text x="246" y="22" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.8" fill="#34d399">114× FEWER</text>
-  <text x="14" y="45" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.2" fill="#e8f1f8">fmu</text>
-  <rect x="78" y="36" width="22" height="11" rx="3" fill="#34d399"/>
-  <text x="107" y="45" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" fill="#34d399">1,510 tok</text>
-  <text x="14" y="69" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.2" fill="#b8cad8">cua_repl</text>
-  <rect x="78" y="60" width="56" height="11" rx="3" fill="#66a6ff" opacity="0.78"/>
-  <text x="141" y="69" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" fill="#93c5fd">5,732 tok</text>
-  <text x="14" y="93" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.2" fill="#8ca2b5">playwright</text>
-  <rect x="78" y="84" width="168" height="11" rx="3" fill="#334b63"/>
-  <text x="246" y="109" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.6" fill="#8ca2b5">231,125 tok baseline</text>
+  <!-- Length encodes log10(tokens / 1000) over the measured range. -->
+  <rect x="116" y="38" width="4.5" height="12" rx="2" fill="#34d399"/>
+  <rect x="116" y="66" width="19.2" height="12" rx="2" fill="#66a6ff"/>
+  <rect x="116" y="94" width="60" height="12" rx="2" fill="#56728d"/>
 </svg>

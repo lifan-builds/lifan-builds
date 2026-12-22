@@ -20,6 +20,7 @@
   <link rel="alternate" type="application/atom+xml" title="Lifan Builds — Journal &amp; AI Builder Brief" href="https://clifan.com/feed.xml">
   <title>Journal, Quick Thoughts &amp; Field Notes — Lifan Builds</title>
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../site.js"></script>
   <meta name="robots" content="noai, noimageai">
@@ -56,9 +57,9 @@
       <div class="journal-filter-bar">
         <div class="filter-pills" role="group" aria-label="Filter journal entries">
           <button type="button" class="filter-pill" aria-pressed="true" data-filter="all">All writing</button>
-          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts &amp; takes (<span data-thoughts-count>14</span>)</button>
-          <button type="button" class="filter-pill" aria-pressed="false" data-filter="essays">Essays &amp; build logs (<span data-essays-count>5</span>)</button>
-          <button type="button" class="filter-pill" aria-pressed="false" data-filter="briefs">Daily AI Builder Briefs (<span data-brief-count>91</span>)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts (<span data-thoughts-count>14</span>)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-filter="essays">Essays (<span data-essays-count>5</span>)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-filter="briefs">Daily briefs (<span data-brief-count>91</span>)</button>
         </div>
       </div>
     </section>
@@ -89,7 +90,7 @@
               Same thing at a job, where getting your own work noticed still mostly falls on you. I still bet some people figure out how to make AI growth work, though whatever custom skill or workflow they build, they'll probably keep it to themselves.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>关于 AI 很难取代 Growth / Influence 的一个想法</h2>
             <p>
               顺便分享一个最近的想法：我觉得 AI 目前还很难取代的一个工作内容，以及很长一段时间都无法完全取代的，就是 Growth 或者叫做 Influence。<br>
@@ -133,7 +134,7 @@
               On top of that, it filtered out everything I had already heard to build a 100+ song discovery playlist and set up a separate Gym Brand Account under the same Google login, so YouTube Premium stays shared while workout history stays isolated. If your music algorithm already behaves, skip the hassle. If gym mixes, white noise, or sleep tracks broke it, go try this right now.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>用 Gemini 洗了一遍 YouTube Music 推荐</h2>
             <p>
               拿 YouTube Music 健身放动次打次，首页全变电音土嗨；偏偏没重置按钮，清 Google 记录还会误伤主站推荐。
@@ -171,7 +172,7 @@
               Local PHY link speed jumped from <code>612 Mbps</code> to <code>1,081 Mbps</code>, TX retransmissions dropped from <code>39.5%</code> to <code>2.1%</code>, and loaded TCP latency fell ~<code>33%</code> (while upstream WAN throughput stays honestly bounded by our ISP tier and cross-wall backhaul). Go try it on yours.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>又是震惊瘫坐的一天：让 Gemini 4（哈基米 4）调了下家里 Wi-Fi</h2>
             <p>
               刷到社区有人用 AI 调无线网，顺手让 <code>Gemini 4</code>（哈基米 4 大人）帮我优化了下家里正连着的三频 Mesh Wi-Fi。它直接去扒了 macOS 内核 <code>LQM</code> 射频计数器和全屋 50 台设备拓扑，抓出 <code>awdl0</code> 每 <code>0.524s</code> 切去 <code>Ch 149</code> 偷走 <code>22%</code> 空口，<code>2.4GHz</code> 也自动跳进了 <code>Ch 3/5</code> 重叠信道。
@@ -208,7 +209,7 @@
               I bundled our <code>browser-routing</code> skill right into <code>faster-mac-use</code> as a one-command Antigravity plugin (<code>uvx --from faster-mac-use fmu setup --antigravity</code>). Native CLIs and search run first, headless QA runs at <code>49 ms</code> p50, and logged-in Chrome + macOS apps run in the background at <code>103–144 ms</code> with <code>0.0 px</code> cursor drift. Across <code>8,513</code> live calls over the last 7 days, average footprint is <code>576</code> tokens with a <code>67%</code> compact diff hit rate.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>光装一个快 MCP 还不够，配齐 browser-routing 才能把 Antigravity 救回来</h2>
             <p>
               Antigravity 内置的电脑和浏览器子代理确实偏拉胯。它跑在独立的慢速 webview 里，用不了平时登录好的 Chrome 标签页。说实话，哪怕你单独装了高速 MCP，模型还是会惯性调内置浏览器，看个 YouTube 字幕、搜个公开网页都要先开浏览器绕一圈。
@@ -246,7 +247,7 @@
               I still have the subscriptions, though. Letting <code>Gemini 4</code> orchestrate design, open-ended coding, and review while delegating execution to Codex fixed it. I shipped <code>quotaswitch codex exec</code> so anyone can run this in two minutes: read-only <code>gpt-6.2-sol</code> for CLI/ops/tests, git-enforced <code>--allow</code> on <code>gpt-6.2-astra</code> for bounded edits, automatic seat rotation, and live manual reset credit counts.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>Codex 自己写全是防御性💩，但让 Gemini 4 派活真香</h2>
             <p>
               讲真，让 Codex 自己做设计和开放式写代码还是太难用了，动不动就塞一堆防御性💩和 wrapper。不过订阅都买了放着浪费，现在干脆把 <code>Gemini 4</code> 当总控大脑。跑测试、CLI 运维、后台浏览器这些纯执行活，全派给 Codex 的 <code>gpt-6.2-sol</code>，工作区锁死只读；只有极度明确的小改动，才带 <code>--allow</code> 交给 <code>gpt-6.2-astra</code>。
@@ -273,7 +274,6 @@
               <time datetime="2026-11-21">Nov 2026</time>
             </div>
           </div>
-          <img class="thought-art-img" src="../echoframe/og.jpg" width="760" height="399" alt="EchoFrame matte dark-slate countertop display framing a side-by-side 16:10 coastal and alpine landscape diptych" loading="lazy">
           <div data-lang-pane="en">
             <h2>Echo Show is decent hardware ruined by Amazon’s ad team</h2>
             <p>
@@ -283,7 +283,7 @@
               Built EchoFrame before giving up on ours: plug in your iPhone once and Vision drops screenshots/receipts, spreads picks across years, and pairs vertical shots side-by-side (<code>1600×960</code>) around faces. Also unpacked Vega OS 1.3 (Reddit’s Kids Mode trick deletes your Amazon Photos card in code) and blocked the 4 <code>Juno</code> ad-beacon domains so both screens stay quiet 24/7 with my Mac closed.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>Echo Show 硬件其实挺好，纯纯被亚马逊的广告部门毁了</h2>
             <p>
               买来放厨房本来就图个倒计时加轮播家里照片，结果一天到晚全屏推销洗碗海绵，iPhone 竖拍的照片放上去还直接裁掉半个脑门。手机里躺着五千多张照片，也没人有空每个月手动挑图建相册。
@@ -323,7 +323,7 @@
               The only setup that actually works for me is letting a smarter model own <code>Plan</code>, <code>Design</code>, and <code>Verification</code> while locking GPT (usually <code>Astra</code> or <code>6.1 Sol</code>) strictly into <code>Implementation Only</code>. Thankfully GPT subscriptions don’t block Proxy API routing. My daily driver now is <code>Carbon</code> dispatching GPT models as pure coding labor, and it works pretty well.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>找到了 Codex Quota 唯一能用上的用法</h2>
             <p>
               和前面一条帖子提到的一样，目前 GPT Family 可能是最难用的 Model 了。防御性极高，需求理解不清楚，写出来的东西也没法直接用。
@@ -363,7 +363,7 @@
               It’s a solo, zero-budget public-good build—expect plenty of rough edges and bugs. Feedback is very welcome; fixes ship whenever snow conditions allow.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>众所周知 open = close，所以手搓了个带 Error Bar 的免费查雪 APP</h2>
             <p>
               众所周知 <code>open = close</code>，那 <code>close</code> 就等于 <code>open</code>。在很多雪友督促下，干脆做了个纯免费的降雪量预测 APP，叫 CloseSnow。
@@ -402,7 +402,7 @@
               Besides, GTC and Computex without Jensen touring the world telling jokes in a leather jacket would lose half their tech-New-Year soul. Same message as before: Jensen, I’m still waiting for your next world tour.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>作为 NV 股东：老黄我还等你继续世界巡演呢</h2>
             <p>
               作为 NVDA 小股东，这两天看硅谷这出戏，说实话真有点当年 OpenAI 全员喊奥特曼回来的既视感。老黄一手带了 33 年的公司，从早年死磕 CUDA 到今天把全球 AI 训练推理的卡攥在手里，这时候换掉最懂怎么造铲子的人，这笔账怎么算都不划算。
@@ -427,7 +427,6 @@
               <time datetime="2026-11-09">Nov 2026</time>
             </div>
           </div>
-          <img class="thought-art-img" src="../assets/ios-console-vs-balatro.jpg" width="760" height="280" alt="Illustration contrasting an overheating iPhone running an unoptimized SideStore console port against effortless touch-native Balatro cards" loading="lazy">
           <div data-lang-pane="en">
             <h2>On running reverse-engineered console games on iOS</h2>
             <p>
@@ -437,7 +436,7 @@
               These ports aren’t optimized for iOS: shaky performance, brutal battery drain, awkward touch controls, and just keeping SideStore mounted in the background eats extra battery on its own. Meanwhile, native iOS games like Balatro are already ridiculously good time-sinks built for touch. The real high-leverage direction is iterating faster on games designed natively for mobile.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>关于在 iOS 上面玩主机游戏这件事</h2>
             <p>
               周末花了些时间在手机上装了些被逆向的游戏。用来验证 Agent 能力挺有意思，但说实话可玩性并不高。这些游戏在 iOS 上普遍没有优化，性能堪忧，电池狂烧，操作方式也比较困难。光是挂载 SideStore 都会额外消耗很多电。
@@ -462,7 +461,6 @@
               <time datetime="2026-11-07">Nov 2026</time>
             </div>
           </div>
-          <img class="thought-art-img" src="../assets/opus55-vs-gpt-anime.jpg" width="760" height="280" alt="Anime illustration contrasting effortless flow-state coding on Opus 5.5 against fighting a wall of defensive code slop" loading="lazy">
           <div data-lang-pane="en">
             <h2>Opus 5.5 cured my Vibe Coding burnout</h2>
             <p>
@@ -472,7 +470,7 @@
               Looking back, the burnout came from staying on GPT too long. Between Astra and Sol 6.1, every session felt like fighting a wall of defensive slop. Worse, daily quota resets created daily grind FOMO: you feel bad not burning the quota, so you keep pedaling, the slop mountain grows, and eventually you can’t ship a tiny feature without stripping through five layers of defensive armor first. Life is too short to fight your model.
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>Opus 5.5 治好了我的 Vibe Coding 电子 ED</h2>
             <p>
               从 Cursor 时代一路 Vibe Coding 到现在，前阵子越来越有种疲惫感。直到切回 Opus 5.5，才重新找回那种查克拉源源不断涌上来的感觉。
@@ -547,7 +545,7 @@
               Foliofen CLI (<code>@lifan-builds/foliofen-cli</code>) strictly separates record acquisition from medical interpretation: it drives a dedicated local Chrome profile to export deterministic Markdown and JSONL with POSIX <code>0600</code> permissions, zero cloud backend, and an offline synthetic demo (<code>npx @lifan-builds/foliofen-cli demo</code>).
             </p>
           </div>
-          <div data-lang-pane="zh" hidden>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
             <h2>照顾 NICU 宝宝时，为什么写了一个 MyChart 本地工具</h2>
             <p>
               家里照顾一个情况复杂的 NICU 宝宝，每天都要跟上新的病历记录和检查结果。单看懂某一条结果还不算最难，麻烦的是下次再看、或者向医生提问时，手头资料必须是最新的。敏感病历我也绝不会传给第三方云服务。

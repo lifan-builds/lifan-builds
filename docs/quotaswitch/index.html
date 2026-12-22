@@ -19,6 +19,7 @@
   <meta name="twitter:description" content="Multi-account quota rotator + local OpenAI-compatible gateway for Antigravity and Codex with expiry-first credit draining.">
   <meta name="twitter:image" content="https://clifan.com/quotaswitch/og.jpg">
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../site.js"></script>
   <meta name="robots" content="noai, noimageai">
@@ -48,12 +49,12 @@
   <main class="subpage-main wrap">
     <section class="sp-hero-grid" aria-labelledby="qs-hero-heading">
       <div>
+        <h1 id="qs-hero-heading">Zero-downtime quota routing for <span class="cover-headline-accent">Antigravity &amp; Codex.</span></h1>
+        <p class="subpage-lead">Pool personal, team, and API-key seats behind a local OpenAI-compatible gateway (<code>127.0.0.1:18455/v1</code>) and 30s rotator—draining expiring credits first with <code>&lt; 30ms</code> automatic&nbsp;failover.</p>
         <p class="status-line">
           <span class="status-indicator" aria-hidden="true"></span>
           <span>GO CLI · 127.0.0.1:18455/V1 GATEWAY · AGY + CODEX</span>
         </p>
-        <h1 id="qs-hero-heading">Zero-downtime quota routing for <span class="cover-headline-accent">Antigravity &amp; Codex.</span></h1>
-        <p class="subpage-lead">Pool personal, team, and API-key seats behind a local OpenAI-compatible gateway (<code>127.0.0.1:18455/v1</code>) and 30s rotator—draining expiring credits first with <code>&lt; 30ms</code> automatic&nbsp;failover.</p>
 
         <div class="subpage-actions">
           <a class="button primary" href="https://github.com/lifan-builds/quotaswitch">View on GitHub ↗</a>
@@ -140,9 +141,7 @@
           </div>
 
           <div class="sp-broll-media">
-            <video class="sp-broll-video" autoplay loop muted playsinline poster="assets/broll-gateway-poster.jpg">
-              <source src="assets/broll-gateway.mp4" type="video/mp4">
-            </video>
+            <img class="sp-broll-img" src="../assets/project-quotaswitch-diagram.svg" width="420" height="150" alt="">
             <div class="sp-broll-caption">
               <span>Live :18455/v1 seat router</span>
               <span>&lt; 30ms swap</span>
@@ -215,13 +214,6 @@
 
   <script>
     (() => {
-      const vid = document.querySelector(".sp-broll-video");
-      if (vid) {
-        const probe = new Image();
-        probe.onerror = () => { vid.poster = "../assets/project-quotaswitch-diagram.svg"; };
-        probe.src = "assets/broll-gateway-poster.jpg";
-      }
-
       const pills = [...document.querySelectorAll(".sp-install-pill")];
       const cmdEl = document.getElementById("qs-install-cmd");
       const copyBtn = document.getElementById("qs-copy-btn");

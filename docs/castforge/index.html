@@ -19,6 +19,7 @@
   <meta name="twitter:description" content="Fail-closed Python podcast pipeline on PyPI with StoryCluster gates, duration ceilings, and atomic R2 + RSS checks.">
   <meta name="twitter:image" content="https://clifan.com/castforge/og.jpg">
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../site.js"></script>
   <meta name="robots" content="noai, noimageai">
@@ -48,12 +49,12 @@
   <main class="subpage-main wrap">
     <section class="sp-hero-grid" aria-labelledby="cf-hero-heading">
       <div>
+        <h1 id="cf-hero-heading">Source‑to‑podcast pipelines, <span class="cover-headline-accent">fail-closed.</span></h1>
+        <p class="subpage-lead">CastForge separates reusable podcast mechanics from show editorial policy—gating primary citations into an auditable <code>EpisodeManifest</code>, verifying MP3 duration ceilings, and updating Cloudflare R2 + RSS&nbsp;atomically.</p>
         <p class="status-line">
           <span class="status-indicator" aria-hidden="true"></span>
           <span>PYTHON FRAMEWORK · PYPI CASTFORGE 0.1.3 · ATOMIC R2 + RSS</span>
         </p>
-        <h1 id="cf-hero-heading">Source-to-podcast pipelines, <span class="cover-headline-accent">fail-closed.</span></h1>
-        <p class="subpage-lead">CastForge separates reusable podcast mechanics from show editorial policy—gating primary citations into an auditable <code>EpisodeManifest</code>, verifying MP3 duration ceilings, and updating Cloudflare R2 + RSS&nbsp;atomically.</p>
 
         <div class="subpage-actions">
           <a class="button primary" href="https://github.com/lifan-builds/castforge">View source on GitHub ↗</a>
@@ -146,9 +147,7 @@
           </div>
 
           <div class="sp-broll-media">
-            <video class="sp-broll-video" autoplay loop muted playsinline poster="assets/broll-pipeline-poster.jpg">
-              <source src="assets/broll-pipeline.mp4" type="video/mp4">
-            </video>
+            <img class="sp-broll-img" src="../assets/project-castforge-diagram.svg" width="420" height="150" alt="">
             <div class="sp-broll-caption">
               <span>4-stage pipeline loop</span>
               <span>Schema v2</span>
@@ -215,13 +214,6 @@
 
   <script>
     (() => {
-      const vid = document.querySelector(".sp-broll-video");
-      if (vid) {
-        const probe = new Image();
-        probe.onerror = () => { vid.poster = "../assets/project-castforge-diagram.svg"; };
-        probe.src = "assets/broll-pipeline-poster.jpg";
-      }
-
       const pills = [...document.querySelectorAll(".sp-install-pill")];
       const cmdEl = document.getElementById("cf-install-cmd");
       const copyBtn = document.getElementById("cf-copy-btn");

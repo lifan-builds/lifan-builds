@@ -1,16 +1,10 @@
 .cs-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 28px;
-  align-items: start;
 }
 
 .cs-hero-grid > * {
   min-width: 0;
-}
-
-.cs-accent {
-  color: var(--accent);
 }
 
 .cs-install-bar {
@@ -35,11 +29,11 @@
   user-select: none;
 }
 
-.cs-install-code {
+code.cs-install-code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   color: #f1f5f9;
 }
 
@@ -62,7 +56,7 @@
 }
 
 .cs-copy-btn[data-copied="true"] {
-  background-color: #059669;
+  background-color: #047857;
   color: #ffffff;
 }
 
@@ -102,23 +96,16 @@
 .cs-bars {
   display: flex;
   flex-direction: column;
-  gap: 11px;
 }
 
 .cs-bar-row {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr) 92px;
-  gap: 10px;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 12px;
 }
 
 .cs-bar-label {
   color: #cbd5e1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .cs-bar-row.is-winner .cs-bar-label {
@@ -127,7 +114,6 @@
 }
 
 .cs-bar-track {
-  height: 12px;
   border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.08);
   overflow: hidden;
@@ -255,8 +241,5 @@
 @media (max-width: 860px) {
   .cs-hero-grid {
     grid-template-columns: 1fr;
-  }
-  .cs-bar-row {
-    grid-template-columns: 122px minmax(0, 1fr) 78px;
   }
 }

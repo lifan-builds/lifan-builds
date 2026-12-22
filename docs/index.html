@@ -21,6 +21,7 @@
   <link rel="alternate" type="application/atom+xml" title="Lifan Builds — Journal &amp; AI Builder Brief" href="https://clifan.com/feed.xml">
   <title>Lifan Builds — Portfolio, Writing &amp; Field Notes</title>
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="display.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="site.js"></script>
   <meta name="robots" content="noai, noimageai">
@@ -50,83 +51,65 @@
 
   <main class="wrap">
     <!-- Concise Interactive Cover Portal (Default Opening View) -->
-    <section class="cover-portal" id="cover-portal" aria-label="Interactive Cover">
-      <canvas class="cover-canvas" id="cover-canvas" aria-hidden="true"></canvas>
-
-      <div class="cover-Top">
-        <div class="cover-title-col">
-          <p class="status-line hero-stagger-1">
-            <span class="status-indicator" aria-hidden="true"></span>
-            <span>LIFAN BUILDS · BUILDER @ GOOGLE</span>
-          </p>
-          <h1 class="cover-headline hero-stagger-2">
-            Local Mac tools, multi-agent harnesses, and <span class="cover-headline-accent">measurable&nbsp;evals.</span>
-          </h1>
-        </div>
-        <div class="cover-hero-art hero-stagger-2" aria-hidden="true">
-          <img class="cover-avatar-img" src="assets/lifan-avatar-pixel.png" width="84" height="84" alt="">
+    <section class="cover-portal" id="cover-portal" aria-label="Project explorer">
+      <div class="cover-hero">
+        <h1 class="cover-headline">
+          Local Mac tools,<br>
+          multi-agent harnesses,<br>
+          and <span class="cover-headline-accent">measurable evals.</span>
+        </h1>
+        <div class="cover-actions">
+          <p>Explore 13 builds through their architecture, benchmarks and commands you can run.</p>
+          <button type="button" class="button primary cover-open-btn" id="cover-open-all">
+            Open Full Workbench
+            <kbd aria-hidden="true">Enter</kbd>
+          </button>
+          <a href="journal/">Journal &amp; Essays <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13m-5-5 5 5-5 5"/></svg></a>
+          <a href="journal/ai-builder-brief/"><span><span data-brief-count>91</span> Daily Briefs</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13m-5-5 5 5-5 5"/></svg></a>
         </div>
       </div>
 
-      <div class="cover-deck hero-stagger-3" role="group" aria-label="Click any concept pillar to open the full workbench">
-        <!-- Pillar 01: Local & Useful Tools -->
-        <button type="button" class="cover-card is-focused" data-open-pillar="local">
+      <div class="cover-deck" role="tablist" aria-label="Projects by category">
+        <button type="button" class="cover-card" id="pillar-local" role="tab" aria-selected="true" aria-controls="cover-ticker" data-open-pillar="local">
           <span class="cover-card-idx">01 · LOCAL &amp; USEFUL</span>
-          <img class="cover-card-img" src="assets/pillar-local.svg" width="320" height="120" alt="" aria-hidden="true">
+          <img class="cover-card-img" src="assets/pillar-local.svg" width="260" height="120" alt="" aria-hidden="true">
           <strong class="cover-card-title">Indie Local Tools</strong>
           <span class="cover-card-stat">0 cloud bytes · 6 apps</span>
-          <span class="cover-card-cta">Explore local builds&nbsp;→</span>
         </button>
-
-        <!-- Pillar 02: Machine Learning -->
-        <button type="button" class="cover-card" data-open-pillar="ml">
+        <button type="button" class="cover-card" id="pillar-ml" role="tab" aria-selected="false" tabindex="-1" aria-controls="cover-ticker" data-open-pillar="ml">
           <span class="cover-card-idx">02 · MACHINE LEARNING</span>
-          <img class="cover-card-img" src="assets/pillar-ml.svg" width="320" height="120" alt="" aria-hidden="true">
+          <img class="cover-card-img" src="assets/pillar-ml.svg" width="260" height="120" alt="" aria-hidden="true">
           <strong class="cover-card-title">Applied ML</strong>
           <span class="cover-card-stat"><span data-brief-count>91</span> briefs · TTS &amp; NWP</span>
-          <span class="cover-card-cta">Explore ML pipelines&nbsp;→</span>
         </button>
-
-        <!-- Pillar 03: AI Agents -->
-        <button type="button" class="cover-card" data-open-pillar="agents">
+        <button type="button" class="cover-card" id="pillar-agents" role="tab" aria-selected="false" tabindex="-1" aria-controls="cover-ticker" data-open-pillar="agents">
           <span class="cover-card-idx">03 · AI AGENTS</span>
-          <img class="cover-card-img" src="assets/pillar-agents.svg" width="320" height="120" alt="" aria-hidden="true">
+          <img class="cover-card-img" src="assets/pillar-agents.svg" width="260" height="120" alt="" aria-hidden="true">
           <strong class="cover-card-title">AI Agent Systems</strong>
           <span class="cover-card-stat">3-cursor swarm · MCP</span>
-          <span class="cover-card-cta">Explore agent harnesses&nbsp;→</span>
         </button>
-
-        <!-- Pillar 04: Evaluation & Quality -->
-        <button type="button" class="cover-card" data-open-pillar="eval">
+        <button type="button" class="cover-card" id="pillar-eval" role="tab" aria-selected="false" tabindex="-1" aria-controls="cover-ticker" data-open-pillar="eval">
           <span class="cover-card-idx">04 · EVAL &amp; QUALITY</span>
-          <img class="cover-card-img" src="assets/pillar-eval.svg" width="320" height="120" alt="" aria-hidden="true">
+          <img class="cover-card-img" src="assets/pillar-eval.svg" width="260" height="120" alt="" aria-hidden="true">
           <strong class="cover-card-title">Eval &amp; Quality</strong>
           <span class="cover-card-stat">114× fewer tok · 2.37&quot; MAE</span>
-          <span class="cover-card-cta">Explore benchmarks&nbsp;→</span>
         </button>
       </div>
 
-      <div class="cover-bottom hero-stagger-4">
-        <div class="cover-ticker" id="cover-ticker" aria-label="Direct flagship build links">
-          <span class="cover-ticker-tag" id="cover-ticker-tag">01 · LOCAL</span>
-          <div class="cover-ticker-links" id="cover-ticker-text">
-            <a href="faster-mac-use/">Faster Mac Use</a>
-            <a href="poe2brain/">poe2brain</a>
-            <a href="agent-autofill/">Agent Autofill</a>
-            <a href="close-snow/">CloseSnow</a>
-            <a href="quotaswitch/">QuotaSwitch</a>
-            <a href="perks-reminder/">Perks Reminder</a>
-            <a href="foliofen-cli/">Foliofen&nbsp;CLI</a>
-            <a href="echoframe/">EchoFrame</a>
-          </div>
+      <div class="cover-ticker" id="cover-ticker" role="tabpanel" aria-labelledby="pillar-local">
+        <div class="cover-ticker-heading">
+          <span class="cover-ticker-tag" id="cover-ticker-tag">Local tools</span>
+          <button class="cover-filter" type="button" id="cover-filter">View in workbench <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13m-5-5 5 5-5 5"/></svg></button>
         </div>
-        <div class="cover-actions">
-          <button type="button" class="button primary cover-open-btn" id="cover-open-all">
-            <span>Open Full Workbench (13 Builds)</span>
-            <kbd aria-hidden="true">↵</kbd>
-          </button>
-          <a class="button secondary" href="journal/">Journal &amp; Essays →</a>
-          <a class="button secondary" href="journal/ai-builder-brief/"><span><span data-brief-count>91</span> Daily Briefs →</span></a>
+        <div class="cover-ticker-links" id="cover-ticker-text">
+          <a href="faster-mac-use/">Faster Mac Use</a>
+          <a href="poe2brain/">poe2brain</a>
+          <a href="agent-autofill/">Agent Autofill</a>
+          <a href="close-snow/">CloseSnow</a>
+          <a href="quotaswitch/">QuotaSwitch</a>
+          <a href="perks-reminder/">Perks Reminder</a>
+          <a href="foliofen-cli/">Foliofen&nbsp;CLI</a>
+          <a href="echoframe/">EchoFrame</a>
         </div>
       </div>
     </section>
@@ -137,7 +120,7 @@
         <div class="workbench-topbar">
           <div class="workbench-topbar-left">
             <button type="button" class="cover-back-btn" id="cover-back-btn">← Cover View</button>
-            <span class="workbench-topbar-summary">Interactive Architecture &amp; Telemetry Workbench · Press <kbd>1</kbd>–<kbd>0</kbd> to switch builds</span>
+            <span class="workbench-topbar-summary">Switch builds with the arrow keys or <kbd>0</kbd>–<kbd>9</kbd></span>
           </div>
           <div class="workbench-topbar-links">
             <a href="journal/">Journal →</a>
@@ -145,31 +128,23 @@
           </div>
         </div>
 
-        <p class="sr-only">
-          Interactive build inspector for Faster Mac Use, Agent Autofill, QuotaSwitch, CloseSnow, FreshPowder, Perks Reminder, and AI Builder Brief. Full details follow in Selected Builds below.
-        </p>
-        <div class="workbench-stage" aria-hidden="true">
-          <div class="stage-chrome">
-            <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="chrome-title">clifan.com — live architecture &amp; build inspector</span>
-            <span class="chrome-hint">Keys 1–0</span>
-          </div>
+        <div class="workbench-stage">
           <div class="stage-tabs" role="tablist" aria-label="Preview hosted builds">
-            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-build="fmu"><span class="stage-tab-key">1</span> fmu</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="autofill"><span class="stage-tab-key">2</span> autofill</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="quotaswitch"><span class="stage-tab-key">3</span> quotaswitch</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="echoframe"><span class="stage-tab-key">·</span> echoframe</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="poe2brain"><span class="stage-tab-key">·</span> poe2brain</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="clearcut"><span class="stage-tab-key">·</span> clearcut</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="freshpowder"><span class="stage-tab-key">4</span> freshpowder</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="perks"><span class="stage-tab-key">5</span> perks</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="brief"><span class="stage-tab-key">6</span> brief</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="nitan"><span class="stage-tab-key">7</span> nitan</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="foliofen"><span class="stage-tab-key">8</span> foliofen</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="castforge"><span class="stage-tab-key">9</span> castforge</button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="closesnow"><span class="stage-tab-key">0</span> closesnow</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="true" data-build="fmu" id="tab-fmu" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">1</span>Faster Mac Use</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="autofill" id="tab-autofill" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">2</span>Agent Autofill</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="quotaswitch" id="tab-quotaswitch" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">3</span>QuotaSwitch</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="echoframe" id="tab-echoframe" aria-controls="stage-body-panel">EchoFrame</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="poe2brain" id="tab-poe2brain" aria-controls="stage-body-panel">poe2brain</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="clearcut" id="tab-clearcut" aria-controls="stage-body-panel">Clearcut</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="freshpowder" id="tab-freshpowder" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">4</span>FreshPowder</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="perks" id="tab-perks" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">5</span>Perks Reminder</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="brief" id="tab-brief" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">6</span>AI Builder Brief</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="nitan" id="tab-nitan" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">7</span>Nitan Podcast</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="foliofen" id="tab-foliofen" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">8</span>Foliofen CLI</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="castforge" id="tab-castforge" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">9</span>CastForge</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" tabindex="-1" data-build="closesnow" id="tab-closesnow" aria-controls="stage-body-panel"><span class="stage-tab-key" aria-hidden="true">0</span>CloseSnow</button>
           </div>
-          <div class="stage-body" id="stage-body-panel">
+          <div class="stage-body" role="tabpanel" id="stage-body-panel" aria-labelledby="tab-fmu">
             <div class="stage-header-row">
               <span class="stage-project-name" id="stage-project-name">Faster Mac Use (fmu)</span>
               <span class="stage-route-pill" id="stage-route-pill">clifan.com/faster-mac-use/</span>
@@ -178,23 +153,28 @@
               Background multi-cursor browser &amp; macOS computer-use engine driving unfocused Chrome tab groups and native apps in parallel.
             </p>
 
+            <img class="stage-art-img" id="stage-art-img" src="assets/project-fmu-diagram.svg" width="220" height="88" alt="">
+
             <!-- Project-Specific Animated Architecture Schematic -->
-            <svg class="stage-signal-svg" viewBox="0 0 520 68" id="stage-signal-svg">
-              <rect x="6" y="14" width="110" height="40" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
-              <text x="61" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#5eead4">AGENT REPL</text>
-              <text x="61" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">3-Cursor Swarm</text>
-              <path d="M116 34 L182 14 M116 34 L182 34 M116 34 L182 54" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
-              <rect x="182" y="4" width="142" height="18" rx="4" fill="#13202c" stroke="#60a5fa" stroke-width="1.2"/>
-              <text x="253" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#93c5fd">Chrome MV3 Tab #1 (bg)</text>
-              <rect x="182" y="25" width="142" height="18" rx="4" fill="#13202c" stroke="#60a5fa" stroke-width="1.2"/>
-              <text x="253" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#93c5fd">Chrome MV3 Tab #2 (bg)</text>
-              <rect x="182" y="46" width="142" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
-              <text x="253" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#5eead4">macOS AX Native (fmu-ax)</text>
-              <path d="M324 14 L388 34 M324 34 L388 34 M324 54 L388 34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
-              <rect x="388" y="14" width="126" height="40" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
-              <text x="451" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#5eead4">268-TOK DELTA</text>
-              <text x="451" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">114× fewer · 0.0px</text>
-            </svg>
+            <button type="button" class="stage-zoom" aria-pressed="false" aria-controls="stage-signal-svg">Enlarge diagram</button>
+            <div class="stage-diagram">
+              <svg class="stage-signal-svg" viewBox="0 0 520 68" id="stage-signal-svg" role="img" aria-label="Faster Mac Use architecture">
+                <rect x="6" y="14" width="110" height="40" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
+                <text x="61" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#5eead4">AGENT REPL</text>
+                <text x="61" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">3-Cursor Swarm</text>
+                <path d="M116 34 L182 14 M116 34 L182 34 M116 34 L182 54" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
+                <rect x="182" y="4" width="142" height="18" rx="4" fill="#13202c" stroke="#60a5fa" stroke-width="1.2"/>
+                <text x="253" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#93c5fd">Chrome MV3 Tab #1 (bg)</text>
+                <rect x="182" y="25" width="142" height="18" rx="4" fill="#13202c" stroke="#60a5fa" stroke-width="1.2"/>
+                <text x="253" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#93c5fd">Chrome MV3 Tab #2 (bg)</text>
+                <rect x="182" y="46" width="142" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
+                <text x="253" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#5eead4">macOS AX Native (fmu-ax)</text>
+                <path d="M324 14 L388 34 M324 34 L388 34 M324 54 L388 34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
+                <rect x="388" y="14" width="126" height="40" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
+                <text x="451" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#5eead4">268-TOK DELTA</text>
+                <text x="451" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">114× fewer · 0.0px</text>
+              </svg>
+            </div>
 
             <div class="stage-metrics" id="stage-metrics">
               <div class="stage-metric-cell">
@@ -210,15 +190,16 @@
                 <span class="stage-metric-lbl">3-agent parallel swarm</span>
               </div>
             </div>
-            <div class="stage-preview-row">
-              <pre class="stage-trace" id="stage-trace"><span class="tok-comment"># 3-agent background swarm across Chrome + macOS AX</span>
+            <div class="stage-command">
+              <code id="stage-command">uvx faster-mac-use mcp</code>
+              <button type="button" id="stage-copy" aria-live="polite">Copy</button>
+            </div>
+            <pre class="stage-trace" id="stage-trace"><span class="tok-comment"># 3-agent background swarm across Chrome + macOS AX</span>
 <span class="tok-cmd">$ fmu</span> <span class="tok-str">'{"parallel":[{"agent":"a1","surface":"browser"},{"agent":"a2","surface":"app"}]}'</span>
 ✓ 1,510 total tokens · 0 focus steals · clipboard intact</pre>
-              <img class="stage-art-img" id="stage-art-img" src="faster-mac-use/cover.jpg" onerror="this.onerror=null;this.src='faster-mac-use/assets/swarm-vs-mcp-demo.svg'" width="220" height="88" alt="">
-            </div>
             <div class="stage-footer-links">
-              <a class="stage-primary-link" id="stage-primary-link" href="faster-mac-use/" tabindex="-1">Open clifan.com/faster-mac-use/ →</a>
-              <a class="stage-secondary-link" id="stage-secondary-link" href="https://github.com/lifan-builds/faster-mac-use" tabindex="-1">lifan-builds/faster-mac-use ↗</a>
+              <a class="stage-primary-link" id="stage-primary-link" href="faster-mac-use/">Open clifan.com/faster-mac-use/ →</a>
+              <a class="stage-secondary-link" id="stage-secondary-link" href="https://github.com/lifan-builds/faster-mac-use">lifan-builds/faster-mac-use ↗</a>
             </div>
           </div>
         </div>
@@ -229,17 +210,17 @@
       <div class="section-header">
         <div>
           <h2 id="builds-heading">Selected Builds</h2>
-          <p class="section-sub">Filter by domain or hover any card to inspect its live telemetry and transition into its showcase.</p>
+          <p class="section-sub">Choose a category, then open a project for demos, benchmarks and setup.</p>
         </div>
         <a class="section-link" href="https://github.com/lifan-builds?tab=repositories">All GitHub repositories ↗</a>
       </div>
 
       <div class="concept-filter-bar" role="group" aria-label="Filter builds by engineering pillar">
         <button type="button" class="concept-chip" aria-pressed="true" data-concept="all">All Builds (13)</button>
-        <button type="button" class="concept-chip" aria-pressed="false" data-concept="local">01 · Indie Local &amp; Useful Tools</button>
-        <button type="button" class="concept-chip" aria-pressed="false" data-concept="ml">02 · Machine Learning</button>
-        <button type="button" class="concept-chip" aria-pressed="false" data-concept="agents">03 · AI Agents</button>
-        <button type="button" class="concept-chip" aria-pressed="false" data-concept="eval">04 · Evaluation &amp; Quality</button>
+        <button type="button" class="concept-chip" aria-pressed="false" data-concept="local">Indie Local &amp; Useful Tools</button>
+        <button type="button" class="concept-chip" aria-pressed="false" data-concept="ml">Machine Learning</button>
+        <button type="button" class="concept-chip" aria-pressed="false" data-concept="agents">AI Agents</button>
+        <button type="button" class="concept-chip" aria-pressed="false" data-concept="eval">Evaluation &amp; Quality</button>
       </div>
 
       <div class="release-grid" id="release-grid">
@@ -253,7 +234,7 @@
             <p class="release-desc">
               Background multi-cursor browser and macOS computer-use engine with zero-tab <code>fmu site</code> adapters and 171+ OpenCLI integrations over one MV3 bridge.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">114× fewer tokens</span>
               <span class="metric-badge">0.0 px drift</span>
               <span class="metric-badge">90.5 ms MV3 p50</span>
@@ -265,7 +246,7 @@
             </div>
           </div>
           <div class="mini-benchmark" aria-hidden="true">
-            <img class="release-card-art wide-art" src="faster-mac-use/cover.jpg" onerror="this.onerror=null;this.src='faster-mac-use/assets/swarm-vs-mcp-demo.svg'" width="380" height="152" alt="">
+            <img class="release-card-art wide-art" src="assets/project-fmu-diagram.svg" width="380" height="152" alt="">
             <div class="mini-bench-head">
               <span>Headline workload tokens</span>
               <strong>114× lower</strong>
@@ -291,7 +272,7 @@
         <!-- 2. poe2brain -->
         <article class="release-card" data-build="poe2brain" data-pillars="local agents eval">
           <div>
-            <img class="release-card-art" src="poe2brain/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-poe2brain-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="poe2brain/">poe2brain</a></h3>
               <span class="release-route" aria-hidden="true">/poe2brain/</span>
@@ -299,7 +280,7 @@
             <p class="release-desc">
               Agent-native Path of Exile 2 (Patch 0.5.5) intelligence engine with headless LuaJIT PoB2 dewatering, 353 sleeper builds, and 45 MCP&nbsp;tools.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">45 MCP + CLI</span>
               <span class="metric-badge">Headless PoB2</span>
               <span class="metric-badge">0 POESESSID</span>
@@ -315,7 +296,7 @@
         <!-- 2. Agent Autofill -->
         <article class="release-card" data-build="autofill" data-pillars="local agents eval">
           <div>
-            <img class="release-card-art" src="agent-autofill/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-autofill-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="agent-autofill/">Agent Autofill</a></h3>
               <span class="release-route" aria-hidden="true">/agent-autofill/</span>
@@ -323,7 +304,7 @@
             <p class="release-desc">
               Local-first personal vault and MCP broker for macOS agents with scoped credentials and explicit approval gates.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">AES-GCM vault</span>
               <span class="metric-badge">Origin handoff</span>
               <span class="metric-badge">0:33 tour</span>
@@ -339,7 +320,7 @@
         <!-- 3. QuotaSwitch -->
         <article class="release-card" data-build="quotaswitch" data-pillars="local ml agents">
           <div>
-            <img class="release-card-art" src="quotaswitch/cover.jpg" onerror="this.onerror=null;this.src='assets/project-quotaswitch-diagram.svg'" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-quotaswitch-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="quotaswitch/">QuotaSwitch</a></h3>
               <span class="release-route" aria-hidden="true">/quotaswitch/</span>
@@ -347,7 +328,7 @@
             <p class="release-desc">
               30s multi-account rotator and local OpenAI-compatible gateway (<code>:18455/v1</code>) for Antigravity &amp; Codex with expiry-first credit&nbsp;drain.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">:18455/v1 gateway</span>
               <span class="metric-badge">&lt; 30ms failover</span>
               <span class="metric-badge">30s auto-rotate</span>
@@ -370,7 +351,7 @@
             <p class="release-desc">
               Free 15-day mountain snow forecaster across 120 Ikon &amp; Epic resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA&nbsp;SNOTEL.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">2.37&quot; storm MAE</span>
               <span class="metric-badge">72.4% ±1σ coverage</span>
               <span class="metric-badge">120 resorts · $0</span>
@@ -382,7 +363,7 @@
             </div>
           </div>
           <div class="mini-benchmark" aria-hidden="true">
-            <img class="release-card-art wide-art" src="close-snow/cover.jpg" width="380" height="152" alt="">
+            <img class="release-card-art wide-art" src="assets/project-close-snow-diagram.svg" width="380" height="152" alt="">
             <div class="mini-bench-head">
               <span>48h SNOTEL storm MAE (N=221)</span>
               <strong>41% lower error</strong>
@@ -408,7 +389,7 @@
         <!-- 5. Clearcut -->
         <article class="release-card" data-build="clearcut" data-pillars="local eval">
           <div>
-            <img class="release-card-art" src="clearcut/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-clearcut-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="clearcut/">Clearcut</a></h3>
               <span class="release-route" aria-hidden="true">/clearcut/</span>
@@ -416,7 +397,7 @@
             <p class="release-desc">
               Multi-catalog specialist deal engine powering 5 gear worlds across 100&nbsp;retailers.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">5 worlds</span>
               <span class="metric-badge">100 shops</span>
               <span class="metric-badge">Daily refresh</span>
@@ -432,7 +413,7 @@
         <!-- 6. FreshPowder -->
         <article class="release-card" data-build="freshpowder" data-pillars="local eval">
           <div>
-            <img class="release-card-art" src="freshpowder/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-freshpowder-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="freshpowder/">FreshPowder</a></h3>
               <span class="release-route" aria-hidden="true">/freshpowder/</span>
@@ -440,7 +421,7 @@
             <p class="release-desc">
               Ski and snowboard deal aggregator across 28 North American shops, filtered by size and&nbsp;budget.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">28 shops</span>
               <span class="metric-badge">USD/CAD</span>
               <span class="metric-badge">2:00 demo</span>
@@ -456,7 +437,7 @@
         <!-- 5. Perks Reminder -->
         <article class="release-card" data-build="perks" data-pillars="local agents">
           <div>
-            <img class="release-card-art" src="perks-reminder/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-perks-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="perks-reminder/">Perks Reminder</a></h3>
               <span class="release-route" aria-hidden="true">/perks-reminder/</span>
@@ -464,7 +445,7 @@
             <p class="release-desc">
               Agent-first credit card perks memory across 88 U.S. cards, 376 credits, and 14 MCP tools over local stdio, OAuth 2.1 Remote MCP, and zero bank&nbsp;logins.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">Glama A (#1)</span>
               <span class="metric-badge">88 cards · 14 MCP</span>
               <span class="metric-badge">21★ GitHub</span>
@@ -480,7 +461,7 @@
         <!-- 6. AI Builder Brief -->
         <article class="release-card" data-build="brief" data-pillars="ml agents eval">
           <div>
-            <img class="release-card-art" src="ai-builder-brief/cover-wide.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-brief-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="ai-builder-brief/">AI Builder Brief</a></h3>
               <span class="release-route" aria-hidden="true">/ai-builder-brief/</span>
@@ -488,7 +469,7 @@
             <p class="release-desc">
               Evidence-gated daily AI brief distilling noisy launches into source-linked Top 10 technical&nbsp;developments.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge"><span data-brief-count>91</span> briefs</span>
               <span class="metric-badge">Source-linked</span>
               <span class="metric-badge">EN / 中文</span>
@@ -503,7 +484,7 @@
         <!-- 7. Nitan Podcast -->
         <article class="release-card" data-build="nitan" data-pillars="ml eval">
           <div>
-            <img class="release-card-art" src="nitan-podcast/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-nitan-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="nitan-podcast/">Nitan Podcast (泥潭播客)</a></h3>
               <span class="release-route" aria-hidden="true">/nitan-podcast/</span>
@@ -511,7 +492,7 @@
             <p class="release-desc">
               Weekly six-minute Chinese podcast synthesized from USCardForum threads with source receipts via&nbsp;RSS.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">Weekly 6-min</span>
               <span class="metric-badge">Receipts</span>
               <span class="metric-badge">RSS &amp; Apple</span>
@@ -526,7 +507,7 @@
         <!-- 8. Foliofen CLI -->
         <article class="release-card" data-build="foliofen" data-pillars="local eval">
           <div>
-            <img class="release-card-art" src="foliofen-cli/cover.jpg" onerror="this.onerror=null;this.src='assets/project-foliofen-diagram.svg'" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-foliofen-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="foliofen-cli/">Foliofen CLI</a></h3>
               <span class="release-route" aria-hidden="true">/foliofen-cli/</span>
@@ -534,7 +515,7 @@
             <p class="release-desc">
               Local-first Chrome harness for exporting patient-owned Epic MyChart records into Markdown &amp; JSONL with zero cloud&nbsp;custody.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">POSIX 0600</span>
               <span class="metric-badge">Patient guard</span>
               <span class="metric-badge">Vision OCR</span>
@@ -550,7 +531,7 @@
         <!-- EchoFrame -->
         <article class="release-card" data-build="echoframe" data-pillars="local ml eval">
           <div>
-            <img class="release-card-art" src="echoframe/cover.jpg" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-echoframe-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="echoframe/">EchoFrame</a></h3>
               <span class="release-route" aria-hidden="true">/echoframe/</span>
@@ -558,7 +539,7 @@
             <p class="release-desc">
               Ad-free AI-curated iPhone ambient photo frame for Amazon Echo Show (Vega OS &amp; Fire OS) with 1600×960 portrait diptychs and Juno DNS&nbsp;sinkholing.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">16:10 diptychs</span>
               <span class="metric-badge">0 Sponsored ads</span>
               <span class="metric-badge">Mac off 24/7</span>
@@ -573,7 +554,7 @@
         <!-- 9. CastForge -->
         <article class="release-card" data-build="castforge" data-pillars="ml eval">
           <div>
-            <img class="release-card-art" src="castforge/cover.jpg" onerror="this.onerror=null;this.src='assets/project-castforge-diagram.svg'" width="360" height="144" alt="" aria-hidden="true">
+            <img class="release-card-art" src="assets/project-castforge-diagram.svg" width="360" height="144" alt="" aria-hidden="true">
             <div class="release-top">
               <h3 class="release-title"><a href="castforge/">CastForge</a></h3>
               <span class="release-route" aria-hidden="true">/castforge/</span>
@@ -581,7 +562,7 @@
             <p class="release-desc">
               Fail-closed Python framework for source-transparent podcast pipelines with StoryCluster gates, NotebookLM, and atomic R2 +&nbsp;RSS.
             </p>
-            <div class="metric-strip" aria-hidden="true">
+            <div class="metric-strip">
               <span class="metric-badge">PyPI 0.1.3</span>
               <span class="metric-badge">Schema v2</span>
               <span class="metric-badge">Atomic R2+RSS</span>
@@ -824,9 +805,6 @@
 
       <div class="about-grid">
         <div class="about-prose">
-          <div class="about-art-row" aria-hidden="true">
-            <img class="about-avatar-img" src="assets/lifan-avatar-pixel.png" width="88" height="88" alt="">
-          </div>
           <p>
             I’m a builder @ Google. Outside work, I build local Mac utilities, multi-agent harnesses, and snow or gear trackers whenever existing apps get bloated, overpriced, or start cramming ads onto my screens.
           </p>

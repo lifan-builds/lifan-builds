@@ -19,6 +19,7 @@
   <meta name="twitter:description" content="Compare ski and snowboard deals across 28 North American shops, normalized across USD/CAD and filtered by size and budget.">
   <meta name="twitter:image" content="https://clifan.com/freshpowder/poster.jpg">
   <script>try{if(localStorage.getItem('clifan-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="page.css">
   <script type="module" src="../site.js"></script>
@@ -47,30 +48,34 @@
   </header>
 
   <main class="project-page wrap">
-    <p class="status-line">
-      <span class="status-indicator" aria-hidden="true"></span>
-      <span>PRODUCT RELEASE · 28 NORTH AMERICAN RETAILERS · USD/CAD</span>
-    </p>
-    <h1>More mountain. <span class="cover-headline-accent">Less markup.</span></h1>
-    <p class="lead">Compare ski and snowboard deals across North American shops, normalized across USD and CAD and filtered by budget, brand, and reported size in one place.</p>
-    <div class="actions">
-      <a class="button primary" href="https://freshpowder.clifan.com/">Explore live deals ↗</a>
-      <a class="button secondary" href="https://freshpowder.clifan.com/status">Store status report ↗</a>
-      <span class="action-note">Free to browse · no account needed</span>
-    </div>
-
-    <figure class="demo-figure">
-      <div class="video-frame">
-        <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="FreshPowder two-minute live demo" aria-describedby="video-description">
-          <source src="freshpowder-live-demo-v3.mp4" type="video/mp4">
-          <track kind="captions" src="captions.vtt" srclang="en" label="English">
-        </video>
+    <div class="recording-grid">
+      <div>
+        <h1>More mountain. <span class="cover-headline-accent">Less markup.</span></h1>
+        <p class="lead">Compare ski and snowboard deals across North American shops, normalized across USD and CAD and filtered by budget, brand, and reported size in one place.</p>
+        <p class="status-line">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span>PRODUCT RELEASE · 28 NORTH AMERICAN RETAILERS · USD/CAD</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://freshpowder.clifan.com/">Explore live deals ↗</a>
+          <a class="button secondary" href="https://freshpowder.clifan.com/status">Store status report ↗</a>
+          <span class="action-note">Free to browse · no account needed</span>
+        </div>
       </div>
-      <figcaption id="video-description">
-        <span>2:00 · Actual site footage, recorded Nov 1, 2026 (captions included).</span>
-        <a href="freshpowder-live-demo-v3.mp4" download>Download MP4 ↓</a>
-      </figcaption>
-    </figure>
+
+      <figure class="demo-figure">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="FreshPowder two-minute live demo" aria-describedby="video-description">
+            <source src="freshpowder-live-demo-v3.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+          </video>
+        </div>
+        <figcaption id="video-description">
+          <span>2:00 · Actual site footage, recorded Nov 1, 2026 (captions included).</span>
+          <a href="freshpowder-live-demo-v3.mp4" download>Download MP4 ↓</a>
+        </figcaption>
+      </figure>
+    </div>
 
     <section class="deal-workbench" aria-label="Cross-shop price comparison">
       <div class="deal-toolbar">

@@ -182,25 +182,26 @@
 
       .hero {
         display: grid;
-        grid-template-columns: 140px 1fr;
-        gap: 28px;
-        align-items: start;
-        padding: 40px 0 32px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+        padding: 56px 0;
       }
 
       .hero > div { min-width: 0; }
 
       .cover {
-        width: 140px;
-        height: 140px;
-        border-radius: 18px;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
         border: 1px solid var(--line-strong);
         object-fit: cover;
       }
 
       h1 {
         margin: 0 0 10px;
-        font-size: clamp(2rem, 4.4vw, 2.85rem);
+        font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+        font-family: "Songti SC", "Noto Serif CJK SC", serif;
         line-height: 1.12;
         letter-spacing: -0.03em;
         font-weight: 800;
@@ -518,7 +519,6 @@
       }
       @media (max-width: 720px) {
         .hero { grid-template-columns: 1fr; gap: 16px; padding: 28px 0 22px; }
-        .cover { width: 84px; height: 84px; border-radius: 14px; }
         .meta-grid { grid-template-columns: 1fr; }
         .meta-card + .meta-card { border-left: none; border-top: 1px solid var(--line); }
         .topbar { flex-direction: column; align-items: flex-start; }
@@ -552,7 +552,7 @@
 
       <main>
       <section class="hero">
-        <img class="cover" src="cover.jpg" alt="Nitan Podcast 封面" width="140" height="140" />
+        <img class="cover" src="../assets/project-nitan-diagram.svg" alt="泥潭播客制作流程" width="420" height="150" />
         <div>
           <h1>泥潭播客</h1>
           <p class="lede">把美卡论坛一周的热门讨论整理成六分钟短播客：事实先讲清，再听社区里的实测经验、分歧与意外发现。</p>

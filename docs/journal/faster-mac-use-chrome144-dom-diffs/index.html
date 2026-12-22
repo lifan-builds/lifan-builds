@@ -28,80 +28,11 @@
       }
     } catch (_) {}
   </script>
+  <link rel="stylesheet" href="../../display.css">
   <link rel="stylesheet" href="../../styles.css">
   <script type="module" src="../../site.js"></script>
   <script type="module" src="../../telemetry.js"></script>
   <style>
-    .essay-shell {
-      width: min(780px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 2.25rem 0 4.5rem;
-    }
-
-    .essay-eyebrow {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-      color: var(--accent, #095c49);
-      margin: 0 0 0.65rem;
-    }
-
-    .essay-shell h1 {
-      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-      margin: 0 0 0.9rem;
-    }
-
-    .essay-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted, #556575);
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border, #d5dde6);
-      margin-bottom: 1.75rem;
-    }
-
-    .essay-shell h2 {
-      font-size: 1.45rem;
-      line-height: 1.25;
-      margin: 2.4rem 0 0.8rem;
-      letter-spacing: -0.015em;
-    }
-
-    .essay-shell h3 {
-      font-size: 1.1rem;
-      margin: 1.5rem 0 0.5rem;
-    }
-
-    .essay-shell p {
-      margin: 0 0 1.1rem;
-      line-height: 1.72;
-      font-size: 1.04rem;
-    }
-
-    .essay-shell ul,
-    .essay-shell ol {
-      margin: 0 0 1.25rem;
-      padding-left: 1.35rem;
-      line-height: 1.68;
-    }
-
-    .essay-shell li {
-      margin: 0.42rem 0;
-    }
-
-    .essay-shell code {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      padding: 0.12em 0.36em;
-      border-radius: 4px;
-      background: color-mix(in srgb, currentColor 9%, transparent);
-    }
-
     .essay-shell pre {
       margin: 1rem 0 1.4rem;
       padding: 0.95rem 1.05rem;
@@ -147,12 +78,13 @@
 
     .stat-cap {
       font-size: 0.8rem;
-      color: var(--muted, #556575);
+      color: var(--ink-muted);
       margin-top: 0.2rem;
       line-height: 1.35;
     }
 
     .table-scroll {
+      padding: .5rem;
       overflow-x: auto;
       margin: 1.1rem 0 1.5rem;
       border: 1px solid var(--border, #d5dde6);
@@ -179,7 +111,7 @@
 
     .essay-table th {
       font-size: 0.8rem;
-      color: var(--muted, #556575);
+      color: var(--ink-muted);
       background: color-mix(in srgb, currentColor 4%, transparent);
     }
 
@@ -236,16 +168,6 @@
       border: 0;
     }
 
-    .essay-footer-links {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border, #d5dde6);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      font-size: 0.92rem;
-    }
-
     @media (max-width: 720px) {
       .stat-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -278,15 +200,12 @@
 
   <main>
     <article class="essay-shell">
-      <p class="essay-eyebrow">Engineering Postmortem · macOS · Browser &amp; Native Agent Tooling</p>
       <h1>What 23,186 local agent calls taught me about Chrome 144 popups, DOM diffs, and 0.0px Mac control</h1>
+      <p class="essay-topic">Engineering Postmortem · macOS · Browser &amp; Native Agent Tooling</p>
       <div class="essay-meta">
         <span>By Lifan Chen</span>
-        <span>·</span>
         <time datetime="2026-12-13">December 13, 2026</time>
-        <span>·</span>
         <a href="https://github.com/lifan-builds/faster-mac-use">lifan-builds/faster-mac-use (v1.0.1)</a>
-        <span>·</span>
         <a href="../../faster-mac-use/?race=web-10op">Interactive 4-Way Race ↗</a>
       </div>
 
