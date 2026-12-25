@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-22T08:00:00Z</updated>
+  <updated>2026-12-25T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-25): Fermion Research compresses 26.4B reasoning model… · METR&#x27;s two-month embedded audit finds Anthropic&#x27;s…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-25.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-25.html</id>
+    <updated>2026-12-25T08:00:00Z</updated>
+    <summary>Looped transformers (Neutrino-2, GLM-5.4) and disaggregated engines (vLLM 0.36, Inferrax, TEPD) push inference efficiency forward, while METR&#x27;s audit, Devin&#x27;s Neon study, and Claude 5.6&#x27;s…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-22): Anthropic ships Claude Opus 5.6 and Sonnet 5.6 with… · JFrog exposes ~10,000 malicious skills.sh packages…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-22.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-17.html</id>
     <updated>2026-11-17T08:00:00Z</updated>
     <summary>New models lower the cost of ambitious agent workloads, while the strongest technical work challenges how we measure capability, preserve requirements, and verify completion.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-15): Cursor traces its extension breach to credentials… · Deepnote tests whether workplace agents know when…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-15.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-15.html</id>
-    <updated>2026-11-15T08:00:00Z</updated>
-    <summary>The most useful advances concern what agents should do, what they should remember, and how their tools expose state; a new breach investigation shows…</summary>
   </entry>
 </feed>

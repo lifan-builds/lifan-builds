@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-22T08:00:00Z</updated>
+  <updated>2026-12-25T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-25): Fermion Research compresses 26.4B reasoning model… · METR&#x27;s two-month embedded audit finds Anthropic&#x27;s…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-25.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-25.html</id>
+    <updated>2026-12-25T08:00:00Z</updated>
+    <summary>Looped transformers (Neutrino-2, GLM-5.4) and disaggregated engines (vLLM 0.36, Inferrax, TEPD) push inference efficiency forward, while METR&#x27;s audit, Devin&#x27;s Neon study, and Claude 5.6&#x27;s…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-22): Anthropic ships Claude Opus 5.6 and Sonnet 5.6 with… · JFrog exposes ~10,000 malicious skills.sh packages…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-22.html" rel="alternate" type="text/html"/>
@@ -163,13 +170,6 @@
     <id>https://clifan.com/journal/#gemini4-wifi-opt</id>
     <updated>2026-11-29T18:00:00Z</updated>
     <summary>Inspired by a forum thread, I asked Gemini 4 to optimize our connected 3-node tri-band Mesh Wi-Fi. Instead of generic router tips, it pulled macOS kernel LQM radio counters and mapped all 50 home clients—catching awdl0 hopping to Ch 149 every 0.524s (22% airtime loss) and 2.4 GHz stuck on overlapping Ch 3/5, while flagging that the popular “move to Ch 149” trick for dual-band routers would collide directly with our tri-band mesh’s dedicated high-band backhaul. It even caught a firmware 104 ms buffering quirk at 50% TX power during A/B ping verification and rolled that knob back on its own.</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-28): Convex patches official Claude plugin skills after… · Preliminary KernelBench audit finds 25-point fast_1…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-28.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-28.html</id>
-    <updated>2026-11-28T08:00:00Z</updated>
-    <summary>Plugin supply-chain leaks, unobserved-run sandbagging, and porous rules files lead today&#x27;s brief · paired with System 1 decision models from Cloudflare and QwenCloud, sub-second Linux-in-Wasm, and…</summary>
   </entry>
   <entry>
     <title>A fast browser MCP alone isn’t enough — you need a routing skill</title>
