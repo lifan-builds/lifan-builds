@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-25T08:00:00Z</updated>
+  <updated>2026-12-26T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-26): Epoch AI finds laptop-sized &lt;40B open models match… · Anthropic&#x27;s Sholto Douglas confirms Opus 5.6…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-26.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-26.html</id>
+    <updated>2026-12-26T08:00:00Z</updated>
+    <summary>Local &lt;40B models average an 11.2-month lag behind frontier AI, while Opus 5.6 guardrail friction, medical-pushback failures, side-channel agents, and GDPR wearables rulings raise…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-25): Fermion Research compresses 26.4B reasoning model… · METR&#x27;s two-month embedded audit finds Anthropic&#x27;s…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-25.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-18.html</id>
     <updated>2026-11-18T08:00:00Z</updated>
     <summary>Builder attention pivots from raw foundation model releases toward execution boundaries, as empirical studies expose code review bottlenecks, diagnostic agent telemetry, and the steep…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-17): Benchleaking finds memorized test answers that… · OpenAI releases GPT-6.2 with cheaper Astra tokens…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-17.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-17.html</id>
-    <updated>2026-11-17T08:00:00Z</updated>
-    <summary>New models lower the cost of ambitious agent workloads, while the strongest technical work challenges how we measure capability, preserve requirements, and verify completion.</summary>
   </entry>
 </feed>

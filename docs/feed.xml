@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-25T08:00:00Z</updated>
+  <updated>2026-12-26T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-26): Epoch AI finds laptop-sized &lt;40B open models match… · Anthropic&#x27;s Sholto Douglas confirms Opus 5.6…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-26.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-26.html</id>
+    <updated>2026-12-26T08:00:00Z</updated>
+    <summary>Local &lt;40B models average an 11.2-month lag behind frontier AI, while Opus 5.6 guardrail friction, medical-pushback failures, side-channel agents, and GDPR wearables rulings raise…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-25): Fermion Research compresses 26.4B reasoning model… · METR&#x27;s two-month embedded audit finds Anthropic&#x27;s…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-25.html" rel="alternate" type="text/html"/>
@@ -156,13 +163,6 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-12-02.html</id>
     <updated>2026-12-02T08:00:00Z</updated>
     <summary>Amazon open-weights its 1.1T Ergo coding model alongside DeepMind&#x27;s CellGemma and AWS Vera Rubin GA, while Requesty&#x27;s cache-TTL audit and Weli&#x27;s suspension expose hidden…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-12-01): Anthropic publishes Lean 4–verified quantum lattice… · Cursor becomes Grok Build with a non–VS Code Agents…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-01.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-12-01.html</id>
-    <updated>2026-12-01T08:00:00Z</updated>
-    <summary>Anthropic&#x27;s Lean-verified lattice proofs, frontier pacing pauses, and Cursor&#x27;s Grok Build rewrite headline today · paired with Mistral&#x27;s Clipstral, Hetzner&#x27;s EU inference API, clean-room Rust NVIDIA…</summary>
   </entry>
   <entry>
     <title>Another sit-back-in-my-chair moment: letting Gemini 4 tune our home Wi-Fi</title>
