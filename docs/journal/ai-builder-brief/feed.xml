@@ -5,11 +5,18 @@
   <link href="https://clifan.com/journal/ai-builder-brief/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/journal/ai-builder-brief/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/journal/ai-builder-brief/</id>
-  <updated>2026-12-26T08:00:00Z</updated>
+  <updated>2026-12-27T08:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>AI Builder Brief (2026-12-27): Cloudflare&#x27;s Steve Faulkner rebuilds Next.js on… · Ollama v0.40.26 hardens tool calls and Responses…</title>
+    <link href="https://clifan.com/journal/ai-builder-brief/2026-12-27.html" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/ai-builder-brief/2026-12-27.html</id>
+    <updated>2026-12-27T08:00:00Z</updated>
+    <summary>Fresh releases and papers converge on one deployment rule: agents need narrower interfaces, earlier checks, and explicit information-flow boundaries as they rewrite software and…</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-26): Epoch AI finds laptop-sized &lt;40B open models match… · Anthropic&#x27;s Sholto Douglas confirms Opus 5.6…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-26.html" rel="alternate" type="text/html"/>
@@ -212,12 +219,5 @@
     <id>https://clifan.com/journal/ai-builder-brief/2026-11-19.html</id>
     <updated>2026-11-19T08:00:00Z</updated>
     <summary>Frontier releases shift toward throughput and unit economics as Google ships Gemini 4 Neon at 127 tok/s, Microsoft prices MAI Code 2 at $0.50/$2.50…</summary>
-  </entry>
-  <entry>
-    <title>AI Builder Brief (2026-11-18): Harvard empirical study finds AI coding agents… · Reverse engineering Windows 11 reveals ETW…</title>
-    <link href="https://clifan.com/journal/ai-builder-brief/2026-11-18.html" rel="alternate" type="text/html"/>
-    <id>https://clifan.com/journal/ai-builder-brief/2026-11-18.html</id>
-    <updated>2026-11-18T08:00:00Z</updated>
-    <summary>Builder attention pivots from raw foundation model releases toward execution boundaries, as empirical studies expose code review bottlenecks, diagnostic agent telemetry, and the steep…</summary>
   </entry>
 </feed>
