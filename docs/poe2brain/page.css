@@ -211,3 +211,6 @@ code.p2-install-code {
   }
 
 }
+
+.p2-story p,
+.p2-scope-note { max-width: 65ch; }

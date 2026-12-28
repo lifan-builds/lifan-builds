@@ -211,7 +211,7 @@ body[data-cover] button { cursor: pointer; }
   font: 500 14px/1.35 var(--mono);
 }
 .flow button.visited { color: var(--emerald); border-color: currentColor; }
-.flow button:hover, .flow button[aria-pressed="true"] {
+.flow button:hover, .flow button[aria-current="true"] {
   background: var(--sheet);
   border-color: var(--accent);
   color: var(--accent);
@@ -398,7 +398,7 @@ body[data-cover] button { cursor: pointer; }
 .signal-rail, .signal-rail > div { display: flex; align-items: center; gap: 12px; }
 .signal-rail { flex-wrap: wrap; font: 13px/1.5 var(--mono); color: var(--ink-secondary); }
 .signal-rail > div { gap: 4px; }
-.signal-rail button {
+.signal-rail .signal-readout {
   display: grid;
   place-items: center;
   position: relative;
@@ -411,7 +411,7 @@ body[data-cover] button { cursor: pointer; }
   color: var(--ink-muted);
   padding: 0;
 }
-.signal-rail button:empty::after {
+.signal-rail .signal-readout:empty::after {
   content: "";
   width: 16px;
   position: absolute;
@@ -420,8 +420,8 @@ body[data-cover] button { cursor: pointer; }
   background: currentColor;
   border-radius: 1px;
 }
-.signal-rail button[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
-.signal-rail button:empty[aria-pressed=true] { color: var(--emerald); background: var(--emerald-soft); }
+.signal-rail .signal-readout[aria-current=true] { color: var(--accent); background: var(--accent-soft); }
+.signal-rail .signal-readout:empty[aria-current=true] { color: var(--emerald); background: var(--emerald-soft); }
 .route-status { color: var(--emerald); }
 .snowplot output {
   position: absolute;
@@ -438,16 +438,26 @@ body[data-cover] button { cursor: pointer; }
 }
 .snowplot:is(:hover, :focus-within) output { opacity: 1; }
 @media (max-width: 640px) {
-  .signal-rail button { height: 44px; width: 44px; }
+  .signal-rail .signal-readout { height: 44px; width: 44px; }
   .signal-rail { gap: 8px; }
   .signal-rail output { width: 100%; }
   .race-scale span { text-align: right; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flagship, .entry > *, .build-actions > *, .signal-rail button {
+  .flagship, .entry > *, .build-actions > *, .signal-rail .signal-readout {
     transition: transform .16s ease, border-color .16s, background .16s, box-shadow .16s;
   }
-  .entry > *:hover, .signal-rail button:hover { transform: translateY(-2px); }
+  .entry > *:hover, .signal-rail .signal-readout:hover { transform: translateY(-2px); }
   .entry > *:active, .build-actions > *:active { transform: translateY(1px); }
   .flow button, .snowplot output { transition: opacity .12s, color .12s, border-color .12s; }
 }
+
+/* Item 611 unslop pass: group the catalogue and keep benchmark values read-only. */
+.release-grid { display: block; }
+.project-group { margin-top: 34px; }
+.project-group > h3 { margin: 0 0 14px; font: 600 14px/1.3 var(--mono); color: var(--ink-muted); text-transform: uppercase; letter-spacing: .08em; }
+.project-group-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.project-group + .project-group { margin-top: 52px; }
+.signal-rail .signal-readout { display: grid; place-items: center; position: relative; min-height: 36px; min-width: 32px; padding: 0 5px; font: 13px var(--mono); color: var(--ink-muted); background: var(--surface-subtle); border-radius: 3px; }
+.signal-rail .signal-readout[aria-current="true"] { color: var(--emerald); background: var(--emerald-soft); }
+@media (max-width: 840px) { .project-group-grid { grid-template-columns: 1fr; } }

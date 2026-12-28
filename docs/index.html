@@ -67,10 +67,10 @@
       </div>
       <div class="instrument" id="instrument">
         <div class="instruments" role="group" aria-label="Choose experiment">
-          <button type="button" data-instrument="fmu" aria-pressed="true"><kbd>1</kbd> Tokens</button>
-          <button type="button" data-instrument="closesnow" aria-pressed="false"><kbd>2</kbd> Snow</button>
-          <button type="button" data-instrument="autofill" aria-pressed="false"><kbd>3</kbd> Vault</button>
-          <button type="button" data-instrument="quotaswitch" aria-pressed="false"><kbd>4</kbd> Routing</button>
+          <button type="button" data-instrument="fmu" aria-pressed="true">Tokens</button>
+          <button type="button" data-instrument="closesnow" aria-pressed="false">Snow</button>
+          <button type="button" data-instrument="autofill" aria-pressed="false">Vault</button>
+          <button type="button" data-instrument="quotaswitch" aria-pressed="false">Routing</button>
         </div>
         <div class="experiment" id="experiment">
           <section data-lab="fmu">
@@ -87,7 +87,7 @@
               <input type="range" min="1" max="10" value="10" id="steps" aria-label="Replay step">
               <output for="steps" id="step-count">10 / 10</output>
             </div>
-            <div class="readouts"><span><b>153×</b> fewer tokens</span><span><b>0.0 px</b> cursor drift</span><span><b>0</b> focus steals</span></div>
+            <div class="readouts"><a href="faster-mac-use/#benchmarks" aria-label="153 times fewer tokens, view Faster Mac Use benchmark evidence"><b>153×</b> fewer tokens</a><a href="faster-mac-use/#workbench" aria-label="0.0 pixel cursor drift, view Faster Mac Use evidence"><b>0.0 px</b> cursor drift</a><a href="faster-mac-use/#workbench" aria-label="Zero focus steals, view Faster Mac Use evidence"><b>0</b> focus steals</a></div>
           </section>
           <section data-lab="closesnow" hidden>
             <div class="lab-title"><h2><a href="close-snow/">CloseSnow</a></h2><span>Olallie Meadows · 2026</span></div>
@@ -110,7 +110,7 @@
           <section data-lab="autofill" hidden>
             <div class="lab-title"><h2><a href="agent-autofill/">Agent Autofill</a></h2><span>Local handoff</span></div>
             <div class="flow" role="group" aria-label="Inspect local handoff">
-              <button type="button">Chrome tab</button><button type="button">Peer UID<br>socket</button><button type="button">Keychain<br>vault</button>
+              <button type="button" aria-label="Inspect Chrome tab handoff">Chrome tab</button><button type="button" aria-label="Inspect peer UID socket handoff">Peer UID<br>socket</button><button type="button" aria-label="Inspect Keychain vault handoff">Keychain<br>vault</button>
             </div>
             <div class="trace-note" aria-live="polite"></div>
             <p>0 cloud bytes for vault storage · Only approved fields reach the page.</p>
@@ -118,7 +118,7 @@
           <section data-lab="quotaswitch" hidden>
             <div class="lab-title"><h2><a href="quotaswitch/">QuotaSwitch</a></h2><span>Gateway replay</span></div>
             <div class="flow" role="group" aria-label="Inspect gateway route">
-              <button type="button">API credits</button><button type="button">Codex pool</button><button type="button">Antigravity</button>
+              <button type="button" aria-label="Inspect API credit pool">API credits</button><button type="button" aria-label="Inspect Codex account pool">Codex pool</button><button type="button" aria-label="Inspect Antigravity route">Antigravity</button>
             </div>
             <div class="trace-note" aria-live="polite"></div>
             <div class="transport"><button type="button" id="failover">Simulate 429</button><output class="route-status"></output></div>
@@ -260,10 +260,12 @@
       </div>
 
       <div class="release-grid" id="release-grid">
+        <section class="project-group" aria-labelledby="featured-builds-heading">
+          <h3 id="featured-builds-heading">Featured builds</h3>
+          <div class="project-group-grid">
         <article class="release-card flagship" data-build="fmu" data-pillars="local agents eval">
           <div class="build-name"><h3 class="release-title"><a href="faster-mac-use/">Faster Mac Use</a></h3><span>Run Chrome and macOS tasks in the background without taking the pointer.</span></div>
           <button type="button" class="preview" data-preview="fmu"><img alt="" class="release-card-art wide-art" height="152" loading="lazy" src="assets/project-fmu-diagram.svg" width="380"/><span>Open in lab ↑</span></button>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=fmu">Inspect</a><button type="button" data-command="fmu">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Background multi-cursor browser and macOS computer-use engine with zero-tab <code>fmu site</code> adapters and 171+ OpenCLI integrations over one MV3 bridge.
@@ -302,7 +304,6 @@
         <article class="release-card flagship" data-build="closesnow" data-pillars="local ml eval">
           <div class="build-name"><h3 class="release-title"><a href="close-snow/">CloseSnow</a></h3><span>Check snowfall forecasts against mountain stations.</span></div>
           <button type="button" class="preview" data-preview="closesnow"><img alt="" class="release-card-art wide-art" height="152" loading="lazy" src="assets/project-close-snow-diagram.svg" width="380"/><span>Open in lab ↑</span></button>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=closesnow">Inspect</a><button type="button" data-command="closesnow">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Free 15-day mountain snow forecaster across 120 Ikon &amp; Epic resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA SNOTEL.
@@ -340,7 +341,6 @@
         <article class="release-card flagship" data-build="autofill" data-pillars="local agents eval">
           <div class="build-name"><h3 class="release-title"><a href="agent-autofill/">Agent Autofill</a></h3><span>Deliver approved fields from the local vault to a single origin.</span></div>
           <button type="button" class="preview" data-preview="autofill"><img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-autofill-diagram.svg" width="360"/><span>Open in lab ↑</span></button>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=autofill">Inspect</a><button type="button" data-command="autofill">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Local-first personal vault and MCP broker for macOS agents with scoped credentials and explicit approval gates.
@@ -357,7 +357,6 @@
         <article class="release-card flagship" data-build="quotaswitch" data-pillars="local ml agents">
           <div class="build-name"><h3 class="release-title"><a href="quotaswitch/">QuotaSwitch</a></h3><span>Route requests across expiring credits and account pools.</span></div>
           <button type="button" class="preview" data-preview="quotaswitch"><img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-quotaswitch-diagram.svg" width="360"/><span>Open in lab ↑</span></button>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=quotaswitch">Inspect</a><button type="button" data-command="quotaswitch">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               30s multi-account rotator and local OpenAI-compatible gateway (<code>:18455/v1</code>) for Antigravity &amp; Codex with expiry-first credit drain.
@@ -371,10 +370,14 @@
               <div class="release-links"><a href="quotaswitch/">QuotaSwitch</a><a class="primary-action" href="quotaswitch/">Overview →</a><a href="journal/#codex-quota-worker">Workflow note →</a><a href="https://github.com/lifan-builds/quotaswitch">GitHub ↗</a></div>
             </details>
         </article>
+          </div>
+        </section>
+        <section class="project-group" aria-labelledby="project-index-heading">
+          <h3 id="project-index-heading">Build index</h3>
+          <div class="project-group-grid">
         <article class="release-card compact" data-build="poe2brain" data-pillars="local agents eval">
           <div class="build-name"><h3 class="release-title"><a href="poe2brain/">poe2brain</a></h3><span>45 MCP + CLI</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-poe2brain-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=poe2brain">Inspect</a><button type="button" data-command="poe2brain">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Agent-native Path of Exile 2 (Patch 0.5.5) intelligence engine with headless LuaJIT PoB2 dewatering, 353 sleeper builds, and 45 MCP tools.
@@ -391,7 +394,6 @@
         <article class="release-card compact" data-build="clearcut" data-pillars="local eval">
           <div class="build-name"><h3 class="release-title"><a href="clearcut/">Clearcut</a></h3><span>5 worlds</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-clearcut-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=clearcut">Inspect</a><button type="button" data-command="clearcut">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Multi-catalog specialist deal engine powering 5 gear worlds across 100 retailers.
@@ -408,7 +410,6 @@
         <article class="release-card compact" data-build="freshpowder" data-pillars="local eval">
           <div class="build-name"><h3 class="release-title"><a href="freshpowder/">FreshPowder</a></h3><span>28 shops</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-freshpowder-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=freshpowder">Inspect</a><button type="button" data-command="freshpowder">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Ski and snowboard deal aggregator across 28 North American shops, filtered by size and budget.
@@ -425,7 +426,6 @@
         <article class="release-card compact" data-build="perks" data-pillars="local agents">
           <div class="build-name"><h3 class="release-title"><a href="perks-reminder/">Perks Reminder</a></h3><span>Glama A (#1)</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-perks-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=perks">Inspect</a><button type="button" data-command="perks">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Agent-first credit card perks memory across 88 U.S. cards, 376 credits, and 14 MCP tools over local stdio, OAuth 2.1 Remote MCP, and zero bank logins.
@@ -442,7 +442,6 @@
         <article class="release-card compact" data-build="brief" data-pillars="ml agents eval">
           <div class="build-name"><h3 class="release-title"><a href="ai-builder-brief/">AI Builder Brief</a></h3><span>91 briefs</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-brief-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=brief">Inspect</a><button type="button" data-command="brief">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Evidence-gated daily AI brief distilling noisy launches into source-linked Top 10 technical developments.
@@ -459,7 +458,6 @@
         <article class="release-card compact" data-build="nitan" data-pillars="ml eval">
           <div class="build-name"><h3 class="release-title"><a href="nitan-podcast/">Nitan Podcast (泥潭播客)</a></h3><span>Weekly 6-min</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-nitan-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=nitan">Inspect</a><button type="button" data-command="nitan">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Weekly six-minute Chinese podcast synthesized from USCardForum threads with source receipts via RSS.
@@ -476,7 +474,6 @@
         <article class="release-card compact" data-build="foliofen" data-pillars="local eval">
           <div class="build-name"><h3 class="release-title"><a href="foliofen-cli/">Foliofen CLI</a></h3><span>POSIX 0600</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-foliofen-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=foliofen">Inspect</a><button type="button" data-command="foliofen">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Local-first Chrome harness for exporting patient-owned Epic MyChart records into Markdown &amp; JSONL with zero cloud custody.
@@ -493,7 +490,6 @@
         <article class="release-card compact" data-build="echoframe" data-pillars="local ml eval">
           <div class="build-name"><h3 class="release-title"><a href="echoframe/">EchoFrame</a></h3><span>16:10 diptychs</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-echoframe-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=echoframe">Inspect</a><button type="button" data-command="echoframe">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Ad-free AI-curated iPhone ambient photo frame for Amazon Echo Show (Vega OS &amp; Fire OS) with 1600×960 portrait diptychs and Juno DNS sinkholing.
@@ -510,7 +506,6 @@
         <article class="release-card compact" data-build="castforge" data-pillars="ml eval">
           <div class="build-name"><h3 class="release-title"><a href="castforge/">CastForge</a></h3><span>PyPI 0.1.3</span></div>
           <img alt="" aria-hidden="true" class="release-card-art" height="144" loading="lazy" src="assets/project-castforge-diagram.svg" width="360"/>
-          <div class="build-actions"><a class="inspect" href="?view=full&amp;build=castforge">Inspect</a><button type="button" data-command="castforge">Copy command</button></div>
           <details class="spec"><summary>Project details</summary>
               <p class="release-desc">
               Fail-closed Python framework for source-transparent podcast pipelines with StoryCluster gates, NotebookLM, and atomic R2 + RSS.
@@ -524,6 +519,8 @@
               <div class="release-links"><a class="primary-action" href="castforge/">Overview →</a><a href="https://pypi.org/project/castforge/">PyPI ↗</a><a href="https://github.com/lifan-builds/castforge">GitHub ↗</a></div>
             </details>
         </article>
+          </div>
+        </section>
       </div>
 
       <!-- Supporting Open-Source Packages & Agent Memory Primitives -->

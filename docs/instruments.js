@@ -87,7 +87,7 @@ function trace(key, states) {
   const control = panel.querySelector('#failover');
   function show(index) {
     buttons.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === index));
+      button.setAttribute('aria-current', String(i === index));
       button.classList.toggle('visited', i < index);
     });
     panel.querySelector('.trace-note').textContent = states[index];
@@ -98,7 +98,7 @@ function trace(key, states) {
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
   control?.addEventListener('click', () => {
-    const index = Array.from(buttons).findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    const index = Array.from(buttons).findIndex(button => button.getAttribute('aria-current') === 'true');
     show((index + 1) % buttons.length);
   });
   show(0);
@@ -170,11 +170,11 @@ export function initReadouts() {
     function inspect(index) {
       const [name, value] = points[index];
       readout.textContent = name + ' · ' + value;
-      Array.from(options.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      Array.from(options.children).forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
     }
     points.forEach(([label, detail, value], i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
+      const button = document.createElement('span');
+      button.className = 'signal-readout';
       button.setAttribute('aria-label', label + ' · ' + detail);
       if (max) button.style.setProperty('--bar', (value / max * 100) + '%');
       else button.textContent = String(i + 1).padStart(2, '0');
