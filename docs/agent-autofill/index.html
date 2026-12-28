@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Agent Autofill is a local-first personal vault and MCP broker for AI agents on macOS: Chrome intake, origin-bound credential handoff, and scoped 2FA retrieval.">
+  <meta name="description" content="Agent Autofill is a local-first personal vault and MCP broker for AI agents on macOS: Chrome intake, origin-bound credential handoff, and scoped 2FA retrieval. Current release: v0.3.7 on PyPI.">
   <meta property="og:title" content="Agent Autofill — Give your agent the exact information it needs">
   <meta property="og:description" content="Local-first personal vault and MCP broker for AI agents on macOS. Share selected fields, origin-bound logins, and 2FA codes with explicit approval.">
   <meta property="og:type" content="website">
@@ -826,6 +826,54 @@
         display: none;
       }
     }
+
+    /* Release pill and Faster Mac Use synergy banner */
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 14px;
+      font-size: 0.875rem;
+    }
+    .release-pill code {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    [data-theme="dark"] .release-pill code { color: #4ee2b8; background: #102e28; }
+    .synergy-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px 24px;
+      align-items: center;
+      margin: 8px 0 8px;
+      padding: 22px 24px;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      background: var(--accent-soft);
+    }
+    [data-theme="dark"] .synergy-banner { background: var(--surface-strong); }
+    .synergy-banner h2 { margin: 0 0 6px; font-size: 1.375rem; }
+    .synergy-banner p { margin: 0; color: var(--muted); }
+    .synergy-cmd {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+    }
+    .synergy-cmd code { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
+    .synergy-banner .btn { justify-self: start; grid-column: 1 / -1; }
+    @media (max-width: 720px) {
+      .synergy-banner { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
@@ -841,7 +889,7 @@
           <span class="brand-mark" aria-hidden="true">A</span>
           <span>Agent Autofill</span>
         </a>
-        <span class="badge">v0.1.2 · macOS</span>
+        <span class="badge">v0.3.7 · macOS</span>
       </div>
       <nav class="nav-links" aria-label="Primary">
         <a href="demo/">Live Demo</a>
@@ -859,6 +907,7 @@
     <main>
     <div class="tour-layout">
     <section class="hero" aria-labelledby="hero-title">
+      <p class="release-pill"><code>v0.3.7</code><a href="https://pypi.org/project/agent-autofill/" target="_blank" rel="noopener">Latest on PyPI ↗</a></p>
       <h1 id="hero-title">Give your agent the <span>exact information</span> it needs.</h1>
       <p class="lede">
         A local-first personal vault and MCP broker for macOS. Share selected profile fields, origin-bound logins, and 2FA codes with Claude, Codex, and Cursor—while keeping final submission yours.
@@ -888,6 +937,7 @@
 
       <div class="actions">
         <a class="btn btn-primary" href="demo/">Try the 60-second interactive demo →</a>
+        <a class="btn btn-secondary" href="https://pypi.org/project/agent-autofill/" target="_blank" rel="noopener">PyPI · v0.3.7 ↗</a>
         <a class="btn btn-secondary" href="https://github.com/lifan-builds/agent-autofill">View on GitHub ↗</a>
       </div>
     </section>
@@ -910,6 +960,17 @@
     </section>
 
     </div>
+
+    <aside class="synergy-banner" aria-labelledby="synergy-title">
+      <div>
+        <h2 id="synergy-title">Pair it with Faster Mac Use</h2>
+        <p><a href="../faster-mac-use/">Faster Mac Use</a> turns any logged-in website into a zero-tab, self-healing CLI. Agent Autofill supplies the logins, fields and 2FA codes for a single origin, so no password or cookie enters model context.</p>
+      </div>
+      <div class="synergy-cmd"><code id="synergyCmd">uvx --from faster-mac-use fmu setup --antigravity --with-autofill</code>
+        <button type="button" class="copy-btn" data-copy-target="synergyCmd"><span class="copy-label">Copy</span></button>
+      </div>
+      <a class="btn btn-primary" href="../faster-mac-use/">Faster Mac Use overview →</a>
+    </aside>
 
     <section class="section" aria-labelledby="how-title">
       <div class="section-head">

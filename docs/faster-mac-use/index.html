@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
-  <meta property="og:title" content="Faster Mac Use | Background Chrome and Mac automation for AI agents">
-  <meta property="og:description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
+  <meta name="description" content="Turn any logged-in website into a zero-tab, self-healing CLI or MCP tool. Up to 6.7× faster and 99.9% fewer tokens than a browser MCP on three public sites, with no passwords or cookies in model context.">
+  <meta property="og:title" content="Faster Mac Use × Site2CLI × Agent Autofill | Zero-tab site CLIs for AI agents">
+  <meta property="og:description" content="Turn any logged-in website into a zero-tab, self-healing CLI or MCP tool. Up to 6.7× faster and 99.9% fewer tokens than a browser MCP on three public sites, with no passwords or cookies in model context.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clifan.com/faster-mac-use/">
   <meta property="og:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Faster Mac Use | Background Chrome and Mac automation for AI agents">
-  <meta name="twitter:description" content="Keep typing while your agent checks orders in Chrome or uses Calculator. Watch three demos and set up Faster Mac Use on macOS with the CLI or MCP.">
+  <meta name="twitter:title" content="Faster Mac Use × Site2CLI × Agent Autofill | Zero-tab site CLIs for AI agents">
+  <meta name="twitter:description" content="Turn any logged-in website into a zero-tab, self-healing CLI or MCP tool. Up to 6.7× faster and 99.9% fewer tokens than a browser MCP on three public sites, with no passwords or cookies in model context.">
   <meta name="twitter:image" content="https://clifan.com/faster-mac-use/og.jpg">
   <link rel="canonical" href="https://clifan.com/faster-mac-use/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="../display.css">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="../telemetry.js"></script>
-  <title>Faster Mac Use | Background Chrome and Mac automation for AI agents</title>
+  <title>Faster Mac Use × Site2CLI × Agent Autofill | Zero-tab site CLIs for AI agents</title>
   <meta name="copyright" content="Copyright (c) 2026 lifan-builds. All Rights Reserved.">
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
@@ -51,6 +51,8 @@
       </div>
       <button type="button" class="menu-toggle" aria-controls="page-links" aria-expanded="false">Menu</button>
       <nav class="site-nav" id="page-links" aria-label="Page sections">
+        <a href="#compare">Compare</a>
+        <a href="#site2cli">Site2CLI</a>
         <a href="#benchmarks">Results</a>
         <a href="#race">Replay</a>
         <a href="#architecture">Routing</a>
@@ -70,9 +72,9 @@
     <main>
       <section class="hero-grid" aria-labelledby="hero-heading">
         <div class="hero-copy">
-          <h1 id="hero-heading"><span>Keep typing</span> while your agent works on your Mac.</h1>
+          <h1 id="hero-heading"><span>Any logged-in website</span> becomes a zero-tab, self-healing CLI.</h1>
           <p class="hero-lead">
-            Faster Mac Use lets agents check orders in background Chrome tabs or use Calculator as you code. Open source for macOS, via CLI or MCP.
+            <strong>Faster Mac Use × Site2CLI × Agent Autofill.</strong> Learn a site once, then call it as a local CLI or MCP tool: up to <strong>6.7× faster</strong>, up to <strong>99.9% fewer tokens</strong> than a rendered-DOM browser MCP, and no passwords or cookies in model context. Open source for macOS. It runs in the background, so you keep typing.
           </p>
 
           <div class="install-widget" aria-label="Install faster-mac-use">
@@ -90,6 +92,7 @@
             <div class="install-meta">
               <div class="install-switch" role="group" aria-label="Install method">
                 <button type="button" class="install-tab" aria-pressed="true" data-cmd="uvx faster-mac-use mcp">uvx MCP</button>
+                <button type="button" class="install-tab" aria-pressed="false" data-cmd="uv tool install faster-mac-use">uv tool</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="npx skills add lifan-builds/faster-mac-use">Skills</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="brew install lifan-builds/tap/fmu">Homebrew</button>
                 <button type="button" class="install-tab" aria-pressed="false" data-cmd="npx -y faster-mac-use doctor">npx</button>
@@ -99,13 +102,87 @@
 
           <div class="cta-row">
             <a class="btn-primary" href="#quickstart">Set up FMU</a>
-            <a class="btn-secondary" href="#benchmarks">See results</a>
+            <a class="btn-secondary" href="#compare">See the comparison</a>
+            <a class="btn-secondary" href="https://pypi.org/project/faster-mac-use/" target="_blank" rel="noopener">PyPI ↗</a>
+            <a class="btn-secondary" href="https://github.com/lifan-builds/faster-mac-use" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
         <figure class="demo">
           <video class="broll-video" id="fmu-broll-video" controls muted playsinline preload="metadata" poster="assets/demo1-hero.jpg" aria-label="Background Chrome and Calculator demo" src="assets/demo1-hero.mp4"></video>
           <figcaption><strong>1×</strong> · FMU aims to leave your keyboard focus and pointer alone. This run recorded <strong>0 focus steals</strong> and <strong>0.0 px pointer movement</strong> over 1,260 samples at 50 Hz.</figcaption>
         </figure>
+      </section>
+
+      <section id="compare" class="section-block" aria-labelledby="compare-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="compare-heading">Same three sites, two routes</h2>
+            <p class="section-intro">A browser MCP opens a tab and hands the model the rendered page. <code>fmu site</code> calls a learned read-only adapter and returns clean JSON. No tab, no focus change.</p>
+          </div>
+          <code class="version-pill">5-run medians · o200k_base</code>
+        </div>
+        <figure class="demo compare-demo">
+          <video class="broll-video" id="fmu-compare-video" controls muted loop autoplay playsinline preload="metadata" poster="assets/fmu-site-vs-browser-mcp-15s-poster.jpg" aria-label="Split-screen comparison: a browser MCP opens three tabs and returns 337,372 tokens in 2.33 seconds, while fmu site returns 1,257 tokens in 0.78 seconds with zero tabs">
+            <source src="assets/fmu-site-vs-browser-mcp-15s.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>15 s</strong> · Left: headless Chromium plus the full rendered DOM. Right: <code>fmu site</code> JSON. Timers in the animation run 3× slow; totals show real time. <a href="assets/fmu-site-vs-browser-mcp-15s.gif" download>Download GIF</a> · <a href="assets/fmu-site-vs-browser-mcp-15s.mp4" download>MP4</a></figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="bench-table">
+            <caption class="sr-only">Browser MCP style route versus fmu site on three public sites</caption>
+            <thead>
+              <tr><th scope="col">Site</th><th scope="col">Rendered DOM</th><th scope="col">A11y snapshot</th><th scope="col">Browser time</th><th scope="col">fmu JSON</th><th scope="col">fmu time</th><th scope="col">Tokens saved vs DOM</th><th scope="col">Faster</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">GitHub repo</th><td>187,896 tok</td><td>20,747 tok</td><td>715 ms</td><td>211 tok</td><td>158 ms</td><td><strong>99.9%</strong></td><td><strong>4.5×</strong></td></tr>
+              <tr><th scope="row">PyPI package</th><td>61,037 tok</td><td>18,893 tok</td><td>499 ms</td><td>175 tok</td><td>191 ms</td><td><strong>99.7%</strong></td><td><strong>2.6×</strong></td></tr>
+              <tr><th scope="row">Bilibili popular</th><td>88,439 tok</td><td>1,840 tok</td><td>1,116 ms</td><td>871 tok</td><td>428 ms</td><td><strong>99.0%</strong></td><td><strong>2.6×</strong></td></tr>
+              <tr class="total"><th scope="row">Total</th><td>337,372 tok</td><td>41,480 tok</td><td>2,330 ms</td><td>1,257 tok</td><td>777 ms</td><td><strong>99.6%</strong></td><td><strong>3.0×</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-note">Browser route: headless Chromium, navigate to the human page, then read <code>page.content()</code> (rendered DOM) and the Playwright accessibility snapshot. FMU route: <code>fmu site</code> CLI wall time including process start (engine time alone is 3.2–6.7× faster). Against the accessibility snapshot the saving is 52.7–99.1%. Tiny static pages are the exception: a Hacker News front page read through a hosted API adapter was slower than a plain page load (772 ms vs 318 ms). Gains come on heavy, script-rendered pages. Public pages only, one arm64 Mac, December 2026. Script and raw numbers: <a href="https://github.com/lifan-builds/faster-mac-use/tree/main/benchmarks">benchmarks</a>.</p>
+      </section>
+
+      <section id="site2cli" class="section-block" aria-labelledby="site2cli-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="site2cli-heading">Learn, run, heal: three commands</h2>
+            <p class="section-intro">Site2CLI turns a verified read-only endpoint into a local adapter. Authenticated reads run inside your existing Chrome session through the FMU extension, so cookies stay in the browser and no tab opens.</p>
+          </div>
+          <code class="version-pill">uv tool install faster-mac-use</code>
+        </div>
+        <div class="step-grid">
+          <article class="step-card"><span class="step-num mono" aria-hidden="true">1</span><h3><code>fmu learn</code></h3><p>Compile a URL or HAR capture into a verified adapter under <code>~/.fmu/sites</code>. Writes always need an explicit confirmation flag.</p></article>
+          <article class="step-card"><span class="step-num mono" aria-hidden="true">2</span><h3><code>fmu site</code></h3><p>Run it as a CLI, or serve adapters to any agent with <code>fmu site mcp</code>. Every call reports its own <code>ms</code> and <code>est_tokens</code>.</p></article>
+          <article class="step-card"><span class="step-num mono" aria-hidden="true">3</span><h3><code>fmu site heal</code></h3><p>When a site drifts, <code>fmu site heal</code> rechecks the response contract and repairs the adapter. Reads use direct HTTP, a zero-tab extension fetch or an in-tab fetch.</p></article>
+        </div>
+        <div class="config-box">
+          <div class="code-toolbar">
+            <span id="snippet-s2c-label">Three commands · output condensed from a real run</span>
+            <button type="button" class="copy-btn" data-copy-target="snippet-s2c" aria-describedby="snippet-s2c-label"><span class="copy-label">Copy commands</span></button>
+          </div>
+          <pre class="trace-code" id="snippet-s2c">fmu learn https://hacker-news.firebaseio.com/v0/item/8863.json
+fmu site hacker-news-firebaseio-com v0_item --arg id 8863 --json
+fmu site heal hacker-news-firebaseio-com v0_item --arg id 8863 --json</pre>
+          <pre class="trace-code trace-out" aria-label="Condensed output">{"ok": true, "tier": "http", "status": 200, "ms": 357, "est_tokens": 4, "data": {"score": 104}}
+{"ok": true, "healed": {"v0_item": {"tier": "http", "level": "L2"}}, "failed": {}}</pre>
+        </div>
+        <div class="install-line">
+          <div><strong>Install</strong><code>uv tool install faster-mac-use</code></div>
+          <div><strong>Or run once</strong><code>uvx faster-mac-use mcp</code></div>
+          <div class="install-links"><a href="https://pypi.org/project/faster-mac-use/" target="_blank" rel="noopener">PyPI ↗</a><a href="https://github.com/lifan-builds/faster-mac-use" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <aside class="synergy-banner" aria-labelledby="synergy-heading">
+          <div>
+            <h3 id="synergy-heading">Pair it with Agent Autofill</h3>
+            <p>FMU drives the signed-in browser. <a href="../agent-autofill/">Agent Autofill</a> keeps logins, profile fields and 2FA codes in a local vault and hands them to a single origin, so none of it enters model context.</p>
+          </div>
+          <div class="synergy-cmd"><code id="synergy-cmd">uvx --from faster-mac-use fmu setup --antigravity --with-autofill</code>
+            <button type="button" class="copy-btn" data-copy-target="synergy-cmd"><span class="copy-label">Copy</span></button>
+          </div>
+          <a class="btn-primary" href="../agent-autofill/">Agent Autofill overview →</a>
+        </aside>
       </section>
 
       <section id="benchmarks" class="section-block demo-grid" aria-labelledby="bench-heading">
