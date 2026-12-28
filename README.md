@@ -42,7 +42,7 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://clifan.com/poe2brain/"><strong>poe2brain</strong></a> <sup>TOP · NEW</sup><br />
-      <sub>Agent-native Path of Exile 2 (<code>0.5.5</code>) intelligence engine and live web workbench: headless LuaJIT PoB2 dewatering, offline SQLite ground truth, 353 audited sleeper builds, exact crafting EV, and zero-<code>POESESSID</code> CLI/MCP tooling (<a href="https://clifan.com/poe2brain/">overview</a> · <a href="https://poe2brain.clifan.com/">live app</a> · <a href="https://github.com/lifan-builds/poe2brain">repo</a>).</sub>
+      <sub>Agent-native Path of Exile 2 intelligence engine and live web workbench (current release 0.10.2): shared PoB2 and game-data work is reused with <code>pob4agents</code>, while poe2brain keeps standalone Trade2 pricing, crafting EV/P90, Chinese item workflows, filters, and CLI/MCP/web tooling (<a href="https://clifan.com/poe2brain/">overview</a> · <a href="https://poe2brain.clifan.com/">live app</a> · <a href="https://github.com/lifan-builds/poe2brain">repo</a>).</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/faster-mac-use/"><strong>Faster Mac Use (fmu)</strong></a> <sup>TOP · NEW</sup><br />
