@@ -1644,6 +1644,12 @@ html[data-embed="1"] .embed-chip {
   margin: 0 auto 1.5rem;
 }
 
+.compare-demo figcaption a {
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline: 0.15rem;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--rule-strong);
