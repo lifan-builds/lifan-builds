@@ -31,7 +31,7 @@
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
 </head>
-<body class="home-v3 home-v4">
+<body class="home-v3 home-v4 home-v45">
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="./" aria-label="Lifan Builds home">
@@ -40,8 +40,8 @@
         <span class="wordmark-role">Builder @ Google</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="#quests">Builds</a>
         <a href="#thoughts">Thoughts</a>
+        <a href="#quests">Builds</a>
         <a href="#journal">Writing</a>
         <a href="journal/ai-builder-brief/">Briefs</a>
         <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle color theme">
@@ -54,24 +54,75 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero: Punchy headline + Living Interactive Build Showcase -->
+    <!-- Hero: Kinetic Self-Intro Dossier + Living Interactive Build Showcase -->
     <section class="personal-hero flow-section" aria-label="Introduction">
       <div class="hero-identity">
-        <h1>Local-first tools &amp; <em>living agent systems.</em></h1>
-        <p class="hero-tagline">Builder @ Google · open benchmarks, zero cloud custody.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#quests">Explore builds ↓</a>
-          <a class="button secondary" href="#thoughts">Thoughts</a>
-          <a class="button secondary" href="journal/">Journal →</a>
+        <p class="hero-intro-line">
+          Hi, I’m <strong>Lifan</strong> <span class="intro-sep" aria-hidden="true">/</span> Builder @ Google <span class="intro-sep" aria-hidden="true">/</span> <a href="https://x.com/LifanBuilds">@LifanBuilds</a>
+        </p>
+        <h1 class="hero-display">
+          I build
+          <span class="kinetic-phrase-wrap">
+            <em class="kinetic-phrase" id="kinetic-phrase" data-phrases="quiet macOS agent engines.|zero-plaintext local vaults.|calibrated snow &amp; deal systems.|self-improving eval harnesses.">quiet macOS agent engines.</em>
+          </span>
+        </h1>
+
+        <div class="hero-dossier" data-hero-dossier>
+          <div class="dossier-switcher" role="group" aria-label="About Lifan chapters">
+            <span class="dossier-indicator" aria-hidden="true"></span>
+            <button type="button" class="dossier-btn" data-chapter="who" aria-pressed="true">Who I am</button>
+            <button type="button" class="dossier-btn" data-chapter="how" aria-pressed="false">How I build</button>
+            <button type="button" class="dossier-btn" data-chapter="obsess" aria-pressed="false">What I obsess over</button>
+          </div>
+
+          <div class="dossier-card" data-sheen>
+            <div class="dossier-panel is-active" data-chapter-panel="who">
+              <p class="dossier-copy">
+                Builder at Google by day; independent local-first toolmaker on weekends and around parental leave. I shipped or rebuilt ten tools from daily friction—from Chrome 144 stealing focus mid-sentence to exporting family MyChart records locally during NICU care.
+              </p>
+              <div class="dossier-proofs" aria-label="Portfolio overview">
+                <div class="proof-cell"><strong>13</strong><span>hosted builds</span></div>
+                <div class="proof-cell"><strong><span data-brief-count>95</span></strong><span>daily briefs</span></div>
+                <div class="proof-cell"><strong><span data-thoughts-count>15</span></strong><span>EN / 中文 notes</span></div>
+              </div>
+            </div>
+
+            <div class="dossier-panel" data-chapter-panel="how" hidden>
+              <p class="dossier-copy">
+                Every repo starts with an offline <code>demo</code> command before real accounts, keys, or hardware. I wire Antigravity, Codex, and Claude Code through deterministic evals, inspect failures directly, and pause for human approval before external writes.
+              </p>
+              <ol class="loop-ribbon" aria-label="Engineering loop">
+                <li class="loop-node">source</li>
+                <li class="loop-node">build</li>
+                <li class="loop-node">evaluate</li>
+                <li class="loop-node">inspect</li>
+                <li class="loop-node">improve</li>
+                <li class="loop-node">ship</li>
+              </ol>
+              <p class="dossier-stack">Python · Go · Swift AX · TypeScript · Chrome MV3 · SQLite · MCP</p>
+            </div>
+
+            <div class="dossier-panel" data-chapter-panel="obsess" hidden>
+              <p class="dossier-copy">
+                Software that stays quiet on your Mac, keeps personal data at 0 cloud bytes, and proves claims with raw receipts—23,186 local agent calls, 221 held-out USDA SNOTEL snow storms, and 29/30 offline PoE2 benchmarks.
+              </p>
+              <div class="obsess-triggers" role="group" aria-label="Jump stage to flagship proof">
+                <button type="button" class="obsess-chip" data-jump-build="fmu">0.0 px drift · fmu</button>
+                <button type="button" class="obsess-chip" data-jump-build="closesnow">±1σ snow · CloseSnow</button>
+                <button type="button" class="obsess-chip" data-jump-build="autofill">0 plaintext · Autofill</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="hero-telemetry" aria-label="Portfolio overview">
-          <div class="telemetry-stat"><strong>13</strong><span>builds</span></div>
-          <div class="telemetry-stat"><strong><span data-brief-count>95</span></strong><span>briefs</span></div>
-          <div class="telemetry-stat"><strong><span data-thoughts-count>15</span></strong><span>notes</span></div>
+
+        <div class="hero-actions">
+          <a class="button primary" href="#thoughts">Read Quick Thoughts</a>
+          <a class="button secondary" href="#quests">Explore 13 builds</a>
+          <a class="button secondary" href="journal/ten-projects-parental-leave/">Parental leave essay</a>
         </div>
       </div>
 
-      <aside class="workbench-stage" aria-label="Live interactive build showcase">
+      <aside class="workbench-stage" data-stage-tilt aria-label="Live interactive build showcase">
         <div class="stage-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <span class="chrome-title">clifan.com — live showcase</span>
@@ -114,6 +165,103 @@
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- Front-Loaded Quick Thoughts: Spotlight Lead + Horizontal Kinetic Deck -->
+    <section class="site-section thoughts-section flow-section" id="thoughts" aria-labelledby="thoughts-heading">
+      <div class="section-header thoughts-header">
+        <div class="thoughts-heading-group">
+          <h2 id="thoughts-heading">Quick Thoughts</h2>
+          <p class="section-sub">Original EN / 中文 notes from building with agents daily</p>
+        </div>
+        <div class="thoughts-controls">
+          <button type="button" class="rail-btn" data-rail-dir="-1" aria-label="Scroll thoughts left">←</button>
+          <button type="button" class="rail-btn" data-rail-dir="1" aria-label="Scroll thoughts right">→</button>
+          <a class="section-link" href="journal/#thoughts">All <span data-thoughts-count>15</span> EN / 中文 →</a>
+        </div>
+      </div>
+
+      <div class="thoughts-stream thoughts-rail" id="thoughts-stream">
+      <!-- HOME-THOUGHTS-STREAM:START -->
+      <div class="ledger-list" role="list">
+        <a class="ledger-row" role="listitem" href="journal/#codex-silent-downgrade">
+          <span class="ledger-title">Silent Codex downgrades are worse than a straight ban →</span>
+          <span class="ledger-summary">Honestly, out of everything I&#x27;ve run into so far, the worst part is still Codex silently downgrading the model—I&#x27;d rather they just ban my account outright. Something felt…</span>
+          <span class="ledger-meta" aria-hidden="true">WeChat Moments (朋友圈)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#ai-growth-influence">
+          <span class="ledger-title">Growth and influence are still hard to hand off to AI →</span>
+          <span class="ledger-summary">Plenty of low-star GitHub repos are well built with good ideas, and high-star ones aren&#x27;t necessarily better. The authors either haven&#x27;t figured out promotion or just don&#x27;t…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#ytmusic-taste-reset">
+          <span class="ledger-title">Everyone, go let Gemini fix your playlist (YouTube Music) →</span>
+          <span class="ledger-summary">After letting Gemini tune our home Wi-Fi, my gym-ruined YouTube Music feed was next. Months of workout mixes turned the whole home screen into generic slap-house, and there…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#gemini4-wifi-opt">
+          <span class="ledger-title">Another sit-back-in-my-chair moment: letting Gemini 4 tune our home Wi-Fi →</span>
+          <span class="ledger-summary">Inspired by a forum thread, I asked Gemini 4 to optimize our connected 3-node tri-band Mesh Wi-Fi. Instead of generic router tips, it pulled macOS kernel LQM radio counters…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#fmu-browser-routing">
+          <span class="ledger-title">A fast browser MCP alone isn’t enough — you need a routing skill →</span>
+          <span class="ledger-summary">Antigravity’s built-in computer-use harness is pretty rough: it runs in a slow isolated webview that can’t see your logged-in Chrome tabs, and even after installing a fast…</span>
+          <span class="ledger-meta" aria-hidden="true">X, Reddit &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#codex-execution-worker">
+          <span class="ledger-title">Turning unused Codex quotas into a bounded execution worker →</span>
+          <span class="ledger-summary">Codex is genuinely bad at architecture and open-ended coding. It buries small changes under defensive guards and wrapper shims.</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#echoframe-juno-ads">
+          <span class="ledger-title">Echo Show is decent hardware ruined by Amazon’s ad team →</span>
+          <span class="ledger-summary">You put an Echo Show in the kitchen for timers and family photos, and half the day it’s pitching dish sponges while cropping vertical iPhone shots right across people’s…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; Reddit</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#codex-quota-worker">
+          <span class="ledger-title">The only viable way I’ve found to use my Codex quota →</span>
+          <span class="ledger-summary">Like I mentioned in my earlier post, the GPT family might be the hardest model lineup to use right now: hyper-defensive, misses requirements, and writes unusable code.</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#open-equals-close-snow">
+          <span class="ledger-title">open = close: adding ±1σ error bars to snow forecasts →</span>
+          <span class="ledger-summary">As everyone knows in AI land, open = close—so close = open. After enough ski friends nudged me, I built CloseSnow, a 100% free, zero-paywall mountain snowfall forecaster…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#stand-with-jensen">
+          <span class="ledger-title">As an NVDA shareholder: still waiting for Jensen’s next world tour →</span>
+          <span class="ledger-summary">Watching Silicon Valley’s latest boardroom drama as a retail NVDA shareholder gives strong flashbacks to the week everyone rallied for Sam Altman’s return at OpenAI…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#ios-console-ports">
+          <span class="ledger-title">On running reverse-engineered console games on iOS →</span>
+          <span class="ledger-summary">Spent part of the weekend sideloading a few reverse-engineered console ports onto my iPhone. As a benchmark for testing AI Agent reverse-engineering and porting capabilities…</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#opus55-vibe-coding">
+          <span class="ledger-title">Opus 5.5 cured my Vibe Coding burnout →</span>
+          <span class="ledger-summary">I’ve been vibe coding since the early Cursor days, and lately it just felt exhausting—until I switched back to Opus 5.5 and got that endless flow-state spark back.</span>
+          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#cloud-bot-vaults">
+          <span class="ledger-title">Why I don’t put primary logins or payment cards into a cloud bot vault →</span>
+          <span class="ledger-summary">Two practical details worth checking before putting primary logins or cards into a cloud bot vault: vault entries and browser state on the bot VM are shared account-wide…</span>
+          <span class="ledger-meta" aria-hidden="true">Reddit (r/GrokBot &amp; r/selfhosted) &amp; X</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#nicu-mychart-note">
+          <span class="ledger-title">Why I built a local MyChart exporter while caring for a NICU baby →</span>
+          <span class="ledger-summary">While our family was caring for a medically complex NICU baby, notes and lab results changed every day. The hard part wasn’t reading a single result—it was making sure the…</span>
+          <span class="ledger-meta" aria-hidden="true">Reddit (r/selfhosted) &amp; RedNote (小红书)</span>
+        </a>
+        <a class="ledger-row" role="listitem" href="journal/#context-harness-eval">
+          <span class="ledger-title">Small context beats broad repo archaeology (Paired eval: 9.1/10 vs 7.0/10) →</span>
+          <span class="ledger-summary">Does a fresh AI coding agent actually solve repository tasks better with a lightweight context harness? Not vibes—paired evaluations on the exact same repo and task, with vs…</span>
+          <span class="ledger-meta" aria-hidden="true">X Thread · Context Harness</span>
+        </a>
+      </div>
+      <!-- HOME-THOUGHTS-STREAM:END -->
+      </div>
     </section>
 
     <!-- Interactive Visual Product Gallery (Balanced 3×2 Bento + Compact Dock) -->
@@ -468,100 +616,6 @@
         <a class="dock-tile" href="castforge/"><strong>CastForge</strong><span>Podcast CLI</span><span class="dock-arrow" aria-hidden="true">→</span></a>
         <a class="dock-tile" href="nitan-podcast/"><strong>Nitan Podcast</strong><span>Weekly ZH digest</span><span class="dock-arrow" aria-hidden="true">→</span></a>
         <a class="dock-tile" href="https://github.com/lifan-builds/context-harness"><strong>Context Harness</strong><span>Agent memory</span><span class="dock-arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <!-- Alive, Ultra-Light Quick Thoughts Horizontal Deck -->
-    <section class="site-section thoughts-section flow-section" id="thoughts" aria-labelledby="thoughts-heading">
-      <div class="section-header">
-        <h2 id="thoughts-heading">Quick Thoughts</h2>
-        <div class="thoughts-controls">
-          <button type="button" class="rail-btn" data-rail-dir="-1" aria-label="Scroll thoughts left">←</button>
-          <button type="button" class="rail-btn" data-rail-dir="1" aria-label="Scroll thoughts right">→</button>
-          <a class="section-link" href="journal/#thoughts">All <span data-thoughts-count>15</span> EN / 中文 →</a>
-        </div>
-      </div>
-
-      <div class="thoughts-stream thoughts-rail" id="thoughts-stream">
-      <!-- HOME-THOUGHTS-STREAM:START -->
-      <div class="ledger-list" role="list">
-        <a class="ledger-row" role="listitem" href="journal/#codex-silent-downgrade">
-          <span class="ledger-title">Silent Codex downgrades are worse than a straight ban →</span>
-          <span class="ledger-summary">Honestly, out of everything I&#x27;ve run into so far, the worst part is still Codex silently downgrading the model—I&#x27;d rather they just ban my account outright. Something felt…</span>
-          <span class="ledger-meta" aria-hidden="true">WeChat Moments (朋友圈)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#ai-growth-influence">
-          <span class="ledger-title">Growth and influence are still hard to hand off to AI →</span>
-          <span class="ledger-summary">Plenty of low-star GitHub repos are well built with good ideas, and high-star ones aren&#x27;t necessarily better. The authors either haven&#x27;t figured out promotion or just don&#x27;t…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#ytmusic-taste-reset">
-          <span class="ledger-title">Everyone, go let Gemini fix your playlist (YouTube Music) →</span>
-          <span class="ledger-summary">After letting Gemini tune our home Wi-Fi, my gym-ruined YouTube Music feed was next. Months of workout mixes turned the whole home screen into generic slap-house, and there…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#gemini4-wifi-opt">
-          <span class="ledger-title">Another sit-back-in-my-chair moment: letting Gemini 4 tune our home Wi-Fi →</span>
-          <span class="ledger-summary">Inspired by a forum thread, I asked Gemini 4 to optimize our connected 3-node tri-band Mesh Wi-Fi. Instead of generic router tips, it pulled macOS kernel LQM radio counters…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#fmu-browser-routing">
-          <span class="ledger-title">A fast browser MCP alone isn’t enough — you need a routing skill →</span>
-          <span class="ledger-summary">Antigravity’s built-in computer-use harness is pretty rough: it runs in a slow isolated webview that can’t see your logged-in Chrome tabs, and even after installing a fast…</span>
-          <span class="ledger-meta" aria-hidden="true">X, Reddit &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#codex-execution-worker">
-          <span class="ledger-title">Turning unused Codex quotas into a bounded execution worker →</span>
-          <span class="ledger-summary">Codex is genuinely bad at architecture and open-ended coding. It buries small changes under defensive guards and wrapper shims.</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#echoframe-juno-ads">
-          <span class="ledger-title">Echo Show is decent hardware ruined by Amazon’s ad team →</span>
-          <span class="ledger-summary">You put an Echo Show in the kitchen for timers and family photos, and half the day it’s pitching dish sponges while cropping vertical iPhone shots right across people’s…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; Reddit</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#codex-quota-worker">
-          <span class="ledger-title">The only viable way I’ve found to use my Codex quota →</span>
-          <span class="ledger-summary">Like I mentioned in my earlier post, the GPT family might be the hardest model lineup to use right now: hyper-defensive, misses requirements, and writes unusable code.</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#open-equals-close-snow">
-          <span class="ledger-title">open = close: adding ±1σ error bars to snow forecasts →</span>
-          <span class="ledger-summary">As everyone knows in AI land, open = close—so close = open. After enough ski friends nudged me, I built CloseSnow, a 100% free, zero-paywall mountain snowfall forecaster…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#stand-with-jensen">
-          <span class="ledger-title">As an NVDA shareholder: still waiting for Jensen’s next world tour →</span>
-          <span class="ledger-summary">Watching Silicon Valley’s latest boardroom drama as a retail NVDA shareholder gives strong flashbacks to the week everyone rallied for Sam Altman’s return at OpenAI…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#ios-console-ports">
-          <span class="ledger-title">On running reverse-engineered console games on iOS →</span>
-          <span class="ledger-summary">Spent part of the weekend sideloading a few reverse-engineered console ports onto my iPhone. As a benchmark for testing AI Agent reverse-engineering and porting capabilities…</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#opus55-vibe-coding">
-          <span class="ledger-title">Opus 5.5 cured my Vibe Coding burnout →</span>
-          <span class="ledger-summary">I’ve been vibe coding since the early Cursor days, and lately it just felt exhausting—until I switched back to Opus 5.5 and got that endless flow-state spark back.</span>
-          <span class="ledger-meta" aria-hidden="true">X &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#cloud-bot-vaults">
-          <span class="ledger-title">Why I don’t put primary logins or payment cards into a cloud bot vault →</span>
-          <span class="ledger-summary">Two practical details worth checking before putting primary logins or cards into a cloud bot vault: vault entries and browser state on the bot VM are shared account-wide…</span>
-          <span class="ledger-meta" aria-hidden="true">Reddit (r/GrokBot &amp; r/selfhosted) &amp; X</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#nicu-mychart-note">
-          <span class="ledger-title">Why I built a local MyChart exporter while caring for a NICU baby →</span>
-          <span class="ledger-summary">While our family was caring for a medically complex NICU baby, notes and lab results changed every day. The hard part wasn’t reading a single result—it was making sure the…</span>
-          <span class="ledger-meta" aria-hidden="true">Reddit (r/selfhosted) &amp; RedNote (小红书)</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="journal/#context-harness-eval">
-          <span class="ledger-title">Small context beats broad repo archaeology (Paired eval: 9.1/10 vs 7.0/10) →</span>
-          <span class="ledger-summary">Does a fresh AI coding agent actually solve repository tasks better with a lightweight context harness? Not vibes—paired evaluations on the exact same repo and task, with vs…</span>
-          <span class="ledger-meta" aria-hidden="true">X Thread · Context Harness</span>
-        </a>
-      </div>
-      <!-- HOME-THOUGHTS-STREAM:END -->
       </div>
     </section>
 

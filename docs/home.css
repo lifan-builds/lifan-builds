@@ -116,39 +116,328 @@ body.home-v4 .bento-tile:hover {
 }
 
 /* ==========================================================================
- * 1. HERO + LIVING INTERACTIVE BUILD SHOWCASE
+ * 1. HERO + KINETIC SELF-INTRO DOSSIER + LIVING INTERACTIVE BUILD SHOWCASE
  * ========================================================================== */
 body.home-v4 .personal-hero {
-  padding: 40px 0 44px;
+  padding: 24px 0 28px;
   display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 34px;
   align-items: center;
   border-bottom: 1px solid var(--border);
 }
 
-body.home-v4 .personal-hero h1 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-  line-height: 1.13;
-  letter-spacing: -0.028em;
-  font-weight: 700;
-  margin: 0 0 14px;
-  text-wrap: balance;
+body.home-v4 .hero-intro-line {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
-body.home-v4 .personal-hero h1 em {
+body.home-v4 .hero-intro-line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body.home-v4 .hero-intro-line .intro-sep {
+  margin: 0 4px;
+  color: var(--border-strong);
+}
+
+body.home-v4 .hero-intro-line a {
+  color: var(--accent);
+}
+
+body.home-v4 .hero-intro-line a:hover {
+  text-decoration: underline;
+}
+
+body.home-v4 .personal-hero h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.88rem, 3.0vw, 2.48rem);
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+body.home-v4 .kinetic-phrase-wrap {
+  display: block;
+  overflow: hidden;
+  min-height: 1.24em;
+  padding-bottom: 2px;
+}
+
+body.home-v4 .kinetic-phrase {
+  display: inline-block;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
   color: var(--accent);
+  transition: transform 240ms var(--ease-spring), opacity 200ms ease;
+  will-change: transform, opacity;
 }
 
-body.home-v4 .hero-tagline {
-  margin: 0 0 22px;
-  font-size: 15px;
-  line-height: 1.5;
+body.home-v4 .kinetic-phrase.is-exiting {
+  transform: translate3d(0, -45%, 0);
+  opacity: 0;
+}
+
+body.home-v4 .kinetic-phrase.is-entering {
+  transform: translate3d(0, 45%, 0);
+  opacity: 0;
+  transition: none;
+}
+
+/* Interactive 3-Chapter Self-Intro Dossier */
+body.home-v4 .hero-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+body.home-v4 .dossier-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body.home-v4 .dossier-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+body.home-v4 .dossier-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--ind-w, 86px);
+  transform: translate3d(var(--ind-x, 3px), 0, 0);
+  border-radius: 7px;
+  background-color: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 280ms var(--ease-spring),
+    width 280ms var(--ease-spring),
+    opacity 150ms ease;
+}
+
+body.home-v4 .dossier-btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
   color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+body.home-v4 .dossier-btn:hover,
+body.home-v4 .dossier-btn[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+body.home-v4 .dossier-card {
+  position: relative;
+  min-height: 202px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 17px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  overflow: hidden;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+body.home-v4 .dossier-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-strong);
+}
+
+body.home-v4 .dossier-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 70%);
+  transition: opacity 220ms ease;
+}
+
+body.home-v4 .dossier-card:hover::after {
+  opacity: 1;
+}
+
+body.home-v4 .dossier-panel {
+  position: relative;
+  z-index: 1;
+}
+
+body.home-v4 .dossier-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+body.home-v4 .dossier-panel.is-active {
+  animation: dossierEnter 240ms var(--ease-out);
+}
+
+@keyframes dossierEnter {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+body.home-v4 .dossier-copy {
+  margin: 0 0 13px;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+body.home-v4 .dossier-copy code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+body.home-v4 .dossier-proofs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+body.home-v4 .proof-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+body.home-v4 .proof-cell strong {
+  font-family: var(--font-mono);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body.home-v4 .proof-cell > span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Chapter 2: Animated 6-Step Build Loop Ribbon */
+body.home-v4 .loop-ribbon {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+body.home-v4 .loop-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  animation: loopStepPulse 4.8s ease-in-out infinite;
+}
+
+body.home-v4 .loop-node:nth-child(2) { animation-delay: 0.8s; }
+body.home-v4 .loop-node:nth-child(3) { animation-delay: 1.6s; }
+body.home-v4 .loop-node:nth-child(4) { animation-delay: 2.4s; }
+body.home-v4 .loop-node:nth-child(5) { animation-delay: 3.2s; }
+body.home-v4 .loop-node:nth-child(6) { animation-delay: 4.0s; }
+
+@keyframes loopStepPulse {
+  0%, 100% {
+    border-color: var(--border);
+    color: var(--ink-secondary);
+  }
+  12%, 22% {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+body.home-v4 .dossier-stack {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Chapter 3: Interactive Stage-Jump Proof Triggers */
+body.home-v4 .obsess-triggers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+body.home-v4 .obsess-chip {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 180ms var(--ease-spring);
+}
+
+body.home-v4 .obsess-chip:hover,
+body.home-v4 .obsess-chip.is-selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 body.home-v4 .hero-actions {
@@ -156,7 +445,7 @@ body.home-v4 .hero-actions {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
 body.home-v4 .hero-actions .button {
@@ -168,34 +457,6 @@ body.home-v4 .hero-actions .button {
 
 body.home-v4 .hero-actions .button:hover {
   transform: translateY(-1px);
-}
-
-body.home-v4 .hero-telemetry {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-}
-
-body.home-v4 .telemetry-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-body.home-v4 .telemetry-stat strong {
-  font-family: var(--font-mono);
-  font-size: 16.5px;
-  font-weight: 600;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-body.home-v4 .telemetry-stat span {
-  font-size: 13px;
-  color: var(--ink-muted);
 }
 
 /* Dark Precision Hardware Showcase Stage */
@@ -211,8 +472,27 @@ body.home-v4 .workbench-stage {
   box-shadow:
     0 24px 52px -22px rgba(8, 16, 24, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transform: translate3d(0, var(--hero-parallax, 0px), 0);
+  transform:
+    perspective(1100px)
+    translate3d(0, var(--hero-parallax, 0px), 0)
+    rotateX(var(--tilt-rx, 0deg))
+    rotateY(var(--tilt-ry, 0deg));
   transition: box-shadow 260ms var(--ease-spring), border-color 200ms ease;
+  will-change: transform;
+}
+
+body.home-v4 .workbench-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 20%), rgba(120, 179, 255, 0.11), transparent 64%);
+  transition: opacity 240ms ease;
+}
+
+body.home-v4 .workbench-stage:hover::after {
+  opacity: 1;
 }
 
 [data-theme="dark"] body.home-v4 .workbench-stage {
@@ -1245,10 +1525,27 @@ body.home-v4 .dock-tile:hover .dock-arrow {
 }
 
 /* ==========================================================================
- * 6. QUICK THOUGHTS — ALIVE, ULTRA-LIGHT HORIZONTAL DECK
+ * 6. FRONT-LOADED QUICK THOUGHTS — SPOTLIGHT LEAD + HORIZONTAL KINETIC DECK
  * ========================================================================== */
 body.home-v4 .thoughts-section {
-  padding: 44px 0;
+  padding: 24px 0 36px;
+}
+
+body.home-v4 .thoughts-header {
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+body.home-v4 .thoughts-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.home-v4 .section-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
 }
 
 body.home-v4 .thoughts-controls {
@@ -1286,7 +1583,7 @@ body.home-v4 .thoughts-rail {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
-  padding: 4px 0 12px;
+  padding: 6px 0 14px;
   mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
 }
@@ -1294,45 +1591,88 @@ body.home-v4 .thoughts-rail {
 body.home-v4 .thoughts-rail .ledger-list {
   display: flex;
   flex-direction: row;
-  gap: 12px;
+  align-items: stretch;
+  gap: 14px;
   border-top: 0;
   width: max-content;
-  padding-right: 40px;
+  padding-inline: 6px 40px;
 }
 
-/* Show latest 6 crisp headline cards in the deck; full 14 live on /journal/#thoughts */
-body.home-v4 .thoughts-rail .ledger-row:nth-child(n+7) {
+body.home-v4 .thoughts-rail .ledger-list:hover .ledger-row {
+  opacity: 1;
+}
+
+/* Show spotlight latest note + next 6 crisp notes in the horizontal deck; all 15 live on /journal/#thoughts */
+body.home-v4 .thoughts-rail .ledger-row:nth-child(n+8) {
   display: none;
 }
 
 body.home-v4 .thoughts-rail .ledger-row {
+  position: relative;
   scroll-snap-align: start;
-  width: 280px;
-  min-height: 108px;
+  width: 304px;
+  min-height: 158px;
+  margin-inline: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  padding: 15px 16px;
-  border-radius: 12px;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 13px;
   border: 1px solid var(--border);
   background-color: var(--surface);
-  transition: border-color 160ms ease, transform 240ms var(--ease-spring), background-color 160ms ease;
+  overflow: hidden;
+  transition: border-color 160ms ease, transform 240ms var(--ease-out), background-color 160ms ease, box-shadow 240ms var(--ease-out);
+}
+
+body.home-v4 .thoughts-rail .ledger-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 72%);
+  transition: opacity 200ms ease;
+}
+
+body.home-v4 .thoughts-rail .ledger-row:hover::after {
+  opacity: 1;
 }
 
 body.home-v4 .thoughts-rail .ledger-row:hover {
   border-color: var(--accent);
   background-color: var(--surface-strong);
   transform: translateY(-3px);
+  box-shadow: 0 14px 28px -20px rgba(8, 71, 196, 0.25);
+}
+
+/* Latest Note Spotlight (#codex-silent-downgrade automatically first from sync_clifan.py) */
+body.home-v4 .thoughts-rail .ledger-row:first-child {
+  width: 432px;
+  border-color: var(--border-strong);
+  background-color: var(--surface-strong);
+  box-shadow: 0 16px 34px -26px rgba(8, 16, 24, 0.24);
+}
+
+[data-theme="dark"] body.home-v4 .thoughts-rail .ledger-row:first-child {
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.65);
 }
 
 body.home-v4 .thoughts-rail .ledger-title {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-sans);
   font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.38;
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--ink);
   white-space: normal;
+}
+
+body.home-v4 .thoughts-rail .ledger-row:first-child .ledger-title {
+  font-size: 16.5px;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
 }
 
 body.home-v4 .thoughts-rail .ledger-row:hover .ledger-title {
@@ -1340,16 +1680,47 @@ body.home-v4 .thoughts-rail .ledger-row:hover .ledger-title {
 }
 
 body.home-v4 .thoughts-rail .ledger-summary {
-  display: none;
+  position: relative;
+  z-index: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  white-space: normal;
+}
+
+body.home-v4 .thoughts-rail .ledger-row:first-child .ledger-summary {
+  -webkit-line-clamp: 3;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
 }
 
 body.home-v4 .thoughts-rail .ledger-meta {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+body.home-v4 .thoughts-rail .ledger-row:first-child .ledger-meta::after {
+  content: "Latest · EN / 中文";
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1558,11 +1929,36 @@ body.home-v4 .site-footer {
   body.home-v4 .theme-toggle kbd {
     display: none;
   }
-  body.home-v4 .personal-hero h1 {
-    font-size: 1.9rem;
+  body.home-v4 .hero-intro-line {
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  body.home-v4 .hero-telemetry {
-    gap: 16px;
+  body.home-v4 .personal-hero h1 {
+    font-size: 1.82rem;
+  }
+  body.home-v4 .hero-actions {
+    gap: 8px;
+  }
+  body.home-v4 .hero-actions .button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  body.home-v4 .dossier-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+  body.home-v4 .dossier-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  body.home-v4 .dossier-card {
+    min-height: 174px;
+    padding: 14px 15px;
+  }
+  body.home-v4 .dossier-proofs {
+    gap: 8px;
   }
   body.home-v4 .stage-visual-viewport {
     height: 176px;
@@ -1584,9 +1980,17 @@ body.home-v4 .site-footer {
   body.home-v4 .more-builds-dock {
     grid-template-columns: minmax(0, 1fr);
   }
+  body.home-v4 .thoughts-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
   body.home-v4 .thoughts-rail .ledger-row {
-    width: 256px;
-    min-height: 100px;
+    width: 268px;
+    min-height: 148px;
+  }
+  body.home-v4 .thoughts-rail .ledger-row:first-child {
+    width: 316px;
   }
   body.home-v4 .rail-btn {
     display: none;
@@ -1606,7 +2010,8 @@ body.home-v4 .site-footer {
     scroll-behavior: auto !important;
   }
   body.home-v4 .bento-tile,
-  body.home-v4 .workbench-stage {
+  body.home-v4 .workbench-stage,
+  body.home-v4 .kinetic-phrase {
     transform: none !important;
   }
 }
