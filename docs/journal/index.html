@@ -61,7 +61,7 @@
       <div class="journal-filter-bar">
         <div class="filter-pills" role="group" aria-label="Filter journal entries">
           <button type="button" class="filter-pill" aria-pressed="true" data-filter="all">All writing</button>
-          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts (<span data-thoughts-count>14</span>)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-filter="thoughts">Quick thoughts (<span data-thoughts-count>15</span>)</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-filter="essays">Essays (<span data-essays-count>5</span>)</button>
           <button type="button" class="filter-pill" aria-pressed="false" data-filter="briefs">Daily briefs (<span data-brief-count>95</span>)</button>
         </div>
@@ -76,6 +76,41 @@
     <!-- Track 1: Quick Thoughts & Builder Takes (X / Reddit / RedNote 小红书) -->
     <div id="journal-thoughts-section">
       <section class="journal-list wrap" id="thoughts" aria-label="Quick thoughts and community notes from X, Reddit, and RedNote">
+        <article class="long-note thought-card" id="codex-silent-downgrade" data-thought-card>
+          <div class="journal-meta">
+            <span>Quick Take · WeChat Moments (朋友圈)</span>
+            <div class="thought-meta-right">
+              <div class="lang-switch" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn" aria-pressed="true" data-lang-btn="en">EN</button>
+                <button type="button" class="lang-btn" aria-pressed="false" data-lang-btn="zh">中文</button>
+              </div>
+              <time datetime="2026-12-29">Dec 2026</time>
+            </div>
+          </div>
+          <div data-lang-pane="en">
+            <h2>Silent Codex downgrades are worse than a straight ban</h2>
+            <p>
+              Honestly, out of everything I've run into so far, the worst part is still Codex silently downgrading the model—I'd rather they just ban my account outright. Something felt off while using it today, so I ran it on my own benchmark: scores fell off a cliff across the board, and its knowledge regressed to 2024. Having a high-trust model (Astra 6.3) suddenly swapped for an unknown garbage model inside my production workflow is catastrophic (fixable, sure, but it still takes real time to clean up). As a paying user footing the bill out of pocket, hitting silent downgrades like this makes it really hard to keep trusting the platform, and it's easy to understand why so many people are leaving for other platforms. They've been resetting quotas every day lately, sure, but if they don't want people using it, just don't reset.
+            </p>
+            <p>
+              People online say high concurrency is one of the triggers for downgrades. My concurrency really is high, but that's the exact kind of power user a platform should be supporting. Either way, I don't really get it—hoping OAI friends seeing this in the feed can pass the feedback along.
+            </p>
+          </div>
+          <div data-lang-pane="zh" lang="zh-Hans" hidden>
+            <h2>Codex 暗中降智，比直接封号还恶心</h2>
+            <p>
+              说实话，用到现在，最恶心的还是Codex的暗中降智，我甚至希望他直接封我号。今天用着用着发现不对，在自己的Benchmark上测了下评分全面断崖，Knowledge回退到2024年。在我自己的Production Workflow里面一个High Trust Model (Astra 6.3) 突然被换成了一个未知的垃圾 Model，带来的后果是灾难性的（虽然可以修复但也要花点时间）。作为一个纯自费用户碰到这样的暗中降智真的很难继续信任，也不难理解为什么很多人转到别的平台。最近虽然天天重置，但如果不想给用户用的话可以不要重置。
+            </p>
+            <p>
+              据网上说高并发是Trigger降智的一个因素，我的并发数确实比较高但是我恰恰觉得这是平台应该支持的Power User。反正我不太懂，希望朋友圈的OAI小伙伴看了能反馈下。
+            </p>
+          </div>
+          <div class="journal-links">
+            <a href="#codex-execution-worker">Earlier take: Codex as bounded worker →</a>
+            <a href="#codex-quota-worker">Earlier take: Codex quota workflow →</a>
+          </div>
+        </article>
+
         <article class="long-note thought-card" id="ai-growth-influence" data-thought-card>
           <div class="journal-meta">
             <span>Quick Take · X &amp; RedNote (小红书)</span>

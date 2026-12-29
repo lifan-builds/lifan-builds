@@ -199,7 +199,7 @@ const BUILD_DATA = {
     command: 'npx -y perks-reminder mcp',
     repo: 'https://github.com/lifan-builds/perks-reminder',
     repoLabel: 'lifan-builds/perks-reminder ↗',
-    summary: 'Agent-first open-source credit card perks memory (AGPL-3.0-only core + MIT skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools with zero bank logins.',
+    summary: 'Agent-first open-source credit card perks memory (AGPL-3.0-only core + MIT skill) across 120 U.S. cards, 381 benefits, 44 guides, and 14 MCP tools with zero bank logins.',
     pillars: ['local', 'agents'],
     diagram: `
       <rect x="6" y="12" width="122" height="44" rx="6" fill="#13202c" stroke="#60a5fa" stroke-width="1.5"/>
@@ -207,7 +207,7 @@ const BUILD_DATA = {
       <text x="67" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">Stdio · OAuth 2.1 MCP</text>
       <path d="M128 34 L168 13 M128 34 L168 34 M128 34 L168 55" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
       <rect x="168" y="4" width="164" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
-      <text x="250" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#5eead4">88 Cards · 376 Credits · 44 Guides</text>
+      <text x="250" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#5eead4">120 Cards · 381 Benefits · 44 Guides</text>
       <rect x="168" y="25" width="164" height="18" rx="4" fill="#13202c" stroke="#f59e0b" stroke-width="1.2"/>
       <text x="250" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#fcd34d">SHA-256 Reconcile · 4d/7d .ics</text>
       <rect x="168" y="46" width="164" height="18" rx="4" fill="#13202c" stroke="#34d399" stroke-width="1.2"/>
@@ -217,11 +217,11 @@ const BUILD_DATA = {
       <text x="444" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="#5eead4">14 MCP TOOLS</text>
       <text x="444" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">Glama A (#1) · 0 Logins</text>`,
     metrics: [
-      { val: '88 cards', lbl: '376 credits · 13 issuers' },
+      { val: '120 cards', lbl: '381 benefits · 13 issuers' },
       { val: '14 tools', lbl: 'Local + OAuth 2.1 MCP' },
       { val: 'Glama A', lbl: '#1 rated · 0 bank logins' }
     ],
-    trace: `<span class="tok-comment"># Local stdio MCP / CLI · SHA-256 reconcile + 1-click undo</span>\n<span class="tok-cmd">$ npx -y</span> perks-reminder status --expiring-days 30\n✓ 88 cards · 376 credits · 4d/7d safe-by .ics · audit snapshot saved`
+    trace: `<span class="tok-comment"># Local stdio MCP / CLI · SHA-256 reconcile + 1-click undo</span>\n<span class="tok-cmd">$ npx -y</span> perks-reminder status --expiring-days 30\n✓ 120 cards · 381 benefits · 4d/7d safe-by .ics · audit snapshot saved`
   },
   brief: {
     name: 'AI Builder Brief',
@@ -361,7 +361,7 @@ const BUILD_DATA = {
     command: 'open https://close-snow.clifan.com/',
     repo: 'https://close-snow.clifan.com/',
     repoLabel: 'Launch close-snow.clifan.com ↗',
-    summary: 'Open-physics 15-day mountain snow forecaster across 120 Ikon & Epic ski resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA SNOTEL ground-truth.',
+    summary: 'Open-physics 15-day mountain snow forecaster across 148 Ikon & Epic ski resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA SNOTEL ground-truth.',
     pillars: ['local', 'ml', 'eval'],
     diagram: `
       <rect x="6" y="4" width="118" height="18" rx="4" fill="#13202c" stroke="#60a5fa" stroke-width="1.2"/>
@@ -377,11 +377,11 @@ const BUILD_DATA = {
       <line x1="332" y1="34" x2="376" y2="34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
       <rect x="376" y="12" width="138" height="44" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
       <text x="445" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="#5eead4">2.37&quot; SNOTEL MAE</text>
-      <text x="445" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">120 Resorts · $0 Free</text>`,
+      <text x="445" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">148 Resorts · $0 Free</text>`,
     metrics: [
       { val: '2.37" MAE', lbl: '221 held-out SNOTEL storms' },
       { val: '±1σ bars', lbl: '72.4% empirical coverage' },
-      { val: '120 resorts', lbl: 'All Ikon & Epic · $0 free' }
+      { val: '148 resorts', lbl: 'All Ikon & Epic · $0 free' }
     ],
     trace: `<span class="tok-comment"># Out-of-sample 6-model + USDA SNOTEL storm verification</span>\n<span class="tok-cmd">$ python3</span> benchmarks/run_benchmarks.py\n✓ 2.37" storm MAE (vs OpenSnow 4.01") · 3.23 mtn SLR MAE · 72.4% ±1σ`
   },

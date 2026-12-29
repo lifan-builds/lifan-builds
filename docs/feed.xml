@@ -5,11 +5,18 @@
   <link href="https://clifan.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://clifan.com/" rel="alternate" type="text/html"/>
   <id>https://clifan.com/</id>
-  <updated>2026-12-27T08:00:00Z</updated>
+  <updated>2026-12-29T18:00:00Z</updated>
   <author>
     <name>Lifan Builds</name>
     <uri>https://clifan.com/</uri>
   </author>
+  <entry>
+    <title>Silent Codex downgrades are worse than a straight ban</title>
+    <link href="https://clifan.com/journal/#codex-silent-downgrade" rel="alternate" type="text/html"/>
+    <id>https://clifan.com/journal/#codex-silent-downgrade</id>
+    <updated>2026-12-29T18:00:00Z</updated>
+    <summary>Honestly, out of everything I&#x27;ve run into so far, the worst part is still Codex silently downgrading the model—I&#x27;d rather they just ban my account outright. Something felt off while using it today, so I ran it on my own benchmark: scores fell off a cliff across the board, and its knowledge regressed to 2024. Having a high-trust model (Astra 6.3) suddenly swapped for an unknown garbage model inside my production workflow is catastrophic (fixable, sure, but it still takes real time to clean up). As a paying user footing the bill out of pocket, hitting silent downgrades like this makes it really hard to keep trusting the platform, and it&#x27;s easy to understand why so many people are leaving for other platforms. They&#x27;ve been resetting quotas every day lately, sure, but if they don&#x27;t want people using it, just don&#x27;t reset.</summary>
+  </entry>
   <entry>
     <title>AI Builder Brief (2026-12-27): Cloudflare&#x27;s Steve Faulkner rebuilds Next.js on… · Ollama v0.40.26 hardens tool calls and Responses…</title>
     <link href="https://clifan.com/journal/ai-builder-brief/2026-12-27.html" rel="alternate" type="text/html"/>

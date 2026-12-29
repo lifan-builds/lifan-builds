@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150">
   <rect width="420" height="150" rx="10" fill="#0b1722" stroke="#223b4c" stroke-width="1.5"/>
-  <text x="16" y="22" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#7dd3fc">CLOSESNOW · 120 RESORTS · ±1σ ERROR BARS &amp; LIVE SNOTEL</text>
+  <text x="16" y="22" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#7dd3fc">CLOSESNOW · 148 RESORTS · ±1σ ERROR BARS &amp; LIVE SNOTEL</text>
 
   <!-- Left 3 Live Feeds -->
   <g fill="#112433" stroke="#38bdf8" stroke-width="1.2">

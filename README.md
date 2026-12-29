@@ -52,7 +52,7 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://clifan.com/perks-reminder/"><strong>Perks Reminder</strong></a> <sup>PROVEN</sup><br />
-      <sub>Agent-first open-source credit card perks memory (<code>AGPL-3.0-only</code> core + <code>MIT</code> skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools over local stdio (<code>npx -y perks-reminder mcp</code>) &amp; OAuth 2.1 Remote MCP — Glama <strong>A</strong> / <code>#1</code>, Official MCP Registry, zero bank logins (<a href="https://clifan.com/perks-reminder/">overview</a> · <a href="https://github.com/lifan-builds/perks-reminder">repo</a> · <a href="https://www.perks-reminder.com/">web app</a> · <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A</a>).</sub>
+      <sub>Agent-first open-source credit card perks memory (<code>AGPL-3.0-only</code> core + <code>MIT</code> skill) across 120 U.S. cards, 381 benefits, 44 guides, and 14 MCP tools over local stdio (<code>npx -y perks-reminder mcp</code>) &amp; OAuth 2.1 Remote MCP — Glama <strong>A</strong> / <code>#1</code>, Official MCP Registry, zero bank logins (<a href="https://clifan.com/perks-reminder/">overview</a> · <a href="https://github.com/lifan-builds/perks-reminder">repo</a> · <a href="https://www.perks-reminder.com/">web app</a> · <a href="https://glama.ai/mcp/servers/lifan-builds/perks-reminder">Glama A</a>).</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/agent-autofill/"><strong>Agent Autofill</strong></a> <sup>NEW</sup><br />
@@ -66,7 +66,7 @@
     </td>
     <td width="50%" valign="top">
       <a href="https://clifan.com/close-snow/"><strong>CloseSnow</strong></a> <sup>NEW</sup><br />
-      <sub>Free 15-day mountain snow forecaster across 120 Ikon &amp; Epic ski resorts with calibrated <code>±1σ</code> error bars, 3D Cobb/Alcott SLR, and 41 live USDA SNOTEL stations — <code>2.37&quot;</code> storm MAE vs. OpenSnow <code>4.01&quot;</code> (<a href="https://clifan.com/close-snow/">overview</a> · <a href="https://close-snow.clifan.com/">live app</a> · <a href="https://close-snow.clifan.com/?view=methodology">accuracy lab</a>).</sub>
+      <sub>Free 15-day mountain snow forecaster across 148 Ikon &amp; Epic ski resorts with calibrated <code>±1σ</code> error bars, 3D Cobb/Alcott SLR, and 41 live USDA SNOTEL stations — <code>2.37&quot;</code> storm MAE vs. OpenSnow <code>4.01&quot;</code> (<a href="https://clifan.com/close-snow/">overview</a> · <a href="https://close-snow.clifan.com/">live app</a> · <a href="https://close-snow.clifan.com/?view=methodology">accuracy lab</a>).</sub>
     </td>
   </tr>
   <tr>
