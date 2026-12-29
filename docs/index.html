@@ -27,10 +27,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
   <script type="module" src="site.js"></script>
+  <script type="module" src="home-motion.js"></script>
   <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
 </head>
-<body class="home-v3">
+<body class="home-v3 home-v4">
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="./" aria-label="Lifan Builds home">
@@ -39,11 +40,10 @@
         <span class="wordmark-role">Builder @ Google</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="#thoughts">Thoughts</a>
         <a href="#quests">Builds</a>
+        <a href="#thoughts">Thoughts</a>
         <a href="#journal">Writing</a>
-        <a href="journal/ai-builder-brief/">Daily Briefs</a>
-        <a href="#about">About</a>
+        <a href="journal/ai-builder-brief/">Briefs</a>
         <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle color theme">
           <span data-theme-label>Light</span>
           <kbd aria-hidden="true">T</kbd>
@@ -54,49 +54,30 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero + Dark Live Build Inspector -->
-    <section class="personal-hero" aria-label="Introduction">
+    <!-- Hero: Punchy headline + Living Interactive Build Showcase -->
+    <section class="personal-hero flow-section" aria-label="Introduction">
       <div class="hero-identity">
-        <p class="status-line">
-          <span class="status-indicator" aria-hidden="true"></span>
-          <span>Builder @ Google · Local-first tools &amp; agent systems</span>
-        </p>
-        <h1>Software that keeps data local, capability measurable, and <em>humans in the loop.</em></h1>
-        <p class="hero-bio">
-          I build background computer-use engines, personal-data vaults, calibrated mountain snow forecasters, and evidence-gated workflows—and document what holds up under real benchmarks.
-        </p>
+        <h1>Local-first tools &amp; <em>living agent systems.</em></h1>
+        <p class="hero-tagline">Builder @ Google · open benchmarks, zero cloud custody.</p>
         <div class="hero-actions">
           <a class="button primary" href="#quests">Explore builds ↓</a>
-          <a class="button secondary" href="#thoughts">Quick thoughts →</a>
-          <a class="button secondary" href="journal/">Journal &amp; briefs →</a>
+          <a class="button secondary" href="#thoughts">Thoughts</a>
+          <a class="button secondary" href="journal/">Journal →</a>
         </div>
-        <div class="focus-strip" aria-label="Core engineering focus areas">
-          <div class="focus-item">
-            <strong>Local-first products</strong>
-            Vaults and exporters with zero cloud custody.
-          </div>
-          <div class="focus-item">
-            <strong>Agent control surfaces</strong>
-            Background browser and macOS automation.
-          </div>
-          <div class="focus-item">
-            <strong>Evaluation loops</strong>
-            Repeatable token, latency, and MAE checks.
-          </div>
-          <div class="focus-item">
-            <strong>Self-improving harnesses</strong>
-            Turning agent failures into deterministic guards.
-          </div>
+        <div class="hero-telemetry" aria-label="Portfolio overview">
+          <div class="telemetry-stat"><strong>13</strong><span>builds</span></div>
+          <div class="telemetry-stat"><strong><span data-brief-count>95</span></strong><span>briefs</span></div>
+          <div class="telemetry-stat"><strong><span data-thoughts-count>14</span></strong><span>notes</span></div>
         </div>
       </div>
 
-      <aside class="workbench-stage" aria-label="Live build inspector">
+      <aside class="workbench-stage" aria-label="Live interactive build showcase">
         <div class="stage-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="chrome-title">clifan.com — live build inspector</span>
+          <span class="chrome-title">clifan.com — live showcase</span>
           <span class="chrome-hint">Keys 1–6</span>
         </div>
-        <div class="stage-tabs" role="tablist" aria-label="Preview hosted builds">
+        <div class="stage-tabs" role="tablist" aria-label="Preview flagship builds">
           <button type="button" class="stage-tab" role="tab" id="tab-fmu" aria-selected="true" aria-controls="stage-body-panel" data-build="fmu"><span class="stage-tab-key">1</span> fmu</button>
           <button type="button" class="stage-tab" role="tab" id="tab-closesnow" aria-selected="false" aria-controls="stage-body-panel" tabindex="-1" data-build="closesnow"><span class="stage-tab-key">2</span> closesnow</button>
           <button type="button" class="stage-tab" role="tab" id="tab-autofill" aria-selected="false" aria-controls="stage-body-panel" tabindex="-1" data-build="autofill"><span class="stage-tab-key">3</span> autofill</button>
@@ -109,45 +90,399 @@
             <span class="stage-project-name" id="stage-project-name">Faster Mac Use (fmu)</span>
             <span class="stage-route-pill" id="stage-route-pill">clifan.com/faster-mac-use/</span>
           </div>
-          <p class="stage-summary" id="stage-summary">
-            Background multi-cursor browser &amp; macOS computer-use engine with zero-tab fmu site auto-learning, 171+ OpenCLI adapters over one MV3 bridge, and 2026 WebMCP.
-          </p>
+
+          <div class="stage-visual-viewport" id="stage-visual-viewport" data-active-visual="fmu" aria-hidden="true"></div>
+
           <div class="stage-metrics" id="stage-metrics">
             <div class="stage-metric-cell">
               <span class="stage-metric-val">114× fewer</span>
-              <span class="stage-metric-lbl">Tokens vs @playwright/mcp</span>
+              <span class="stage-metric-lbl">Tokens</span>
             </div>
             <div class="stage-metric-cell">
               <span class="stage-metric-val">0.0 px</span>
-              <span class="stage-metric-lbl">Physical cursor drift</span>
+              <span class="stage-metric-lbl">Cursor drift</span>
             </div>
             <div class="stage-metric-cell">
               <span class="stage-metric-val">90.5 ms</span>
-              <span class="stage-metric-lbl">MV3 background p50</span>
+              <span class="stage-metric-lbl">MV3 p50</span>
             </div>
           </div>
-          <pre class="stage-trace" id="stage-trace"><span class="tok-comment"># 3-agent background swarm across Chrome + macOS AX</span>
-<span class="tok-cmd">$ fmu</span> <span class="tok-str">'{"parallel":[{"agent":"a1","surface":"browser"},{"agent":"a2","surface":"app"}]}'</span>
-✓ 1,510 total tokens · 0 focus steals · clipboard intact</pre>
+          <pre class="stage-trace" id="stage-trace"><span class="tok-cmd">$ fmu</span> <span class="tok-str">--parallel 2 --bg</span> · 1,510 tok · 0 focus steals</pre>
           <div class="stage-footer-links">
             <a class="stage-primary-link" id="stage-primary-link" href="faster-mac-use/">Open clifan.com/faster-mac-use/ →</a>
-            <a class="stage-secondary-link" id="stage-secondary-link" href="https://github.com/lifan-builds/faster-mac-use">lifan-builds/faster-mac-use ↗</a>
+            <a class="stage-secondary-link" id="stage-secondary-link" href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
           </div>
         </div>
       </aside>
     </section>
 
-    <!-- Quick Thoughts (Editorial Ledger right below Hero, synced from /journal/) -->
-    <section class="site-section thoughts-section" id="thoughts" aria-labelledby="thoughts-heading">
+    <!-- Interactive Visual Product Gallery (Balanced 3×2 Bento + Compact Dock) -->
+    <section class="site-section gallery-section flow-section" id="quests" aria-labelledby="builds-heading">
       <div class="section-header">
-        <div>
-          <h2 id="thoughts-heading">Quick Thoughts</h2>
-          <p class="section-sub">Short builder takes from X, Reddit &amp; RedNote (EN / 中文) · <span data-thoughts-count>14</span> notes.</p>
-        </div>
-        <a class="section-link" href="journal/#thoughts">All <span data-thoughts-count>14</span> bilingual notes →</a>
+        <h2 id="builds-heading">Interactive Builds</h2>
+        <a class="section-link" href="https://github.com/lifan-builds?tab=repositories">All repos ↗</a>
       </div>
 
-      <div class="thoughts-stream" id="thoughts-stream">
+      <div class="release-grid bento-gallery" id="release-grid">
+        <!-- 1. Faster Mac Use: Dual Ghost Cursors + Untouched User Cursor -->
+        <article class="release-card bento-tile is-active" data-build="fmu" data-href="faster-mac-use/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-fmu">
+              <div class="fmu-desktop">
+                <div class="fmu-win fmu-win-chrome">
+                  <div class="fmu-win-bar">
+                    <span class="fmu-dot"></span><span class="fmu-dot"></span><span class="fmu-dot"></span>
+                    <span class="fmu-win-title">Chrome · bg</span>
+                  </div>
+                  <div class="fmu-win-body">
+                    <div class="fmu-row fmu-t1"><span>DOM diff</span><span class="fmu-chip">268</span></div>
+                    <div class="fmu-row fmu-t2"><span>fmu site</span><span class="fmu-chip">171+</span></div>
+                    <div class="fmu-row fmu-t3"><span>WebMCP</span><span class="fmu-chip">90ms</span></div>
+                  </div>
+                  <div class="ghost-cursor ghost-a1">
+                    <svg viewBox="0 0 18 22" width="13" height="16"><path d="M1 1 L1 17 L5.5 13 L9 20 L11.5 18.8 L8 12 L14.5 12 Z" fill="#66a6ff" stroke="#081018" stroke-width="1.4"/></svg>
+                    <span class="ghost-tag">a1</span>
+                    <span class="ghost-ripple"></span>
+                  </div>
+                </div>
+                <div class="fmu-win fmu-win-ax">
+                  <div class="fmu-win-bar">
+                    <span class="fmu-dot"></span><span class="fmu-dot"></span><span class="fmu-dot"></span>
+                    <span class="fmu-win-title">macOS AX</span>
+                  </div>
+                  <div class="fmu-win-body">
+                    <div class="fmu-ax-box fmu-a1"><span>AXButton</span></div>
+                    <div class="fmu-ax-box fmu-a2"><span>AXText</span></div>
+                  </div>
+                  <div class="ghost-cursor ghost-a2">
+                    <svg viewBox="0 0 18 22" width="13" height="16"><path d="M1 1 L1 17 L5.5 13 L9 20 L11.5 18.8 L8 12 L14.5 12 Z" fill="#34d399" stroke="#081018" stroke-width="1.4"/></svg>
+                    <span class="ghost-tag">a2</span>
+                    <span class="ghost-ripple"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="fmu-status-strip">
+                <div class="fmu-bench-mini">
+                  <span class="fmu-b-lbl">fmu</span>
+                  <span class="fmu-b-bar"><span class="fmu-b-fill"></span></span>
+                  <span class="fmu-b-val">114×</span>
+                </div>
+                <div class="user-cursor-pin">
+                  <svg viewBox="0 0 18 22" width="11" height="13"><path d="M1 1 L1 17 L5.5 13 L9 20 L11.5 18.8 L8 12 L14.5 12 Z" fill="#f8fafc" stroke="#081018" stroke-width="1.5"/></svg>
+                  <span class="user-drift">YOU 0.0px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="faster-mac-use/">Faster Mac Use</a></h3>
+              <span class="tile-stat">114× fewer tok</span>
+            </div>
+            <p class="tile-label">Background dual-cursor Chrome &amp; macOS</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="faster-mac-use/">Details →</a>
+              <a class="tile-ext" href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. CloseSnow: Living Elevation Profile + ±1σ Whiskers -->
+        <article class="release-card bento-tile" data-build="closesnow" data-href="close-snow/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-snow">
+              <svg viewBox="0 0 320 156" class="snow-svg" role="presentation">
+                <defs>
+                  <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#66a6ff" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#66a6ff" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <line x1="16" y1="36" x2="304" y2="36" stroke="#243849" stroke-dasharray="2 4" stroke-width="1"/>
+                <line x1="16" y1="76" x2="304" y2="76" stroke="#243849" stroke-dasharray="2 4" stroke-width="1"/>
+                <line x1="16" y1="116" x2="304" y2="116" stroke="#243849" stroke-dasharray="2 4" stroke-width="1"/>
+                <path d="M16 44 L76 34 L132 58 L192 78 L254 102 L304 114 L304 136 L16 136 Z" fill="url(#snowRidge)"/>
+                <path d="M16 44 L76 34 L132 58 L192 78 L254 102 L304 114" fill="none" stroke="#66a6ff" stroke-width="1.6" stroke-linecap="round"/>
+                <text x="20" y="22" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#93c5fd">SUMMIT 11.4k'</text>
+                <text x="144" y="22" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8ca2b5">MID 9.2k'</text>
+                <text x="242" y="22" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8ca2b5">BASE 7.8k'</text>
+                <g class="snow-col snow-c1">
+                  <rect x="44" y="54" width="22" height="82" rx="3" fill="#66a6ff" fill-opacity="0.8"/>
+                  <line x1="55" y1="38" x2="55" y2="70" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="49" y1="38" x2="61" y2="38" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="49" y1="70" x2="61" y2="70" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <circle cx="55" cy="52" r="2.8" fill="#34d399"/>
+                </g>
+                <g class="snow-col snow-c2">
+                  <rect x="92" y="64" width="22" height="72" rx="3" fill="#66a6ff" fill-opacity="0.72"/>
+                  <line x1="103" y1="49" x2="103" y2="79" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="97" y1="49" x2="109" y2="49" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="97" y1="79" x2="109" y2="79" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <circle cx="103" cy="61" r="2.8" fill="#34d399"/>
+                </g>
+                <g class="snow-col snow-c3">
+                  <rect x="140" y="76" width="22" height="60" rx="3" fill="#66a6ff" fill-opacity="0.64"/>
+                  <line x1="151" y1="62" x2="151" y2="90" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="145" y1="62" x2="157" y2="62" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="145" y1="90" x2="157" y2="90" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <circle cx="151" cy="75" r="2.8" fill="#34d399"/>
+                </g>
+                <g class="snow-col snow-c4">
+                  <rect x="188" y="88" width="22" height="48" rx="3" fill="#66a6ff" fill-opacity="0.56"/>
+                  <line x1="199" y1="76" x2="199" y2="100" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="193" y1="76" x2="205" y2="76" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="193" y1="100" x2="205" y2="100" stroke="#e8f1f8" stroke-width="1.6"/>
+                </g>
+                <g class="snow-col snow-c5">
+                  <rect x="236" y="102" width="22" height="34" rx="3" fill="#66a6ff" fill-opacity="0.48"/>
+                  <line x1="247" y1="92" x2="247" y2="112" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="241" y1="92" x2="253" y2="92" stroke="#e8f1f8" stroke-width="1.6"/>
+                  <line x1="241" y1="112" x2="253" y2="112" stroke="#e8f1f8" stroke-width="1.6"/>
+                </g>
+                <text x="20" y="150" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34d399">● SNOTEL 2.37" MAE</text>
+                <text x="220" y="150" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#e8f1f8">±1σ · 72.4%</text>
+              </svg>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="close-snow/">CloseSnow</a></h3>
+              <span class="tile-stat">120 resorts · $0</span>
+            </div>
+            <p class="tile-label">15-day snow · ±1σ whiskers</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="close-snow/">Details →</a>
+              <a class="tile-ext" href="https://close-snow.clifan.com/">Live app ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Agent Autofill: Zero-Plaintext Vault Barrier & Opaque Handle Morph -->
+        <article class="release-card bento-tile" data-build="autofill" data-href="agent-autofill/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-vault">
+              <div class="vault-llm-bar">
+                <span>LLM CONTEXT</span>
+                <span class="vault-zero-pill">✕ 0 plaintext</span>
+              </div>
+              <div class="vault-channel">
+                <div class="vault-lane vault-in">
+                  <span class="vault-tok vt-1">4242 ••••</span>
+                  <span class="vault-tok vt-2">sk_live_9a</span>
+                  <span class="vault-tok vt-3">OTP 849201</span>
+                </div>
+                <div class="vault-barrier">
+                  <span class="vault-lock">AES</span>
+                </div>
+                <div class="vault-lane vault-out">
+                  <span class="vault-handle vh-1">handle:af_8x9k</span>
+                  <span class="vault-handle vh-2">handle:af_2m4p</span>
+                  <span class="vault-handle vh-3">handle:af_7q1r</span>
+                </div>
+              </div>
+              <div class="vault-foot-bar">
+                <span>Local Keychain</span>
+                <span class="vault-ok">✓ Origin-bound</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="agent-autofill/">Agent Autofill</a></h3>
+              <span class="tile-stat">0 cloud bytes</span>
+            </div>
+            <p class="tile-label">Opaque handles · zero plaintext</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="agent-autofill/">Details →</a>
+              <a class="tile-ext" href="agent-autofill/demo/">Demo →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. QuotaSwitch: Multi-Lane Request Router -->
+        <article class="release-card bento-tile" data-build="quotaswitch" data-href="quotaswitch/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-router">
+              <svg viewBox="0 0 320 156" class="router-svg" role="presentation">
+                <rect x="12" y="58" width="76" height="40" rx="7" fill="#132230" stroke="#66a6ff" stroke-width="1.4"/>
+                <text x="50" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#e8f1f8">:18455</text>
+                <text x="50" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#93c5fd">/v1 router</text>
+                <path d="M88 78 C126 78, 128 30, 174 30" fill="none" stroke="#2b4154" stroke-width="2.2"/>
+                <path d="M88 78 L174 78" fill="none" stroke="#2b4154" stroke-width="2.2"/>
+                <path d="M88 78 C126 78, 128 126, 174 126" fill="none" stroke="#2b4154" stroke-width="2.2"/>
+                <path d="M88 78 C126 78, 128 30, 174 30" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 88" class="router-pulse rp-top"/>
+                <path d="M88 78 L174 78" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 68" class="router-pulse rp-mid"/>
+                <path d="M88 78 C126 78, 128 126, 174 126" fill="none" stroke="#66a6ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 78" class="router-pulse rp-bot"/>
+                <rect x="174" y="14" width="134" height="32" rx="6" fill="#132230" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.2"/>
+                <text x="184" y="33" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#fde68a">Claude</text>
+                <text x="298" y="33" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#fbbf24">0% → shift</text>
+                <rect x="174" y="62" width="134" height="32" rx="6" fill="#132230" stroke="#34d399" stroke-width="1.4"/>
+                <text x="184" y="81" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#e8f1f8">Gemini</text>
+                <text x="298" y="81" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34d399">100% live</text>
+                <rect x="174" y="110" width="134" height="32" rx="6" fill="#132230" stroke="#66a6ff" stroke-width="1.4"/>
+                <text x="184" y="129" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#e8f1f8">Codex #2</text>
+                <text x="298" y="129" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#93c5fd">94% live</text>
+              </svg>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="quotaswitch/">QuotaSwitch</a></h3>
+              <span class="tile-stat">&lt; 30ms failover</span>
+            </div>
+            <p class="tile-label">Live multi-lane model router</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="quotaswitch/">Details →</a>
+              <a class="tile-ext" href="https://github.com/lifan-builds/quotaswitch">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Perks Reminder: Tactile Card Perk Progress Bars -->
+        <article class="release-card bento-tile" data-build="perks" data-href="perks-reminder/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-perks">
+              <div class="perk-row">
+                <span class="perk-chip chip-plat">PLAT</span>
+                <div class="perk-mid">
+                  <div class="perk-meta"><span>$15 Uber</span><span class="perk-due due-warn">4d</span></div>
+                  <div class="perk-track"><span class="perk-fill pf-1"></span></div>
+                </div>
+              </div>
+              <div class="perk-row">
+                <span class="perk-chip chip-csr">CSR</span>
+                <div class="perk-mid">
+                  <div class="perk-meta"><span>$300 Travel</span><span class="perk-due due-ok">Used ✓</span></div>
+                  <div class="perk-track"><span class="perk-fill pf-2"></span></div>
+                </div>
+              </div>
+              <div class="perk-row">
+                <span class="perk-chip chip-bilt">BILT</span>
+                <div class="perk-mid">
+                  <div class="perk-meta"><span>Rent Day</span><span class="perk-due">12d</span></div>
+                  <div class="perk-track"><span class="perk-fill pf-3"></span></div>
+                </div>
+              </div>
+              <div class="perk-foot">
+                <span>88 cards · 376 credits</span>
+                <span>0 logins</span>
+              </div>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="perks-reminder/">Perks Reminder</a></h3>
+              <span class="tile-stat">Glama A (#1)</span>
+            </div>
+            <p class="tile-label">Card credits · zero bank logins</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="perks-reminder/">Details →</a>
+              <a class="tile-ext" href="https://www.perks-reminder.com/">Web app ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. AI Builder Brief: Converging Signal Stream -> 3 Distilled Editorial Bars -->
+        <article class="release-card bento-tile" data-build="brief" data-href="ai-builder-brief/">
+          <div class="tile-stage" aria-hidden="true">
+            <div class="mini-brief">
+              <svg viewBox="0 0 320 156" class="brief-svg" role="presentation">
+                <!-- Raw noisy signal pills on left -->
+                <rect x="10" y="16" width="54" height="18" rx="4" fill="#132230" stroke="#284056" stroke-width="1"/>
+                <text x="37" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8aa2b8">arXiv</text>
+                <rect x="18" y="42" width="52" height="18" rx="4" fill="#132230" stroke="#284056" stroke-width="1"/>
+                <text x="44" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8aa2b8">commits</text>
+                <rect x="10" y="68" width="54" height="18" rx="4" fill="#132230" stroke="#284056" stroke-width="1"/>
+                <text x="37" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8aa2b8">HN / X</text>
+                <rect x="18" y="94" width="52" height="18" rx="4" fill="#132230" stroke="#284056" stroke-width="1"/>
+                <text x="44" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8aa2b8">evals</text>
+                <rect x="10" y="120" width="54" height="18" rx="4" fill="#132230" stroke="#284056" stroke-width="1"/>
+                <text x="37" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8aa2b8">PRs</text>
+
+                <!-- Converging funnel tracks into central gate -->
+                <path d="M64 25 C98 25, 100 66, 132 70" fill="none" stroke="#243a4d" stroke-width="1.6"/>
+                <path d="M70 51 C100 51, 102 72, 132 74" fill="none" stroke="#243a4d" stroke-width="1.6"/>
+                <path d="M64 77 L132 77" fill="none" stroke="#243a4d" stroke-width="1.6"/>
+                <path d="M70 103 C100 103, 102 82, 132 80" fill="none" stroke="#243a4d" stroke-width="1.6"/>
+                <path d="M64 129 C98 129, 100 88, 132 84" fill="none" stroke="#243a4d" stroke-width="1.6"/>
+
+                <!-- Animated raw signal pulses converging into GATE -->
+                <path d="M64 25 C98 25, 100 66, 132 70" fill="none" stroke="#66a6ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 78" class="brief-pulse bp-1"/>
+                <path d="M70 51 C100 51, 102 72, 132 74" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 70" class="brief-pulse bp-2"/>
+                <path d="M64 77 L132 77" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 64" class="brief-pulse bp-3"/>
+                <path d="M70 103 C100 103, 102 82, 132 80" fill="none" stroke="#66a6ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 74" class="brief-pulse bp-4"/>
+                <path d="M64 129 C98 129, 100 88, 132 84" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 82" class="brief-pulse bp-5"/>
+
+                <!-- Central Verification Gate Prism -->
+                <rect x="132" y="34" width="32" height="88" rx="7" fill="#102130" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="148" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#fde68a">GATE</text>
+
+                <!-- Distilled output rays -->
+                <line x1="164" y1="54" x2="184" y2="38" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.7"/>
+                <line x1="164" y1="78" x2="184" y2="78" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.7"/>
+                <line x1="164" y1="102" x2="184" y2="118" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.7"/>
+
+                <!-- 3 Sharp Distilled Editorial Bars -->
+                <g class="distill-row dr-1">
+                  <rect x="184" y="24" width="126" height="28" rx="6" fill="#132637" stroke="#34d399" stroke-width="1.3"/>
+                  <text x="194" y="41" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#78b3ff">01</text>
+                  <rect x="212" y="35" width="74" height="5" rx="2.5" fill="#e8f1f8"/>
+                  <text x="298" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#34d399">✓</text>
+                </g>
+                <g class="distill-row dr-2">
+                  <rect x="184" y="64" width="126" height="28" rx="6" fill="#132637" stroke="#2c4962" stroke-width="1.3"/>
+                  <text x="194" y="81" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#78b3ff">02</text>
+                  <rect x="212" y="75" width="64" height="5" rx="2.5" fill="#b7d2ea"/>
+                  <text x="298" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#34d399">✓</text>
+                </g>
+                <g class="distill-row dr-3">
+                  <rect x="184" y="104" width="126" height="28" rx="6" fill="#132637" stroke="#2c4962" stroke-width="1.3"/>
+                  <text x="194" y="121" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#78b3ff">03</text>
+                  <rect x="212" y="115" width="54" height="5" rx="2.5" fill="#90b8db"/>
+                  <text x="298" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#34d399">✓</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="tile-foot">
+            <div class="tile-head">
+              <h3 class="release-title"><a href="ai-builder-brief/">AI Builder Brief</a></h3>
+              <span class="tile-stat"><span data-brief-count>95</span> editions</span>
+            </div>
+            <p class="tile-label">Raw AI feeds → Top 10</p>
+            <div class="tile-actions">
+              <a class="tile-cta" href="ai-builder-brief/">Details →</a>
+              <a class="tile-ext" href="journal/ai-builder-brief/">Archive →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact Dock for Remaining Hosted Builds -->
+      <div class="more-builds-dock" aria-label="More builds">
+        <a class="dock-tile" href="poe2brain/"><strong>poe2brain</strong><span>PoB2 · 45 MCP</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="echoframe/"><strong>EchoFrame</strong><span>Ad-free photo frame</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="clearcut/"><strong>Clearcut</strong><span>5 worlds · 100 shops</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="freshpowder/"><strong>FreshPowder</strong><span>28 ski shops</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="foliofen-cli/"><strong>Foliofen CLI</strong><span>Local MyChart export</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="castforge/"><strong>CastForge</strong><span>Podcast CLI</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="nitan-podcast/"><strong>Nitan Podcast</strong><span>Weekly ZH digest</span><span class="dock-arrow" aria-hidden="true">→</span></a>
+        <a class="dock-tile" href="https://github.com/lifan-builds/context-harness"><strong>Context Harness</strong><span>Agent memory</span><span class="dock-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- Alive, Ultra-Light Quick Thoughts Horizontal Deck -->
+    <section class="site-section thoughts-section flow-section" id="thoughts" aria-labelledby="thoughts-heading">
+      <div class="section-header">
+        <h2 id="thoughts-heading">Quick Thoughts</h2>
+        <div class="thoughts-controls">
+          <button type="button" class="rail-btn" data-rail-dir="-1" aria-label="Scroll thoughts left">←</button>
+          <button type="button" class="rail-btn" data-rail-dir="1" aria-label="Scroll thoughts right">→</button>
+          <a class="section-link" href="journal/#thoughts">All <span data-thoughts-count>14</span> EN / 中文 →</a>
+        </div>
+      </div>
+
+      <div class="thoughts-stream thoughts-rail" id="thoughts-stream">
       <!-- HOME-THOUGHTS-STREAM:START -->
       <div class="ledger-list" role="list">
         <a class="ledger-row" role="listitem" href="journal/#ai-growth-influence">
@@ -223,361 +558,55 @@
       </div>
       <!-- HOME-THOUGHTS-STREAM:END -->
       </div>
-
-      <div class="thoughts-footer">
-        <button type="button" class="thoughts-toggle-btn" data-thoughts-toggle aria-expanded="false" aria-controls="thoughts-stream">
-          <span>Show all <span data-thoughts-count>14</span> quick thoughts ↓</span>
-        </button>
-        <a class="thoughts-archive-link" href="journal/#thoughts">Switch EN / 中文 on Journal →</a>
-      </div>
     </section>
 
-    <!-- Pillar 1: Portfolio / Selected Builds -->
-    <section class="site-section" id="quests" aria-labelledby="builds-heading">
+    <!-- Scannable Writing & Daily Briefs -->
+    <section class="site-section writing-section flow-section" id="journal" aria-labelledby="writing-heading">
       <div class="section-header">
-        <div>
-          <h2 id="builds-heading">Selected Builds</h2>
-          <p class="section-sub">Hosted product showcases on clifan.com alongside open-source CLI and agent tools.</p>
-        </div>
-        <a class="section-link" href="https://github.com/lifan-builds?tab=repositories">All GitHub repositories ↗</a>
-      </div>
-
-      <div class="release-grid" id="release-grid">
-        <!-- 1. Faster Mac Use (Featured Wide + Crisp CSS Benchmark Bars) -->
-        <article class="release-card featured-wide is-active" data-build="fmu">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="faster-mac-use/">Faster Mac Use (fmu)</a></h3>
-              <span class="release-route" aria-hidden="true">/faster-mac-use/</span>
-            </div>
-            <p class="release-desc">
-              Background multi-cursor browser and macOS computer-use engine with zero-tab <code>fmu site</code> adapters and 171+ OpenCLI integrations over one MV3 bridge.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">114× fewer tokens</span>
-              <span class="metric-badge">0.0 px drift</span>
-              <span class="metric-badge">90.5 ms MV3 p50</span>
-              <span class="metric-badge">171+ OpenCLI sites</span>
-            </div>
-            <div class="release-links">
-              <a class="primary-action" href="faster-mac-use/">Benchmarks &amp; overview →</a>
-              <a href="https://pypi.org/project/faster-mac-use/">PyPI ↗</a>
-              <a href="https://github.com/lifan-builds/faster-mac-use">GitHub ↗</a>
-            </div>
-          </div>
-          <div class="mini-benchmark" aria-hidden="true">
-            <div class="mini-bench-head">
-              <span>Headline workload tokens</span>
-              <strong>114× lower</strong>
-            </div>
-            <div class="mini-bar-row winner">
-              <span class="mini-bar-name">faster-mac-use</span>
-              <div class="mini-bar-track"><div class="mini-bar-fill win"></div></div>
-              <span class="mini-bar-val">750 tok</span>
-            </div>
-            <div class="mini-bar-row">
-              <span class="mini-bar-name">Codex CUA</span>
-              <div class="mini-bar-track"><div class="mini-bar-fill base-a"></div></div>
-              <span class="mini-bar-val">7,560 tok</span>
-            </div>
-            <div class="mini-bar-row">
-              <span class="mini-bar-name">@playwright/mcp</span>
-              <div class="mini-bar-track"><div class="mini-bar-fill base-b"></div></div>
-              <span class="mini-bar-val">85,600 tok</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. CloseSnow -->
-        <article class="release-card" data-build="closesnow">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="close-snow/">CloseSnow</a></h3>
-              <span class="release-route" aria-hidden="true">/close-snow/</span>
-            </div>
-            <p class="release-desc">
-              Free 15-day mountain snow forecaster across 120 Ikon &amp; Epic ski resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA&nbsp;SNOTEL.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">2.37&quot; storm MAE</span>
-              <span class="metric-badge">72.4% ±1σ coverage</span>
-              <span class="metric-badge">120 resorts · $0</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="close-snow/">Overview →</a>
-            <a href="https://close-snow.clifan.com/">Live app ↗</a>
-            <a href="https://close-snow.clifan.com/?view=methodology">Accuracy Lab ↗</a>
-          </div>
-        </article>
-
-        <!-- 3. poe2brain -->
-        <article class="release-card" data-build="poe2brain">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="poe2brain/">poe2brain</a></h3>
-              <span class="release-route" aria-hidden="true">/poe2brain/</span>
-            </div>
-            <p class="release-desc">
-              Agent-native Path of Exile 2 intelligence engine &amp; live web workbench with headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, and 45 MCP&nbsp;tools.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">45 MCP + CLI</span>
-              <span class="metric-badge">Headless PoB2</span>
-              <span class="metric-badge">0 POESESSID</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="poe2brain/">Overview →</a>
-            <a href="https://poe2brain.clifan.com/">Live app ↗</a>
-            <a href="https://github.com/lifan-builds/poe2brain">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 4. Agent Autofill -->
-        <article class="release-card" data-build="autofill">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="agent-autofill/">Agent Autofill</a></h3>
-              <span class="release-route" aria-hidden="true">/agent-autofill/</span>
-            </div>
-            <p class="release-desc">
-              Local-first personal vault and MCP broker for macOS agents with scoped credentials, 2FA delivery, and explicit approval&nbsp;gates.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">AES-GCM vault</span>
-              <span class="metric-badge">Origin handoff</span>
-              <span class="metric-badge">0:33 tour</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="agent-autofill/">Overview →</a>
-            <a href="agent-autofill/demo/">Live demo →</a>
-            <a href="https://github.com/lifan-builds/agent-autofill">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 5. QuotaSwitch -->
-        <article class="release-card" data-build="quotaswitch">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="quotaswitch/">QuotaSwitch</a></h3>
-              <span class="release-route" aria-hidden="true">/quotaswitch/</span>
-            </div>
-            <p class="release-desc">
-              Unified multi-account switcher, 30s rotator, and local <code>:18455/v1</code> OpenAI gateway for Antigravity &amp; Codex with expiry-first credit&nbsp;drain.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">:18455/v1 gateway</span>
-              <span class="metric-badge">&lt; 30ms failover</span>
-              <span class="metric-badge">30s auto-rotate</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="quotaswitch/">Overview →</a>
-            <a href="journal/#codex-quota-worker">Workflow note →</a>
-            <a href="https://github.com/lifan-builds/quotaswitch">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 6. Perks Reminder -->
-        <article class="release-card" data-build="perks">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="perks-reminder/">Perks Reminder</a></h3>
-              <span class="release-route" aria-hidden="true">/perks-reminder/</span>
-            </div>
-            <p class="release-desc">
-              Agent-first open-source credit card perks memory across 88 U.S. cards, 376 credits, and 14 MCP tools over local stdio &amp; OAuth 2.1 with zero bank&nbsp;logins.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">Glama A (#1)</span>
-              <span class="metric-badge">88 cards · 14 MCP</span>
-              <span class="metric-badge">0 bank logins</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="perks-reminder/">Overview →</a>
-            <a href="https://www.perks-reminder.com/">Web app ↗</a>
-            <a href="https://github.com/lifan-builds/perks-reminder">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 7. EchoFrame -->
-        <article class="release-card" data-build="echoframe">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="echoframe/">EchoFrame</a></h3>
-              <span class="release-route" aria-hidden="true">/echoframe/</span>
-            </div>
-            <p class="release-desc">
-              Turn an Amazon Echo Show (Vega OS &amp; Fire OS) into an ad-free, zero-crop AI-curated iPhone photo frame with 1600×960 portrait diptychs and Juno DNS&nbsp;sinkholing.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">16:10 diptychs</span>
-              <span class="metric-badge">0 Sponsored ads</span>
-              <span class="metric-badge">Mac off 24/7</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="echoframe/">Overview →</a>
-            <a href="https://github.com/lifan-builds/echoframe">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 8. Clearcut & FreshPowder -->
-        <article class="release-card" data-build="clearcut">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="clearcut/">Clearcut &amp; FreshPowder</a></h3>
-              <span class="release-route" aria-hidden="true">/clearcut/</span>
-            </div>
-            <p class="release-desc">
-              Multi-catalog specialist deal engine powering 5 gear worlds across 100 retailers, including FreshPowder’s 28 North American ski &amp; snowboard&nbsp;shops.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge">5 worlds · 100 shops</span>
-              <span class="metric-badge">USD / CAD</span>
-              <span class="metric-badge">1,412 tests</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="clearcut/">Clearcut →</a>
-            <a href="freshpowder/">FreshPowder →</a>
-            <a href="https://clearcut.clifan.com/">Live hub ↗</a>
-            <a href="https://github.com/lifan-builds/clearcut">GitHub ↗</a>
-          </div>
-        </article>
-
-        <!-- 9. AI Builder Brief -->
-        <article class="release-card" data-build="brief">
-          <div>
-            <div class="release-top">
-              <h3 class="release-title"><a href="ai-builder-brief/">AI Builder Brief</a></h3>
-              <span class="release-route" aria-hidden="true">/ai-builder-brief/</span>
-            </div>
-            <p class="release-desc">
-              Evidence-gated daily AI brief distilling noisy launches into source-linked Top 10 technical developments with audio&nbsp;editions.
-            </p>
-            <div class="metric-strip" aria-hidden="true">
-              <span class="metric-badge"><span data-brief-count>95</span> briefs</span>
-              <span class="metric-badge">Source-linked</span>
-              <span class="metric-badge">EN / 中文</span>
-            </div>
-          </div>
-          <div class="release-links">
-            <a class="primary-action" href="ai-builder-brief/">Overview →</a>
-            <a href="journal/ai-builder-brief/">Archive →</a>
-            <a href="https://github.com/lifan-builds/ai-builder-brief">GitHub ↗</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Open-Source CLI Tools, Audio & Agent Infrastructure Ledger -->
-      <h3 class="ledger-subheading">Open-Source CLI Tools, Audio &amp; Agent Infrastructure</h3>
-      <div class="ledger-list" role="list">
-        <a class="ledger-row" role="listitem" href="foliofen-cli/">
-          <span class="ledger-title">Foliofen CLI →</span>
-          <span class="ledger-summary">Local Chrome harness for patient-owned Epic MyChart health record exports (Markdown &amp; JSONL, POSIX 0600).</span>
-          <span class="ledger-meta" aria-hidden="true">/foliofen-cli/ · npm</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="freshpowder/">
-          <span class="ledger-title">FreshPowder →</span>
-          <span class="ledger-summary">Ski &amp; snowboard clearance finder across 28 North American shops filtered by size, length, and USD/CAD budget.</span>
-          <span class="ledger-meta" aria-hidden="true">/freshpowder/ · 28 shops</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="castforge/">
-          <span class="ledger-title">CastForge →</span>
-          <span class="ledger-summary">Fail-closed Python podcast framework with StoryCluster gates, NotebookLM audio, and atomic R2 + RSS checks.</span>
-          <span class="ledger-meta" aria-hidden="true">/castforge/ · PyPI</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="nitan-podcast/">
-          <span class="ledger-title">Nitan Podcast (泥潭播客) →</span>
-          <span class="ledger-summary">Weekly six-minute Chinese audio digest synthesized from USCardForum threads with source receipts via RSS.</span>
-          <span class="ledger-meta" aria-hidden="true">/nitan-podcast/ · RSS</span>
-        </a>
-        <a class="ledger-row" role="listitem" href="https://github.com/lifan-builds/context-harness">
-          <span class="ledger-title">Context Harness ↗</span>
-          <span class="ledger-summary">4-file filesystem memory contract and companion skills for coding agents (paired eval across 32 repos: 9.1/10 vs 7.0/10).</span>
-          <span class="ledger-meta" aria-hidden="true">GitHub · Agent memory</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Pillar 2: Writing & Daily Field Notes -->
-    <section class="site-section" id="journal" aria-labelledby="writing-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="writing-heading">Writing &amp; Field Notes</h2>
-          <p class="section-sub">Engineering essays paired with source-linked daily AI Builder Briefs.</p>
-        </div>
-        <a class="section-link" href="journal/">Open full journal →</a>
+        <h2 id="writing-heading">Writing &amp; Briefs</h2>
+        <a class="section-link" href="journal/">Journal →</a>
       </div>
 
       <div class="writing-columns">
-        <!-- Left Track: Flagship Essays & Build Logs -->
         <div class="track-box">
           <div class="track-head">
-            <h3>Flagship Essays &amp; Build Logs</h3>
-            <span class="track-badge">Deep Dives</span>
+            <h3>Essays</h3>
+            <a class="track-more" href="https://clifan.substack.com/">Substack ↗</a>
           </div>
-          <div class="essay-list">
-            <a class="essay-item" href="journal/ten-projects-parental-leave/">
-              <div class="essay-meta-row" aria-hidden="true">
-                <span class="essay-venue">Journal · Retrospective</span>
-                <time datetime="2026-12-15">Dec 2026</time>
-              </div>
-              <strong class="essay-item-title">What Ten Projects Around My Parental Leave Taught Me →</strong>
-              <p>Seven new builds, one adapted Go CLI, and two rebuilds shaping how I start&nbsp;tools.</p>
+          <div class="essay-index" role="list">
+            <a class="brief-stream-row" role="listitem" href="journal/ten-projects-parental-leave/">
+              <span class="brief-row-title">Ten Projects Around My Parental Leave</span>
+              <span class="leader-dots" aria-hidden="true"></span>
+              <time class="brief-row-date" datetime="2026-12-15">2026.12</time>
             </a>
-            <a class="essay-item" href="journal/faster-mac-use-chrome144-dom-diffs/">
-              <div class="essay-meta-row" aria-hidden="true">
-                <span class="essay-venue">Journal · Engineering</span>
-                <time datetime="2026-11-18">Nov 2026</time>
-              </div>
-              <strong class="essay-item-title">Chrome 144, DOM diffs and 23,186 calls →</strong>
-              <p>How reversing the browser connection kept a permission prompt from stealing&nbsp;focus.</p>
+            <a class="brief-stream-row" role="listitem" href="journal/faster-mac-use-chrome144-dom-diffs/">
+              <span class="brief-row-title">Chrome 144, DOM diffs and 23,186 calls</span>
+              <span class="leader-dots" aria-hidden="true"></span>
+              <time class="brief-row-date" datetime="2026-11-18">2026.11</time>
             </a>
-            <a class="essay-item" href="https://clifan.substack.com/p/why-i-built-a-local-personal-vault">
-              <div class="essay-meta-row" aria-hidden="true">
-                <span class="essay-venue">Substack &amp; DEV · Build Log</span>
-                <time datetime="2026-11-07">Nov 2026</time>
-              </div>
-              <strong class="essay-item-title">Why I built a local personal vault for AI agents on my Mac ↗</strong>
-              <p>Brokering scoped fields, Keychain logins, and 2FA codes without cloud bot&nbsp;vaults.</p>
+            <a class="brief-stream-row" role="listitem" href="https://clifan.substack.com/p/why-i-built-a-local-personal-vault">
+              <span class="brief-row-title">Local personal vault for AI agents ↗</span>
+              <span class="leader-dots" aria-hidden="true"></span>
+              <time class="brief-row-date" datetime="2026-11-07">2026.11</time>
             </a>
-            <a class="essay-item" href="https://clifan.substack.com/p/why-i-built-a-local-mychart-cli-while">
-              <div class="essay-meta-row" aria-hidden="true">
-                <span class="essay-venue">Substack · Build Log</span>
-                <time datetime="2026-08-01">Aug 2026</time>
-              </div>
-              <strong class="essay-item-title">Why I built Foliofen CLI while the portal kept changing ↗</strong>
-              <p>Exporting patient-owned records locally without handing a third party permanent account&nbsp;custody.</p>
+            <a class="brief-stream-row" role="listitem" href="https://clifan.substack.com/p/why-i-built-a-local-mychart-cli-while">
+              <span class="brief-row-title">Building Foliofen CLI locally ↗</span>
+              <span class="leader-dots" aria-hidden="true"></span>
+              <time class="brief-row-date" datetime="2026-08-01">2026.08</time>
             </a>
-            <a class="essay-item" href="https://clifan.substack.com/p/building-perks-reminder-a-small-open">
-              <div class="essay-meta-row" aria-hidden="true">
-                <span class="essay-venue">Substack · Product Note</span>
-                <time datetime="2026-07-01">Jul 2026</time>
-              </div>
-              <strong class="essay-item-title">Building Perks Reminder: A free, open-source benefits tracker ↗</strong>
-              <p>Keeping reminders, exportable JSON, and correction paths local without bank&nbsp;logins.</p>
+            <a class="brief-stream-row" role="listitem" href="https://clifan.substack.com/p/building-perks-reminder-a-small-open">
+              <span class="brief-row-title">Perks Reminder: open benefits tracker ↗</span>
+              <span class="leader-dots" aria-hidden="true"></span>
+              <time class="brief-row-date" datetime="2026-07-01">2026.07</time>
             </a>
-          </div>
-          <div class="journal-links">
-            <a href="journal/">Journal summaries →</a>
-            <a href="https://clifan.substack.com/">Substack ↗</a>
           </div>
         </div>
 
-        <!-- Right Track: Daily AI Builder Brief Stream -->
         <div class="track-box">
           <div class="track-head">
-            <h3>Daily AI Builder Briefs</h3>
-            <span class="track-badge"><span data-brief-count>95</span> Editions</span>
+            <h3>Daily AI Briefs</h3>
+            <a class="track-more" href="journal/ai-builder-brief/">All <span data-brief-count>95</span> →</a>
           </div>
-          <p class="brief-stream-intro">
-            Daily field notes on AI developments that change what builders make and evaluate, with primary receipts.
-          </p>
           <!-- HOME-BRIEF-STREAM:START -->
           <div class="brief-stream-list" role="list">
             <a class="brief-stream-row" role="listitem" href="journal/ai-builder-brief/2026-12-27.html">
@@ -612,94 +641,32 @@
             </a>
           </div>
           <!-- HOME-BRIEF-STREAM:END -->
-          <div class="journal-links">
-            <a href="journal/ai-builder-brief/">All <span data-brief-count>95</span> daily briefs →</a>
-            <a href="ai-builder-brief/">Brief pipeline →</a>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Pillar 3: About & Engineering Philosophy -->
-    <section class="site-section" id="about" aria-labelledby="about-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="about-heading">About &amp; Engineering Philosophy</h2>
-          <p class="section-sub">How I design, verify, and ship local-first tools and agent harnesses.</p>
-        </div>
-        <a class="section-link" href="https://x.com/LifanBuilds">Say hello on X (@LifanBuilds) ↗</a>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-prose">
-          <p>
-            I’m a builder @ Google. Outside work, I build local Mac utilities, multi-agent harnesses, and snow or gear trackers whenever existing apps get bloated, overpriced, or start cramming ads onto my&nbsp;screens.
-          </p>
-          <p>
-            My defaults are simple: keep private data on your own machine, verify speed and token wins with real runs instead of slides, and stop for human approval before anything touches an external&nbsp;account.
-          </p>
-          <div class="stack-pills" aria-hidden="true">
-            <span class="stack-pill">Go</span>
-            <span class="stack-pill">Python</span>
-            <span class="stack-pill">TypeScript</span>
-            <span class="stack-pill">Swift / macOS AX</span>
-            <span class="stack-pill">Chrome MV3 / CDP</span>
-            <span class="stack-pill">Gemini / Antigravity</span>
-            <span class="stack-pill">Codex</span>
-          </div>
-        </div>
-
-        <div class="loop-card" aria-label="Interactive evaluation loop">
-          <div class="loop-card-head">
-            <h3>The Evaluation Loop</h3>
-            <span>Click a stage to inspect</span>
-          </div>
-          <div class="loop-steps" role="tablist" aria-label="Evaluation loop stages">
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="true" data-step="source">
-              <span class="loop-step-idx">01</span>
-              <span>source</span>
-            </button>
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" tabindex="-1" data-step="build">
-              <span class="loop-step-idx">02</span>
-              <span>build</span>
-            </button>
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" tabindex="-1" data-step="evaluate">
-              <span class="loop-step-idx">03</span>
-              <span>evaluate</span>
-            </button>
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" tabindex="-1" data-step="inspect">
-              <span class="loop-step-idx">04</span>
-              <span>inspect</span>
-            </button>
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" tabindex="-1" data-step="improve">
-              <span class="loop-step-idx">05</span>
-              <span>improve</span>
-            </button>
-            <button type="button" class="loop-step-btn" role="tab" aria-selected="false" tabindex="-1" data-step="ship">
-              <span class="loop-step-idx">06</span>
-              <span>ship</span>
-            </button>
-          </div>
-          <div class="loop-detail" id="loop-detail-panel" role="tabpanel">
-            <strong id="loop-detail-title">01 · Source — Anchor on primary artifacts</strong>
-            <p id="loop-detail-desc">
-              Start from raw commits, protocol traces, and DOM snapshots rather than secondary summaries so every claim is reproducible.
-            </p>
-            <span class="loop-detail-proof" id="loop-detail-proof">
-              Applied in: AI Builder Brief &amp; Foliofen CLI
-            </span>
-          </div>
+    <!-- Compact Ethos & Stack Strip -->
+    <section class="about-strip flow-section" id="about" aria-label="About Lifan Builds">
+      <div class="about-line">
+        <strong>Local custody · real benchmarks · human approval.</strong>
+        <div class="stack-pills" aria-hidden="true">
+          <span class="stack-pill">Go</span>
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">TS</span>
+          <span class="stack-pill">Swift AX</span>
+          <span class="stack-pill">MV3</span>
         </div>
       </div>
+      <a class="section-link" href="https://x.com/LifanBuilds">@LifanBuilds ↗</a>
     </section>
   </main>
 
   <footer class="site-footer wrap">
-    <span>© 2026 Lifan Builds · 0 third-party trackers · local-first HTML, CSS &amp; JS</span>
+    <span>© 2026 Lifan Builds · 0 trackers</span>
     <div class="footer-links">
       <a href="journal/">Journal</a>
-      <a href="journal/ai-builder-brief/">Daily Briefs</a>
-      <a href="feed.xml">RSS / Atom</a>
+      <a href="journal/ai-builder-brief/">Briefs</a>
+      <a href="feed.xml">RSS</a>
       <a href="https://github.com/lifan-builds">GitHub ↗</a>
       <a href="https://clifan.substack.com/">Substack ↗</a>
       <a href="https://x.com/LifanBuilds">X ↗</a>

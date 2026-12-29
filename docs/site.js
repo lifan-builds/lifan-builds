@@ -597,6 +597,7 @@ function selectBuild(key) {
     secondaryLink.href = item.repo;
     secondaryLink.textContent = item.repoLabel;
   }
+  window.dispatchEvent(new CustomEvent('clifan:build-select', { detail: { key } }));
 }
 
 // Wire V3 Live Build Inspector directly on the front page
