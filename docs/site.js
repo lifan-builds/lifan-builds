@@ -1,3 +1,10 @@
+import {
+  mountHeroSignalGraph,
+  mountPillarVisuals,
+  mountBuildCardVisuals,
+  renderStageProceduralScope
+} from './flow-visuals.js';
+
 const BUILD_DATA = {
   fmu: {
     name: 'Faster Mac Use (fmu)',
@@ -581,14 +588,8 @@ function selectBuild(key) {
     signalSvgEl.innerHTML = item.diagram;
     signalSvgEl.setAttribute('aria-label', item.name + ' architecture');
   }
-  if (stageArtEl && item.art) {
-    stageArtEl.onerror = item.artFallback
-      ? () => {
-          stageArtEl.onerror = null;
-          stageArtEl.src = item.artFallback;
-        }
-      : null;
-    stageArtEl.src = item.art;
+  if (stageArtEl) {
+    renderStageProceduralScope(stageArtEl, key, item.name);
   }
 
   if (metricsEl) {
@@ -1054,6 +1055,20 @@ for (const btn of backUpBtns) {
     btn.classList.add('is-launching');
     window.setTimeout(() => btn.classList.remove('is-launching'), 360);
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+}
+
+// 8. Mount Native Procedural Visuals (Zero AI Raster Images on Front Page)
+mountPillarVisuals();
+mountBuildCardVisuals();
+const initialStageScope = document.getElementById('stage-art-img');
+if (initialStageScope && BUILD_DATA[currentBuildKey]) {
+  renderStageProceduralScope(initialStageScope, currentBuildKey, BUILD_DATA[currentBuildKey].name);
+}
+const heroSignalPanel = document.getElementById('signal-graph-panel');
+if (heroSignalPanel) {
+  mountHeroSignalGraph(heroSignalPanel, {
+    onOpenBuild: buildKey => openWorkbench('all', null, buildKey)
   });
 }
 
