@@ -3,8 +3,8 @@ const BUILD_DATA = {
     name: 'Faster Mac Use (fmu)',
     route: 'clifan.com/faster-mac-use/',
     href: 'faster-mac-use/',
-    art: 'assets/project-fmu-diagram.svg',
-    command: 'uvx faster-mac-use mcp',
+    art: 'faster-mac-use/cover.jpg',
+    artFallback: 'faster-mac-use/assets/swarm-vs-mcp-demo.svg',
     repo: 'https://github.com/lifan-builds/faster-mac-use',
     repoLabel: 'lifan-builds/faster-mac-use ↗',
     summary: 'Background multi-cursor browser & macOS computer-use engine with zero-tab fmu site auto-learning, 171+ OpenCLI adapters over one MV3 bridge, and 2026 WebMCP.',
@@ -35,8 +35,7 @@ const BUILD_DATA = {
     name: 'Agent Autofill',
     route: 'clifan.com/agent-autofill/',
     href: 'agent-autofill/',
-    art: 'assets/project-autofill-diagram.svg',
-    command: 'uv tool install agent-autofill',
+    art: 'agent-autofill/cover.jpg',
     repo: 'agent-autofill/demo/',
     repoLabel: 'Interactive approval demo →',
     summary: 'Local-first personal vault and MCP broker for macOS agents. Share scoped fields, origin-bound logins, and 2FA codes with explicit human approval.',
@@ -70,8 +69,8 @@ const BUILD_DATA = {
     name: 'QuotaSwitch',
     route: 'clifan.com/quotaswitch/',
     href: 'quotaswitch/',
-    art: 'assets/project-quotaswitch-diagram.svg',
-    command: 'go install github.com/lifan-builds/quotaswitch/cmd/quotaswitch@latest',
+    art: 'quotaswitch/cover.jpg',
+    artFallback: 'assets/project-quotaswitch-diagram.svg',
     repo: 'https://github.com/lifan-builds/quotaswitch',
     repoLabel: 'lifan-builds/quotaswitch ↗',
     summary: '30s multi-account rotator and local OpenAI-compatible gateway (127.0.0.1:18455/v1) for Antigravity (agy) and Codex with expiry-first API credit draining.',
@@ -101,8 +100,7 @@ const BUILD_DATA = {
     name: 'Clearcut',
     route: 'clifan.com/clearcut/',
     href: 'clearcut/',
-    art: 'assets/project-clearcut-diagram.svg',
-    command: 'clearcut-hub serve --port 8760',
+    art: 'clearcut/cover.jpg',
     repo: 'https://clearcut.clifan.com/',
     repoLabel: 'Launch Clearcut Hub ↗',
     summary: 'Multi-catalog specialist gear deal engine powering 5 worlds—Snow, Cycling, Tools, Camp, and Water—across 100 retailers.',
@@ -133,8 +131,7 @@ const BUILD_DATA = {
     name: 'EchoFrame',
     route: 'clifan.com/echoframe/',
     href: 'echoframe/',
-    art: 'assets/project-echoframe-diagram.svg',
-    command: 'git clone https://github.com/lifan-builds/echoframe.git',
+    art: 'echoframe/cover.jpg',
     repo: 'https://github.com/lifan-builds/echoframe',
     repoLabel: 'lifan-builds/echoframe ↗',
     summary: 'Turn Amazon Echo Show (Vega OS & Fire OS) into an ad-free, zero-crop AI-curated iPhone photo frame with 1600×960 portrait diptychs and Juno DNS sinkholing.',
@@ -163,8 +160,7 @@ const BUILD_DATA = {
     name: 'FreshPowder',
     route: 'clifan.com/freshpowder/',
     href: 'freshpowder/',
-    art: 'assets/project-freshpowder-diagram.svg',
-    command: 'open https://freshpowder.clifan.com/',
+    art: 'freshpowder/cover.jpg',
     repo: 'https://freshpowder.clifan.com/',
     repoLabel: 'Launch live deal finder ↗',
     summary: 'Ski and snowboard deal aggregator across 28 North American retailers, normalized across USD/CAD and filtered by exact size and budget.',
@@ -195,8 +191,7 @@ const BUILD_DATA = {
     name: 'Perks Reminder',
     route: 'clifan.com/perks-reminder/',
     href: 'perks-reminder/',
-    art: 'assets/project-perks-diagram.svg',
-    command: 'npx -y perks-reminder mcp',
+    art: 'perks-reminder/cover.jpg',
     repo: 'https://github.com/lifan-builds/perks-reminder',
     repoLabel: 'lifan-builds/perks-reminder ↗',
     summary: 'Agent-first open-source credit card perks memory (AGPL-3.0-only core + MIT skill) across 88 U.S. cards, 376 credits, 44 guides, and 14 MCP tools with zero bank logins.',
@@ -227,10 +222,9 @@ const BUILD_DATA = {
     name: 'AI Builder Brief',
     route: 'clifan.com/ai-builder-brief/',
     href: 'ai-builder-brief/',
-    art: 'assets/project-brief-diagram.svg',
-    command: 'open https://clifan.com/ai-builder-brief/',
+    art: 'ai-builder-brief/cover-wide.jpg',
     repo: 'journal/ai-builder-brief/',
-    repoLabel: 'Browse 95 daily briefs →',
+    repoLabel: 'Browse 91 daily briefs →',
     summary: 'Source-linked daily AI engineering developments and builder field notes distilled into evidence-gated Top 10 briefs with primary receipts.',
     pillars: ['ml', 'agents', 'eval'],
     diagram: `
@@ -244,20 +238,19 @@ const BUILD_DATA = {
       <line x1="334" y1="34" x2="380" y2="34" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" class="signal-flow-line"/>
       <rect x="380" y="12" width="134" height="44" rx="6" fill="#13202c" stroke="#34d399" stroke-width="1.5"/>
       <text x="447" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600" fill="#5eead4">TOP 10 DAILY BRIEF</text>
-      <text x="447" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">95 Published Editions</text>`,
+      <text x="447" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#cbd5e1">91 Published Editions</text>`,
     metrics: [
-      { val: '95 briefs', lbl: 'Published daily archive' },
+      { val: '91 briefs', lbl: 'Published daily archive' },
       { val: '10 stories', lbl: 'Per daily edition' },
       { val: '100% linked', lbl: 'Primary commits & papers' }
     ],
-    trace: `<span class="tok-comment"># Evidence gate: every claim requires primary artifact</span>\n<span class="tok-cmd">verify_brief</span>(<span class="tok-str">"2026-12-27.md"</span>) -> 10/10 primary links verified\n✓ Published to clifan.com/journal/ai-builder-brief/2026-12-27.html`
+    trace: `<span class="tok-comment"># Evidence gate: every claim requires primary artifact</span>\n<span class="tok-cmd">verify_brief</span>(<span class="tok-str">"2026-12-20.md"</span>) -> 10/10 primary links verified\n✓ Published to clifan.com/journal/ai-builder-brief/2026-12-20.html`
   },
   nitan: {
     name: 'Nitan Podcast (泥潭播客)',
     route: 'clifan.com/nitan-podcast/',
     href: 'nitan-podcast/',
-    art: 'assets/project-nitan-diagram.svg',
-    command: 'open https://clifan.com/nitan-podcast/',
+    art: 'nitan-podcast/cover.jpg',
     repo: 'https://github.com/lifan-builds/nitan-podcast',
     repoLabel: 'lifan-builds/nitan-podcast ↗',
     summary: 'Weekly six-minute Chinese audio digest synthesized from high-signal USCardForum discussions and shipped with verified thread receipts via RSS.',
@@ -293,8 +286,8 @@ const BUILD_DATA = {
     name: 'Foliofen CLI',
     route: 'clifan.com/foliofen-cli/',
     href: 'foliofen-cli/',
-    art: 'assets/project-foliofen-diagram.svg',
-    command: 'npx @lifan-builds/foliofen-cli demo',
+    art: 'foliofen-cli/cover.jpg',
+    artFallback: 'assets/project-foliofen-diagram.svg',
     repo: 'https://github.com/lifan-builds/foliofen-cli',
     repoLabel: 'lifan-builds/foliofen-cli ↗',
     summary: 'Local-first CLI for exporting patient-owned Epic MyChart health records into deterministic Markdown or JSONL with zero cloud custody.',
@@ -324,8 +317,8 @@ const BUILD_DATA = {
     name: 'CastForge',
     route: 'clifan.com/castforge/',
     href: 'castforge/',
-    art: 'assets/project-castforge-diagram.svg',
-    command: 'pip install castforge',
+    art: 'castforge/cover.jpg',
+    artFallback: 'assets/project-castforge-diagram.svg',
     repo: 'https://pypi.org/project/castforge/',
     repoLabel: 'PyPI: castforge 0.1.3 ↗',
     summary: 'Open-source Python framework for source-transparent podcast pipelines with StoryCluster evidence gates, NotebookLM audio, and atomic R2 + RSS checks.',
@@ -357,8 +350,7 @@ const BUILD_DATA = {
     name: 'CloseSnow',
     route: 'clifan.com/close-snow/',
     href: 'close-snow/',
-    art: 'assets/project-close-snow-diagram.svg',
-    command: 'open https://close-snow.clifan.com/',
+    art: 'close-snow/cover.jpg',
     repo: 'https://close-snow.clifan.com/',
     repoLabel: 'Launch close-snow.clifan.com ↗',
     summary: 'Open-physics 15-day mountain snow forecaster across 120 Ikon & Epic ski resorts with calibrated ±1σ error bars, 3D Cobb/Alcott SLR, and live USDA SNOTEL ground-truth.',
@@ -389,8 +381,7 @@ const BUILD_DATA = {
     name: 'poe2brain',
     route: 'clifan.com/poe2brain/',
     href: 'poe2brain/',
-    art: 'assets/project-poe2brain-diagram.svg',
-    command: 'uv run poe2 bootstrap pob2 && uv run poe2 ninja search --preset sleeper',
+    art: 'poe2brain/cover.jpg',
     repo: 'https://poe2brain.clifan.com/',
     repoLabel: 'Launch poe2brain.clifan.com ↗',
     summary: 'Agent-native Path of Exile 2 (Patch 0.5.5) intelligence engine pairing headless LuaJIT PoB2 dewatering, offline SQLite ground truth, 353 sleeper builds, and 45 MCP tools.',
@@ -491,17 +482,6 @@ const stageTabsContainer = document.querySelector('.stage-tabs');
 const stageTabs = [...document.querySelectorAll('.stage-tab[data-build]')];
 const releaseCards = [...document.querySelectorAll('.release-card[data-build]')];
 const ledgerRows = [...document.querySelectorAll('.ledger-row[data-pillars]')];
-const stageZoom = document.querySelector('.stage-zoom');
-stageZoom?.addEventListener('click', () => {
-  const zoomed = stageZoom.getAttribute('aria-pressed') === 'true';
-  stageZoom.setAttribute('aria-pressed', String(!zoomed));
-  stageZoom.textContent = zoomed ? 'Enlarge diagram' : 'Fit diagram to screen';
-});
-
-const stageCommand = document.getElementById('stage-command');
-const stageCopy = document.getElementById('stage-copy');
-stageCopy?.addEventListener('click', () => copyText(stageCommand.textContent));
-
 const stageBody = document.getElementById('stage-body-panel');
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -524,6 +504,38 @@ if (stageTabsContainer) {
   compactStage.addEventListener('change', syncStageTabs);
 }
 
+function animateStageMetrics(metricsEl) {
+  if (!metricsEl || prefersReducedMotion()) return;
+  const valEls = [...metricsEl.querySelectorAll('.stage-metric-val')];
+  for (const el of valEls) {
+    const raw = el.dataset.finalVal || el.textContent || '';
+    if (raw.includes(':')) continue;
+    const match = raw.match(/^([<>±\s]*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) continue;
+    const [, prefix, numStr, suffix] = match;
+    const target = Number.parseFloat(numStr);
+    if (!Number.isFinite(target) || target === 0) continue;
+    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+    const start = performance.now();
+    const duration = 260;
+
+    const tick = now => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = target * (0.35 + 0.65 * eased);
+      const formatted = decimals > 0 ? cur.toFixed(decimals) : String(Math.round(cur));
+      el.textContent = `${prefix}${formatted}${suffix}`;
+      if (t < 1) {
+        el._rafId = requestAnimationFrame(tick);
+      } else {
+        el.textContent = raw;
+      }
+    };
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+    el._rafId = requestAnimationFrame(tick);
+  }
+}
+
 let currentBuildKey = 'fmu';
 
 function selectBuild(key) {
@@ -531,10 +543,6 @@ function selectBuild(key) {
   if (!item) return;
   const changed = currentBuildKey !== key;
   currentBuildKey = key;
-  const url = new URL(location.href);
-  if (key !== 'fmu') url.searchParams.set('build', key);
-  else url.searchParams.delete('build');
-  history.replaceState(null, '', url);
 
   for (const tab of stageTabs) {
     const active = tab.dataset.build === key;
@@ -571,22 +579,28 @@ function selectBuild(key) {
   if (summaryEl) summaryEl.textContent = item.summary;
   if (signalSvgEl && item.diagram) {
     signalSvgEl.innerHTML = item.diagram;
-    signalSvgEl.parentElement.scrollLeft = 0;
     signalSvgEl.setAttribute('aria-label', item.name + ' architecture');
   }
-  stageArtEl.src = item.art;
+  if (stageArtEl && item.art) {
+    stageArtEl.onerror = item.artFallback
+      ? () => {
+          stageArtEl.onerror = null;
+          stageArtEl.src = item.artFallback;
+        }
+      : null;
+    stageArtEl.src = item.art;
+  }
 
   if (metricsEl) {
     metricsEl.innerHTML = item.metrics
       .map(
         m =>
-          `<div class="stage-metric-cell"><span class="stage-metric-val">${m.val}</span><span class="stage-metric-lbl">${m.lbl}</span></div>`
+          `<div class="stage-metric-cell"><span class="stage-metric-val" data-final-val="${m.val.replace(/"/g, '&quot;')}">${m.val}</span><span class="stage-metric-lbl">${m.lbl}</span></div>`
       )
       .join('');
+    if (changed) animateStageMetrics(metricsEl);
   }
   if (traceEl) traceEl.innerHTML = item.trace;
-  stageCommand.textContent = item.command;
-  stageCopy.textContent = 'Copy';
   if (primaryLink) {
     primaryLink.href = item.href;
     primaryLink.textContent = `Open ${item.route} →`;
@@ -597,98 +611,245 @@ function selectBuild(key) {
   }
 }
 
-// The lab and the inspector share the same project catalogue and permalinks.
-const fullWorkbench = document.querySelector('#full-workbench');
-const params = new URLSearchParams(location.search);
-const inspecting = fullWorkbench && params.get('view') === 'full';
-const railSearch = document.querySelector('#build-search');
-const panes = document.querySelectorAll('.pane-tabs button');
-const visibleTabs = () => stageTabs.filter(tab => !tab.hidden);
-
-function moveStageTab(event) {
-  const tabs = visibleTabs();
-  if (!tabs.length) return;
-  const index = tabs.findIndex(tab => tab.tabIndex === 0);
-  const next = {
-    [compactStage.matches ? 'ArrowLeft' : 'ArrowUp']: (index + tabs.length - 1) % tabs.length,
-    [compactStage.matches ? 'ArrowRight' : 'ArrowDown']: (index + 1) % tabs.length,
-    k: (index + tabs.length - 1) % tabs.length,
-    j: (index + 1) % tabs.length,
-    Home: 0,
-    End: tabs.length - 1
-  }[event.key];
-  if (!Number.isInteger(next)) return;
-  event.preventDefault();
-  selectBuild(tabs[next].dataset.build);
-  tabs[next].focus();
+for (const [index, tab] of stageTabs.entries()) {
+  tab.addEventListener('click', () => selectBuild(tab.dataset.build));
+  tab.addEventListener('keydown', event => {
+    const next = {
+      [compactStage.matches ? 'ArrowLeft' : 'ArrowUp']: (index + stageTabs.length - 1) % stageTabs.length,
+      [compactStage.matches ? 'ArrowRight' : 'ArrowDown']: (index + 1) % stageTabs.length,
+      Home: 0,
+      End: stageTabs.length - 1
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    selectBuild(stageTabs[next].dataset.build);
+    stageTabs[next].focus();
+  });
 }
 
-let playInstrument;
-if (fullWorkbench) {
-  initReadouts();
-  const chipList = document.querySelectorAll('[data-concept]');
-  function filterProjects(concept) {
-    for (const chip of chipList) chip.setAttribute('aria-pressed', String(chip.dataset.concept === concept));
-    for (const item of [...releaseCards, ...ledgerRows]) {
-      item.hidden = concept !== 'all' && !item.dataset.pillars.split(' ').includes(concept);
-    }
-    document.querySelector('#build-count').textContent = releaseCards.filter(c => !c.hidden).length + ' projects';
+for (const card of releaseCards) {
+  card.addEventListener('mouseenter', () => selectBuild(card.dataset.build));
+  card.addEventListener('focusin', () => selectBuild(card.dataset.build));
+}
+
+for (const row of ledgerRows) {
+  if (row.dataset.build) {
+    row.addEventListener('mouseenter', () => selectBuild(row.dataset.build));
+    row.addEventListener('focusin', () => selectBuild(row.dataset.build));
   }
-  chipList.forEach(btn => btn.addEventListener('click', () => {
-    filterProjects(btn.dataset.concept);
-    const url = new URL(location.href);
-    if (btn.dataset.concept === 'all') url.searchParams.delete('pillar');
-    else url.searchParams.set('pillar', btn.dataset.concept);
-    history.replaceState(null, '', url);
-  }));
-  const pillar = Object.hasOwn(CONCEPT_LEAD_BUILD, params.get('pillar')) ? params.get('pillar') : null;
-  if (pillar) filterProjects(pillar);
-  for (const button of document.querySelectorAll('[data-command]')) {
-    const build = BUILD_DATA[button.dataset.command];
-    button.title = build.command;
-    button.setAttribute('aria-label', 'Copy command for ' + build.name);
-    button.addEventListener('click', () => copyText(build.command));
+}
+
+// 3. Interactive Cover Portal & Click-to-Open Workbench
+const coverPortal = document.getElementById('cover-portal');
+const fullWorkbench = document.getElementById('full-workbench');
+const coverCards = [...document.querySelectorAll('.cover-card[data-open-pillar]')];
+const coverOpenAllBtn = document.getElementById('cover-open-all');
+const coverBackBtn = document.getElementById('cover-back-btn');
+const coverTickerTag = document.getElementById('cover-ticker-tag');
+const coverTickerText = document.getElementById('cover-ticker-text');
+const wordmarkHome = document.getElementById('wordmark-home');
+const navWorkbenchLinks = [...document.querySelectorAll('[data-open-workbench]')];
+const conceptChips = [...document.querySelectorAll('.concept-chip[data-concept]')];
+const heroConceptPills = [...document.querySelectorAll('.focus-item[data-concept-pill]')];
+
+const COVER_TICKER_DATA = {
+  local: {
+    tag: 'Local tools',
+    links: [
+      ['faster-mac-use/', 'Faster Mac Use'],
+      ['poe2brain/', 'poe2brain'],
+      ['agent-autofill/', 'Agent Autofill'],
+      ['close-snow/', 'CloseSnow'],
+      ['quotaswitch/', 'QuotaSwitch'],
+      ['perks-reminder/', 'Perks Reminder'],
+      ['foliofen-cli/', 'Foliofen CLI'],
+      ['echoframe/', 'EchoFrame']
+    ]
+  },
+  ml: {
+    tag: 'Applied ML',
+    links: [
+      ['close-snow/', 'CloseSnow'],
+      ['ai-builder-brief/', 'AI Builder Brief'],
+      ['freshpowder/', 'FreshPowder'],
+      ['castforge/', 'CastForge'],
+      ['nitan-podcast/', 'Nitan Podcast']
+    ]
+  },
+  agents: {
+    tag: 'AI agents',
+    links: [
+      ['faster-mac-use/', 'Faster Mac Use'],
+      ['agent-autofill/', 'Agent Autofill'],
+      ['quotaswitch/', 'QuotaSwitch'],
+      ['perks-reminder/', 'Perks Reminder'],
+      ['castforge/', 'CastForge']
+    ]
+  },
+  eval: {
+    tag: 'Evaluation',
+    links: [
+      ['faster-mac-use/', '114× token benchmark'],
+      ['close-snow/', '2.37" SNOTEL MAE'],
+      ['journal/ai-builder-brief/', '91 primary-source briefs']
+    ]
   }
-  if (inspecting) {
-    document.body.dataset.cover = 'open';
-    fullWorkbench.hidden = false;
-    for (const preview of document.querySelectorAll('[data-preview]')) {
-      preview.addEventListener('click', () => {
-        location.href = '?experiment=' + preview.dataset.preview + '#instrument';
-      });
-    }
-    for (const tab of stageTabs) tab.addEventListener('click', () => selectBuild(tab.dataset.build));
-    const initial = stageTabs.find(t => t.dataset.build === params.get('build'));
-    selectBuild(initial?.dataset.build || CONCEPT_LEAD_BUILD[pillar] || 'fmu');
-    for (const tab of panes) {
-      tab.addEventListener('click', () => {
-        panes.forEach(other => {
-          document.getElementById(other.getAttribute('aria-controls')).hidden = other !== tab;
-          other.setAttribute('aria-pressed', String(other === tab));
-        });
-      });
-    }
-    railSearch.addEventListener('input', () => {
-      const q = railSearch.value.trim().toLowerCase();
-      for (const tab of stageTabs) {
-        const key = tab.dataset.build;
-        tab.hidden = !(key + ' ' + BUILD_DATA[key].name.toLowerCase()).includes(q);
-      }
-      const matches = visibleTabs();
-      document.querySelector('#empty-builds').hidden = matches.length > 0;
-      if (matches.length && !matches.some(t => t.tabIndex === 0)) selectBuild(matches[0].dataset.build);
-    });
-    railSearch.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        visibleTabs().find(t => t.tabIndex === 0)?.focus();
-      }
-    });
+};
+
+function updateConceptDOM(concept, leadBuild = CONCEPT_LEAD_BUILD[concept]) {
+  for (const chip of conceptChips) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.concept === concept));
+  }
+  for (const pill of heroConceptPills) {
+    pill.classList.toggle('is-active', concept === 'all' ? pill.dataset.conceptPill === 'local' : pill.dataset.conceptPill === concept);
+  }
+  for (const entry of [...releaseCards, ...ledgerRows]) {
+    entry.hidden = concept !== 'all' && !entry.dataset.pillars.split(/\s+/).includes(concept);
+  }
+  if (leadBuild) selectBuild(leadBuild);
+}
+
+function runViewTransition(updateDom, onFinished) {
+  if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vt = document.startViewTransition(updateDom);
+    const ignoreSuperseded = (err) => {
+      if (err && err.name === 'AbortError') return;
+      throw err;
+    };
+    vt.ready.catch(ignoreSuperseded);
+    vt.updateCallbackDone.catch(ignoreSuperseded);
+    if (onFinished) vt.finished.then(onFinished, ignoreSuperseded);
+    else vt.finished.catch(ignoreSuperseded);
+    return;
+  }
+  updateDom();
+  if (onFinished) onFinished();
+}
+
+function applyConceptFilter(concept) {
+  runViewTransition(() => updateConceptDOM(concept));
+}
+
+function syncWorkbenchUrl(isOpen, concept = 'all', hash = '') {
+  const url = new URL(window.location.href);
+  if (isOpen) {
+    url.searchParams.set('view', 'full');
+    if (concept && concept !== 'all') url.searchParams.set('pillar', concept);
+    else url.searchParams.delete('pillar');
   } else {
-    playInstrument = initInstruments(BUILD_DATA);
-    const experiment = params.get('experiment');
-    if (experiment) document.querySelector('[data-instrument="' + CSS.escape(experiment) + '"]')?.click();
+    url.searchParams.delete('view');
+    url.searchParams.delete('pillar');
   }
+  url.hash = hash || '';
+  history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
+function openWorkbench(concept = 'all', scrollSelector = null, build) {
+  if (!coverPortal || !fullWorkbench) return;
+  const doOpen = () => {
+    document.body.setAttribute('data-cover', 'open');
+    coverPortal.hidden = true;
+    fullWorkbench.hidden = false;
+    updateConceptDOM(concept, build);
+    syncWorkbenchUrl(true, concept, scrollSelector && scrollSelector.startsWith('#') ? scrollSelector : '');
+    if (typeof updateScrollTelemetry === 'function') updateScrollTelemetry();
+  };
+  const scrollAfterOpen = () => {
+    const target = scrollSelector && document.querySelector(scrollSelector);
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (target) target.scrollIntoView({ behavior, block: 'start' });
+    else window.scrollTo({ top: 0, behavior });
+  };
+
+  runViewTransition(doOpen, scrollAfterOpen);
+}
+
+function closeWorkbench() {
+  if (!coverPortal || !fullWorkbench) return;
+  const doClose = () => {
+    document.body.setAttribute('data-cover', 'closed');
+    fullWorkbench.hidden = true;
+    coverPortal.hidden = false;
+    syncWorkbenchUrl(false);
+    if (typeof updateScrollTelemetry === 'function') updateScrollTelemetry();
+  };
+  runViewTransition(doClose);
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+for (const card of coverCards) {
+  const pillar = card.dataset.openPillar;
+  const syncTicker = () => {
+    for (const c of coverCards) c.classList.toggle('is-focused', c === card);
+    const info = COVER_TICKER_DATA[pillar];
+    if (info && coverTickerTag && coverTickerText && coverTickerTag.textContent !== info.tag) {
+      coverTickerTag.textContent = info.tag;
+      coverTickerText.classList.add('is-swapping');
+      window.clearTimeout(coverTickerText._swapTimer);
+      coverTickerText._swapTimer = window.setTimeout(() => {
+        coverTickerText.innerHTML = info.links
+          .map(([href, label]) => `<a href="${href}">${label}</a>`)
+          .join('');
+        coverTickerText.classList.remove('is-swapping');
+      }, 85);
+    }
+  };
+  card.addEventListener('mouseenter', syncTicker);
+  card.addEventListener('focus', syncTicker);
+  card.addEventListener('click', () => {
+    openWorkbench(pillar, '#quests');
+  });
+}
+
+if (coverOpenAllBtn) {
+  coverOpenAllBtn.addEventListener('click', () => openWorkbench('all'));
+}
+
+if (coverBackBtn) {
+  coverBackBtn.addEventListener('click', () => closeWorkbench());
+}
+
+if (wordmarkHome && coverPortal) {
+  wordmarkHome.addEventListener('click', e => {
+    if (document.body.getAttribute('data-cover') === 'open') {
+      e.preventDefault();
+      closeWorkbench();
+    }
+  });
+}
+
+for (const link of navWorkbenchLinks) {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#') && document.body.getAttribute('data-cover') === 'closed') {
+      e.preventDefault();
+      openWorkbench('all', href);
+    }
+  });
+}
+
+// Auto-open workbench if arriving with a section hash (#quests, #journal, #about) or ?view=full
+if (coverPortal && fullWorkbench) {
+  const hash = window.location.hash;
+  const params = new URLSearchParams(window.location.search);
+  const pillar = params.get('pillar');
+  if (hash === '#quests' || hash === '#journal' || hash === '#about' || params.get('view') === 'full' || pillar) {
+    document.body.setAttribute('data-cover', 'open');
+    coverPortal.hidden = true;
+    fullWorkbench.hidden = false;
+    if (pillar && CONCEPT_LEAD_BUILD[pillar]) {
+      updateConceptDOM(pillar);
+    }
+    requestAnimationFrame(syncStageTabs);
+  }
+}
+
+for (const chip of conceptChips) {
+  chip.addEventListener('click', () => {
+    const concept = chip.dataset.concept;
+    applyConceptFilter(concept);
+    syncWorkbenchUrl(true, concept, window.location.hash);
+  });
 }
 
 // 4. Interactive Evaluation Loop (About Me)
@@ -758,7 +919,6 @@ if (filterBtns.length > 0) {
       for (const b of filterBtns) {
         b.setAttribute('aria-pressed', String(b === btn));
       }
-      document.querySelector('.language-all').hidden = !['all','thoughts'].includes(mode);
       if (thoughtsSec) thoughtsSec.hidden = mode !== 'all' && mode !== 'thoughts';
       if (essaysSec) essaysSec.hidden = mode !== 'all' && mode !== 'essays';
       if (briefsSec) briefsSec.hidden = mode !== 'all' && mode !== 'briefs';
@@ -784,16 +944,6 @@ for (const card of thoughtCards) {
   }
 }
 
-const languageButtons = document.querySelectorAll('[data-language]');
-for (const button of languageButtons) {
-  button.addEventListener('click', () => {
-    const language = button.dataset.language;
-    languageButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    thoughtCards.forEach(note => note.querySelector('[data-lang-btn="' + language + '"]').click());
-    updateScrollTelemetry();
-  });
-}
-
 const briefSearch = document.getElementById('brief-search');
 const briefCards = [...document.querySelectorAll('.brief-archive-card[data-search]')];
 const briefCount = document.getElementById('brief-search-count');
@@ -813,35 +963,43 @@ if (briefSearch && briefCards.length > 0) {
   });
 }
 
-// Keep search fields, native media, and the jump dialog in control of their keys.
+// 6. Keyboard Shortcuts (Enter to open cover, 1-9 for Build Stage, t for Theme, / for Search)
 window.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
-      document.activeElement.matches('input,textarea,select,video,audio,[contenteditable]')) return;
-  if (event.key.toLowerCase() === 't') themeBtn?.click();
-  if (!fullWorkbench) return;
-  if (!inspecting) {
-    if (event.key === 'Enter' && document.activeElement === document.body) {
-      document.getElementById('cover-open-all').click();
-    }
-    if (/^[1-4]$/.test(event.key)) playInstrument(Number(event.key) - 1);
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
+
+  if (event.key === '/' && briefSearch) {
+    event.preventDefault();
+    briefSearch.focus();
     return;
   }
-  if (/^[0-9]$/.test(event.key)) {
-    const shortcut = visibleTabs().find(tab => tab.querySelector('.stage-tab-key')?.textContent === event.key);
-    if (shortcut) {
+
+  if (event.key === 't' || event.key === 'T') {
+    if (themeBtn) themeBtn.click();
+    return;
+  }
+
+  if (event.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A' && document.body.getAttribute('data-cover') === 'closed') {
+    event.preventDefault();
+    openWorkbench('all');
+    return;
+  }
+
+  const shortcut = stageTabs.find(tab => tab.querySelector('.stage-tab-key')?.textContent === event.key);
+  if (shortcut) {
+    if (document.body.getAttribute('data-cover') === 'closed') {
+      openWorkbench('all', null, shortcut.dataset.build);
+    } else {
       selectBuild(shortcut.dataset.build);
-      shortcut.focus();
     }
-  } else if (stageTabsContainer.contains(document.activeElement) ||
-      (stageBody.getBoundingClientRect().bottom > 80 && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','j','k'].includes(event.key))) {
-    moveStageTab(event);
   }
 });
 
 // 7. Scroll Telemetry, Sticky Navbar Section Spy & Tactile "Back up ↑" Control
 const backUpBtns = [...document.querySelectorAll('[data-back-to-top]')];
 const scrollPctEls = [...document.querySelectorAll('[data-scroll-pct]')];
-const sectionSpyLinks = [...document.querySelectorAll('.site-header nav a[href^="#"], .essay-toc a')];
+const sectionSpyLinks = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
 const spySections = sectionSpyLinks
   .map(link => {
     const id = link.getAttribute('href')?.slice(1);
@@ -854,11 +1012,11 @@ function updateScrollTelemetry() {
   const scrollY = window.scrollY || window.pageYOffset || 0;
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const ratio = maxScroll > 24 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-
+  const coverClosed = document.body.getAttribute('data-cover') === 'closed';
 
   root.classList.toggle('is-scrolled', scrollY > 12);
   root.style.setProperty('--scroll-progress', ratio.toFixed(4));
-  root.style.setProperty('--scroll-progress-alpha', maxScroll > 60 && scrollY > 8 ? '1' : '0');
+  root.style.setProperty('--scroll-progress-alpha', !coverClosed && maxScroll > 60 && scrollY > 8 ? '1' : '0');
 
   const pctLabel = scrollY < 24 || maxScroll <= 24 ? 'TOP' : `${Math.round(ratio * 100)}%`;
   for (const el of scrollPctEls) {
@@ -866,7 +1024,7 @@ function updateScrollTelemetry() {
   }
 
   if (spySections.length > 0) {
-    if (scrollY < 100 || spySections[0].sec.getBoundingClientRect().top > window.innerHeight * .4) {
+    if (coverClosed || scrollY < 100) {
       for (const { link } of spySections) {
         link.classList.remove('is-current');
         link.removeAttribute('aria-current');
@@ -875,7 +1033,7 @@ function updateScrollTelemetry() {
       const probeY = scrollY + window.innerHeight * 0.28;
       let current = spySections[0];
       for (const entry of spySections) {
-        if (entry.sec.getBoundingClientRect().top + scrollY <= probeY) current = entry;
+        if (entry.sec.offsetTop <= probeY) current = entry;
       }
       for (const entry of spySections) {
         const active = entry === current;
@@ -900,5 +1058,3 @@ for (const btn of backUpBtns) {
 }
 
 import './telemetry.js';
-import { copyText } from './jump.js';
-import { initInstruments, initReadouts } from './instruments.js';
