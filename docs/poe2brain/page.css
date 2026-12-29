@@ -195,7 +195,18 @@ code.p2-install-code {
   color: var(--ink-muted);
 }
 
+.p2-story {
+  margin-top: 28px;
+}
+
+.p2-story p {
+  max-width: 68ch;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
 .p2-scope-note {
+  max-width: 68ch;
   margin-top: 24px;
   padding: 14px 16px;
   border-radius: 10px;

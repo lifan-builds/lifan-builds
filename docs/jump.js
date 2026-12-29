@@ -31,15 +31,17 @@ for (const button of document.querySelectorAll('button[data-copy]')) {
 }
 
 const theme = document.querySelector('[data-theme-toggle]');
-const trigger = document.createElement('button');
-trigger.type = 'button';
-trigger.className = 'jump-trigger';
-trigger.textContent = '⌘K';
-trigger.setAttribute('aria-label', 'Quick Jump');
-trigger.setAttribute('aria-keyshortcuts', 'Meta+K Control+K /');
-trigger.title = 'Quick Jump (⌘K or /)';
-trigger.dataset.jump = '';
-(document.querySelector('.menu-toggle') || theme)?.before(trigger);
+if (!document.body.classList.contains('home-v3')) {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'jump-trigger';
+  trigger.textContent = '⌘K';
+  trigger.setAttribute('aria-label', 'Quick Jump');
+  trigger.setAttribute('aria-keyshortcuts', 'Meta+K Control+K /');
+  trigger.title = 'Quick Jump (⌘K or /)';
+  trigger.dataset.jump = '';
+  (document.querySelector('.menu-toggle') || theme)?.before(trigger);
+}
 
 const dialog = document.createElement('dialog');
 dialog.className = 'jump-dialog';

@@ -27,7 +27,7 @@ const BUILD_DATA = {
     metrics: [
       { val: '114× fewer', lbl: 'Tokens vs @playwright/mcp' },
       { val: '0.0 px', lbl: 'Physical cursor drift' },
-      { val: '326 ms', lbl: '3-agent parallel swarm' }
+      { val: '90.5 ms', lbl: 'MV3 background p50' }
     ],
     trace: `<span class="tok-comment"># 3-agent background swarm across Chrome + macOS AX</span>\n<span class="tok-cmd">$ fmu</span> <span class="tok-str">'{"parallel":[{"agent":"a1","surface":"browser"},{"agent":"a2","surface":"app"}]}'</span>\n✓ 1,510 total tokens · 0 focus steals · clipboard intact`
   },
@@ -62,7 +62,7 @@ const BUILD_DATA = {
     metrics: [
       { val: 'AES-GCM', lbl: 'Local encrypted vault' },
       { val: '1-time', lbl: 'Origin-bound handoff' },
-      { val: '0:33 tour', lbl: 'Interactive web sandbox' }
+      { val: '0 cloud', lbl: 'Bytes of vault storage' }
     ],
     trace: `<span class="tok-comment"># Scoped MCP broker check before external submission</span>\n<span class="tok-cmd">mcp.call</span>(<span class="tok-str">"request_credential_use"</span>, { origin: <span class="tok-str">"portal.example"</span> })\n✓ Approved once by user · secret never enters model context`
   },
@@ -393,7 +393,7 @@ const BUILD_DATA = {
     command: 'uv run poe2 bootstrap pob2 && uv run poe2 ninja search --preset sleeper',
     repo: 'https://poe2brain.clifan.com/',
     repoLabel: 'Launch poe2brain.clifan.com ↗',
-    summary: 'Agent-native Path of Exile 2 (Patch 0.5.5) intelligence engine pairing headless LuaJIT PoB2 dewatering, offline SQLite ground truth, 353 sleeper builds, and 45 MCP tools.',
+    summary: 'Agent-native Path of Exile 2 intelligence engine pairing headless LuaJIT PoB2 dewatering, offline SQLite ground truth, 353 sleeper builds, and 45 MCP tools.',
     pillars: ['local', 'agents', 'eval'],
     diagram: `
       <rect x="6" y="10" width="118" height="48" rx="6" fill="#0b0d12" stroke="#F0C774" stroke-width="1.5"/>
@@ -410,10 +410,10 @@ const BUILD_DATA = {
       <text x="440" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#F0C774">0-Error Filter · &lt;=50c Regex</text>`,
     metrics: [
       { val: '45 tools', lbl: '1:1 MCP + CLI + Web' },
-      { val: '353 builds', lbl: 'Pre-audited 0.5.5 corpus' },
+      { val: '353 builds', lbl: 'Pre-audited corpus' },
       { val: '0 POESESSID', lbl: 'Strict GGG ToS boundary' }
     ],
-    trace: `<span class="tok-comment"># 1-second dewatered sleeper build search (Patch 0.5.5)</span>\n<span class="tok-cmd">$ uv run poe2</span> ninja search --preset sleeper --limit 3\n✓ popyj Pathfinder 15.15M · Noxious_Fumes_ 5.65M · EightChallenge 7.11M`
+    trace: `<span class="tok-comment"># 1-second dewatered sleeper build search</span>\n<span class="tok-cmd">$ uv run poe2</span> ninja search --preset sleeper --limit 3\n✓ popyj Pathfinder 15.15M · Noxious_Fumes_ 5.65M · EightChallenge 7.11M`
   }
 };
 
@@ -475,7 +475,7 @@ function applyTheme(theme) {
   }
 }
 
-const savedTheme = localStorage.getItem('clifan-theme') || 'dark';
+const savedTheme = localStorage.getItem('clifan-theme') || 'light';
 applyTheme(savedTheme);
 
 if (themeBtn) {
@@ -508,9 +508,11 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 const compactStage = window.matchMedia('(max-width: 900px)');
 
 function syncStageTabs() {
-  stageTabsContainer.setAttribute('aria-orientation', compactStage.matches ? 'horizontal' : 'vertical');
+  if (!stageTabsContainer) return;
+  const isV3 = document.body.classList.contains('home-v3');
+  stageTabsContainer.setAttribute('aria-orientation', (isV3 || compactStage.matches) ? 'horizontal' : 'vertical');
   const active = stageTabsContainer.querySelector('[aria-selected="true"]');
-  if (compactStage.matches && active) {
+  if (!isV3 && compactStage.matches && active) {
     const rect = active.getBoundingClientRect();
     const strip = stageTabsContainer.getBoundingClientRect();
     if (rect.left < strip.left || rect.right > strip.right) {
@@ -574,7 +576,7 @@ function selectBuild(key) {
     signalSvgEl.parentElement.scrollLeft = 0;
     signalSvgEl.setAttribute('aria-label', item.name + ' architecture');
   }
-  stageArtEl.src = item.art;
+  if (stageArtEl && item.art) stageArtEl.src = item.art;
 
   if (metricsEl) {
     metricsEl.innerHTML = item.metrics
@@ -585,8 +587,8 @@ function selectBuild(key) {
       .join('');
   }
   if (traceEl) traceEl.innerHTML = item.trace;
-  stageCommand.textContent = item.command;
-  stageCopy.textContent = 'Copy';
+  if (stageCommand && item.command) stageCommand.textContent = item.command;
+  if (stageCopy) stageCopy.textContent = 'Copy';
   if (primaryLink) {
     primaryLink.href = item.href;
     primaryLink.textContent = `Open ${item.route} →`;
@@ -595,6 +597,40 @@ function selectBuild(key) {
     secondaryLink.href = item.repo;
     secondaryLink.textContent = item.repoLabel;
   }
+}
+
+// Wire V3 Live Build Inspector directly on the front page
+if (document.body.classList.contains('home-v3') && stageTabs.length > 0) {
+  for (const tab of stageTabs) {
+    tab.addEventListener('click', () => selectBuild(tab.dataset.build));
+  }
+  for (const card of releaseCards) {
+    card.addEventListener('mouseenter', () => selectBuild(card.dataset.build));
+    card.addEventListener('focusin', () => selectBuild(card.dataset.build));
+  }
+  const initialBuild = new URLSearchParams(location.search).get('build');
+  if (initialBuild && BUILD_DATA[initialBuild]) {
+    selectBuild(initialBuild);
+  }
+}
+
+// Quick Thoughts expand/collapse toggle on front page
+const thoughtsToggle = document.querySelector('[data-thoughts-toggle]');
+const thoughtsStream = document.getElementById('thoughts-stream');
+if (thoughtsToggle && thoughtsStream) {
+  const countEl = thoughtsToggle.querySelector('[data-thoughts-count]');
+  const totalThoughts = countEl ? countEl.textContent : '';
+  thoughtsToggle.addEventListener('click', () => {
+    const expanded = thoughtsStream.classList.toggle('is-expanded');
+    thoughtsToggle.setAttribute('aria-expanded', String(expanded));
+    const span = thoughtsToggle.querySelector('span');
+    if (span) {
+      span.innerHTML = expanded
+        ? 'Show fewer quick thoughts ↑'
+        : `Show all <span data-thoughts-count>${totalThoughts}</span> quick thoughts ↓`;
+    }
+    if (typeof updateScrollTelemetry === 'function') updateScrollTelemetry();
+  });
 }
 
 // The lab and the inspector share the same project catalogue and permalinks.
@@ -818,6 +854,19 @@ window.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
       document.activeElement.matches('input,textarea,select,video,audio,[contenteditable]')) return;
   if (event.key.toLowerCase() === 't') themeBtn?.click();
+  if (document.body.classList.contains('home-v3') && stageTabs.length > 0) {
+    const keys = ['1', '2', '3', '4', '5', '6'];
+    const idx = keys.indexOf(event.key);
+    if (idx !== -1 && stageTabs[idx]) {
+      selectBuild(stageTabs[idx].dataset.build);
+      return;
+    }
+    if (stageTabsContainer?.contains(document.activeElement) &&
+        ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      moveStageTab(event);
+    }
+    return;
+  }
   if (!fullWorkbench) return;
   if (!inspecting) {
     if (event.key === 'Enter' && document.activeElement === document.body) {
