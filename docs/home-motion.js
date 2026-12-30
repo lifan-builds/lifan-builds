@@ -1,38 +1,110 @@
-// V4.5 Kinetic Hero Dossier, Pointer-Reactive Stage & Front-Loaded Quick Thoughts
+// V4.6 Real-Media Workbench Stage, Kinetic Hero Phrase & Quick Thoughts Rail
 // Pure vanilla ESM, zero dependencies, full prefers-reduced-motion compliance.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(pointer: fine)');
 
-// 1. Mirror the selected flagship build's bespoke miniature into the Hero Live Stage
-const stageViewport = document.getElementById('stage-visual-viewport');
-const galleryTiles = [...document.querySelectorAll('.bento-tile[data-build]')];
+// 1. Real Media Clips + <picture> Reduced-Motion PNG Fallbacks for the 6-Tab Workbench Stage
+const STAGE_MEDIA = {
+  fmu: {
+    type: 'webp',
+    src: 'faster-mac-use/assets/demo1-hero.webp',
+    fallbackPng: 'assets/stage-fmu-static.png',
+    width: 1200,
+    height: 675,
+    alt: 'Faster Mac Use 0.0 px background capture running Chrome MV3 and macOS Calculator while typing in Cursor',
+  },
+  closesnow: {
+    type: 'video',
+    mp4: 'close-snow/assets/broll-storm.mp4',
+    fallbackPng: 'assets/stage-closesnow-static.png',
+    width: 1280,
+    height: 720,
+    alt: 'CloseSnow 72-hour mountain storm accumulation and ECMWF ensemble plume verified against USDA SNOTEL',
+  },
+  autofill: {
+    type: 'video',
+    mp4: 'assets/stage-autofill-split.mp4',
+    fallbackPng: 'assets/stage-autofill-static.png',
+    width: 960,
+    height: 540,
+    alt: 'Agent Autofill side-by-side split demo moving saved Chrome entries into a local encrypted macOS vault',
+  },
+  quotaswitch: {
+    type: 'video',
+    mp4: 'quotaswitch/assets/broll-gateway.mp4',
+    fallbackPng: 'assets/stage-quotaswitch-static.png',
+    width: 1280,
+    height: 720,
+    alt: 'QuotaSwitch local gateway hot-swapping Codex and Antigravity model pools in under 30 milliseconds',
+  },
+  perks: {
+    type: 'video',
+    mp4: 'assets/stage-perks-cli.mp4',
+    fallbackPng: 'assets/stage-perks-static.png',
+    width: 960,
+    height: 540,
+    alt: 'Perks Reminder local CLI ledger recording card benefits and SHA-256 reconciliation with zero bank logins',
+  },
+  brief: {
+    type: 'webp',
+    src: 'assets/stage-brief-prism.webp',
+    fallbackPng: 'assets/stage-brief-static.png',
+    width: 960,
+    height: 540,
+    alt: 'AI Builder Brief editorial prism distilling raw engineering signals into verified daily briefs',
+  },
+};
 
-const STAGE_TEMPLATES = new Map();
-for (const tile of galleryTiles) {
-  const key = tile.dataset.build;
-  const stageEl = tile.querySelector('.tile-stage');
-  if (key && stageEl) {
-    STAGE_TEMPLATES.set(key, stageEl.innerHTML);
+const stageViewport = document.getElementById('stage-visual-viewport');
+
+function buildStageMediaMarkup(spec) {
+  if (spec.type === 'video' && !reducedMotion.matches) {
+    return (
+      `<video class="stage-media-video" autoplay loop muted playsinline preload="metadata" poster="${spec.fallbackPng}" width="${spec.width}" height="${spec.height}" aria-label="${spec.alt}">` +
+      `<source src="${spec.mp4}" type="video/mp4">` +
+      `</video>` +
+      `<picture class="stage-media-picture stage-media-fallback">` +
+      `<source srcset="${spec.fallbackPng}" media="(prefers-reduced-motion: reduce)" type="image/png">` +
+      `<img class="stage-media-img" src="${spec.fallbackPng}" alt="${spec.alt}" width="${spec.width}" height="${spec.height}" decoding="async">` +
+      `</picture>`
+    );
+  }
+  return (
+    `<picture class="stage-media-picture">` +
+    `<source srcset="${spec.fallbackPng}" media="(prefers-reduced-motion: reduce)" type="image/png">` +
+    `<img class="stage-media-img" src="${spec.type === 'webp' ? spec.src : spec.fallbackPng}" alt="${spec.alt}" width="${spec.width}" height="${spec.height}" decoding="async">` +
+    `</picture>`
+  );
+}
+
+function renderStageVisual(key, force = false) {
+  if (!stageViewport) return;
+  const spec = STAGE_MEDIA[key] || STAGE_MEDIA.fmu;
+  if (!force && stageViewport.dataset.activeVisual === key && stageViewport.childElementCount > 0) {
+    return;
+  }
+  stageViewport.dataset.activeVisual = key;
+  stageViewport.innerHTML = buildStageMediaMarkup(spec);
+  const video = stageViewport.querySelector('video');
+  if (video) {
+    video.play().catch(() => {});
   }
 }
 
-function renderStageVisual(key) {
-  if (!stageViewport) return;
-  const markup = STAGE_TEMPLATES.get(key) || STAGE_TEMPLATES.get('fmu');
-  if (!markup) return;
-  if (stageViewport.dataset.activeVisual === key && stageViewport.childElementCount > 0) return;
-  stageViewport.dataset.activeVisual = key;
-  stageViewport.innerHTML = markup
-    .replaceAll('id="snowRidge"', 'id="snowRidgeStage"')
-    .replaceAll('url(#snowRidge)', 'url(#snowRidgeStage)');
+const initialKey = new URLSearchParams(location.search).get('build') || 'fmu';
+if (initialKey !== 'fmu' && STAGE_MEDIA[initialKey]) {
+  renderStageVisual(initialKey, true);
 }
-
-renderStageVisual(new URLSearchParams(location.search).get('build') || 'fmu');
 
 window.addEventListener('clifan:build-select', (e) => {
   const key = e.detail?.key;
-  if (key) renderStageVisual(key);
+  if (key && STAGE_MEDIA[key]) renderStageVisual(key);
+});
+
+reducedMotion.addEventListener('change', () => {
+  const current = stageViewport?.dataset.activeVisual || 'fmu';
+  renderStageVisual(current, true);
 });
 
 // 2. Kinetic Role/Focus Phrase Cycling in Hero Headline (zero layout shift)
@@ -74,98 +146,8 @@ if (kineticEl && !reducedMotion.matches) {
   }
 }
 
-// 3. Interactive Self-Intro Dossier Chapter Switcher (Who / How / Obsess)
-const dossierRoot = document.querySelector('[data-hero-dossier]');
-if (dossierRoot) {
-  const switcher = dossierRoot.querySelector('.dossier-switcher');
-  const indicator = dossierRoot.querySelector('.dossier-indicator');
-  const buttons = [...dossierRoot.querySelectorAll('.dossier-btn[data-chapter]')];
-  const panels = [...dossierRoot.querySelectorAll('.dossier-panel[data-chapter-panel]')];
-  const dossierCard = dossierRoot.querySelector('.dossier-card');
-
-  const positionIndicator = (activeBtn) => {
-    if (!switcher || !indicator || !activeBtn) return;
-    const swRect = switcher.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    indicator.style.setProperty('--ind-x', `${(btnRect.left - swRect.left).toFixed(1)}px`);
-    indicator.style.setProperty('--ind-w', `${btnRect.width.toFixed(1)}px`);
-    indicator.style.opacity = '1';
-  };
-
-  const selectChapter = (chapterKey, focusBtn = false) => {
-    let activeBtn = buttons[0];
-    for (const btn of buttons) {
-      const isMatch = btn.dataset.chapter === chapterKey;
-      btn.setAttribute('aria-pressed', String(isMatch));
-      if (isMatch) activeBtn = btn;
-    }
-    for (const panel of panels) {
-      const isMatch = panel.dataset.chapterPanel === chapterKey;
-      panel.hidden = !isMatch;
-      panel.classList.toggle('is-active', isMatch);
-    }
-    positionIndicator(activeBtn);
-    if (dossierCard && !reducedMotion.matches) {
-      dossierCard.classList.remove('is-pulsing');
-      void dossierCard.offsetWidth;
-      dossierCard.classList.add('is-pulsing');
-    }
-    if (focusBtn) activeBtn?.focus();
-  };
-
-  for (let i = 0; i < buttons.length; i++) {
-    const btn = buttons[i];
-    btn.addEventListener('click', () => selectChapter(btn.dataset.chapter));
-    btn.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
-      e.preventDefault();
-      let nextIdx = i;
-      if (e.key === 'ArrowRight') nextIdx = (i + 1) % buttons.length;
-      else if (e.key === 'ArrowLeft') nextIdx = (i - 1 + buttons.length) % buttons.length;
-      else if (e.key === 'Home') nextIdx = 0;
-      else if (e.key === 'End') nextIdx = buttons.length - 1;
-      selectChapter(buttons[nextIdx].dataset.chapter, true);
-    });
-  }
-
-  // Interactive proof-jump chips in "What I obsess over" switch the Hero Live Stage directly
-  const jumpChips = [...dossierRoot.querySelectorAll('.obsess-chip[data-jump-build]')];
-  for (const chip of jumpChips) {
-    chip.addEventListener('click', () => {
-      const buildKey = chip.dataset.jumpBuild;
-      const tab = document.querySelector(`.stage-tab[data-build="${buildKey}"]`);
-      if (tab) tab.click();
-      for (const c of jumpChips) {
-        c.classList.toggle('is-selected', c === chip);
-      }
-    });
-  }
-
-  const syncIndicator = () => {
-    const current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || buttons[0];
-    positionIndicator(current);
-  };
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(syncIndicator).catch(syncIndicator);
-  }
-  syncIndicator();
-  window.addEventListener('resize', syncIndicator, { passive: true });
-}
-
-// 4. Tactile Pointer-Reactive Sheen & Micro-Parallax Stage Depth (Desktop fine pointer only)
+// 3. Subtle Hardware Perspective Tilt on the Hero Showcase Stage (Desktop fine pointer only)
 if (!reducedMotion.matches && finePointer.matches) {
-  const sheenTargets = [...document.querySelectorAll('[data-sheen], .bento-tile, .thoughts-rail .ledger-row')];
-  for (const el of sheenTargets) {
-    el.addEventListener('pointermove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
-      const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
-      el.style.setProperty('--mx', `${x.toFixed(1)}%`);
-      el.style.setProperty('--my', `${y.toFixed(1)}%`);
-    });
-  }
-
-  // Subtle hardware perspective tilt on the Hero Showcase Stage
   const stageEl = document.querySelector('[data-stage-tilt]');
   if (stageEl) {
     let targetRx = 0;
@@ -190,10 +172,8 @@ if (!reducedMotion.matches && finePointer.matches) {
       const rect = stageEl.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
       const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
-      targetRy = nx * 2.8;
-      targetRx = -ny * 2.2;
-      stageEl.style.setProperty('--sx', `${((nx + 0.5) * 100).toFixed(1)}%`);
-      stageEl.style.setProperty('--sy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+      targetRy = nx * 2.2;
+      targetRx = -ny * 1.8;
       if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
     });
 
@@ -205,17 +185,8 @@ if (!reducedMotion.matches && finePointer.matches) {
   }
 }
 
-// 5. Make full gallery cards cleanly clickable into their dedicated detail page
-for (const tile of galleryTiles) {
-  const href = tile.dataset.href;
-  if (!href) continue;
-  tile.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;
-    window.location.href = href;
-  });
-}
-
-// 6. Scroll-linked choreography (progressive reveal + subtle hero depth parallax)
+// 4. Scroll-linked choreography (progressive reveal + subtle hero depth parallax)
+const galleryTiles = [...document.querySelectorAll('.bento-tile[data-build]')];
 if (!reducedMotion.matches) {
   document.body.classList.add('js-flow');
 
@@ -241,7 +212,7 @@ if (!reducedMotion.matches) {
     rafPending = false;
     const y = Math.min(window.scrollY || 0, 560);
     if (heroStage) {
-      heroStage.style.setProperty('--hero-parallax', `${(y * 0.028).toFixed(1)}px`);
+      heroStage.style.setProperty('--hero-parallax', `${(y * 0.024).toFixed(1)}px`);
     }
   };
   window.addEventListener(
@@ -256,7 +227,7 @@ if (!reducedMotion.matches) {
   );
 }
 
-// 7. Quick Thoughts horizontal kinetic deck controls
+// 5. Quick Thoughts horizontal kinetic deck controls
 const rail = document.getElementById('thoughts-stream');
 const railBtns = [...document.querySelectorAll('.rail-btn[data-rail-dir]')];
 if (rail && railBtns.length > 0) {

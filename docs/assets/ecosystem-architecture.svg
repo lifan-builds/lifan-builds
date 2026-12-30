@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" class="ecosystem-svg" role="img" aria-labelledby="eco-t eco-d">
+<title id="eco-t">Local macOS Agent Ecosystem Architecture</title>
+<desc id="eco-d">How context-harness, quotaswitch, faster-mac-use, and agent-autofill compose locally on macOS with zero cloud vault bytes and human approval.</desc>
+<style>
+.ecosystem-svg{--bg:#f8fafc;--c:#fff;--sub:#e3ebf2;--i:#0c1720;--sec:#2e4354;--m:#4e6475;--a:#0847c4;--ab:rgba(8,71,196,.08);--e:#08664e;--eb:rgba(8,102,78,.09);--w:#9f2d2d;--b:#cbd7e2;--bs:#9fb2c4}
+@media(prefers-color-scheme:dark){.ecosystem-svg{--bg:#111d28;--c:#162635;--sub:#1a2c3d;--i:#e8f1f8;--sec:#b8cad8;--m:#8ca2b5;--a:#66a6ff;--ab:rgba(102,166,255,.14);--e:#34d399;--eb:rgba(52,211,153,.14);--w:#f87171;--b:#213343;--bs:#355068}}
+.s{font-family:Chivo,-apple-system,BlinkMacSystemFont,sans-serif}.mo{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.fr{fill:var(--bg);stroke:var(--b);stroke-width:1.25}.bx{fill:var(--c);stroke:var(--b);stroke-width:1.25}
+.ba{fill:var(--ab);stroke:var(--a);stroke-width:1.5}.be{fill:var(--eb);stroke:var(--e);stroke-width:1.4}
+.la{fill:var(--c);stroke:var(--a);stroke-width:1.4}.le{fill:var(--c);stroke:var(--e);stroke-width:1.4}
+.sb{fill:var(--sub);stroke:var(--b);stroke-width:1.1}
+.i{fill:var(--i)}.sc{fill:var(--sec)}.mu{fill:var(--m)}.ac{fill:var(--a)}.em{fill:var(--e)}.wr{fill:var(--w)}
+.wa{fill:none;stroke:var(--a);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.we{fill:none;stroke:var(--e);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wd{fill:none;stroke:var(--bs);stroke-width:1.3;stroke-dasharray:4 3;stroke-linecap:round}
+.h1{font-size:14px;font-weight:700}.h2{font-size:13.5px;font-weight:700}.h3{font-size:12.5px;font-weight:600}
+.p1{font-size:12px}.k1{font-size:11px}.bd{font-weight:600}.mc{text-anchor:middle}.re{text-anchor:end}
+</style>
+<defs>
+<marker id="aa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5Z" class="ac"/></marker>
+<marker id="ae" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5Z" class="em"/></marker>
+</defs>
+<rect x="16" y="16" width="928" height="332" rx="14" class="fr"/>
+<text x="36" y="40" class="mo ac k1 bd">LOCAL macOS HOST</text>
+<text x="924" y="40" class="mo mu k1 re">0 CLOUD VAULT BYTES · HUMAN APPROVAL AT EXTERNAL WRITES</text>
+<line x1="36" y1="54" x2="924" y2="54" stroke="var(--b)"/>
+<rect x="36" y="72" width="248" height="62" rx="9" class="bx"/>
+<text x="52" y="96" class="s i h2">context-harness</text>
+<text x="268" y="96" class="mo em k1 bd re">9.1 / 10</text>
+<text x="52" y="116" class="mo mu k1">Repo memory · lessons · evals</text>
+<rect x="336" y="72" width="288" height="62" rx="9" class="ba"/>
+<text x="480" y="96" class="s i h2 mc">Coding &amp; Browser Agents</text>
+<text x="480" y="116" class="mo sc k1 mc">Antigravity · Codex · Claude Code</text>
+<rect x="676" y="72" width="248" height="62" rx="9" class="bx"/>
+<text x="692" y="96" class="s i h2">quotaswitch</text>
+<text x="908" y="96" class="mo ac k1 bd re">&lt; 30 ms</text>
+<text x="692" y="116" class="mo mu k1">127.0.0.1:18455/v1 · failover</text>
+<path d="M284 103H332" class="wa" marker-end="url(#aa)"/>
+<text x="310" y="95" class="mo mu k1 mc">ctx</text>
+<path d="M628 103H672" class="wa" marker-start="url(#aa)" marker-end="url(#aa)"/>
+<text x="650" y="95" class="mo mu k1 mc">/v1</text>
+<path d="M420 134V155H340V171" class="wa" marker-end="url(#aa)"/>
+<text x="330" y="152" class="mo ac k1 re">MCP actions</text>
+<path d="M540 134V155H620V171" class="wd" marker-end="url(#ae)"/>
+<text x="630" y="152" class="mo wr k1">opaque handle only · 0 plaintext</text>
+<rect x="36" y="175" width="414" height="84" rx="10" class="la"/>
+<text x="54" y="200" class="s i h1">faster-mac-use (fmu)</text>
+<text x="432" y="200" class="mo em k1 bd re">0.0 px drift · 114× tok</text>
+<text x="54" y="221" class="s sc p1">Dual background cursors · 268-tok DOM diffs · 171+ sites</text>
+<text x="54" y="242" class="mo mu k1">Chrome MV3 · Swift AX (fmu-ax) · 0 focus steals</text>
+<rect x="510" y="175" width="414" height="84" rx="10" class="le"/>
+<text x="528" y="200" class="s i h1">agent-autofill</text>
+<text x="906" y="200" class="mo em k1 bd re">AES-GCM · 0 cloud</text>
+<text x="528" y="221" class="s sc p1">Local Keychain vault issuing scoped handles (handle:af_*)</text>
+<text x="528" y="242" class="mo mu k1">Origin-bound 1-time fill · 0 secrets in LLM</text>
+<path d="M510 217H454" class="we" marker-end="url(#ae)"/>
+<text x="480" y="209" class="mo em k1 bd mc">fill</text>
+<path d="M174 259V284" class="wa" marker-end="url(#aa)"/>
+<path d="M408 259V284" class="wa" marker-end="url(#aa)"/>
+<path d="M786 259V284" class="we" marker-end="url(#ae)"/>
+<rect x="36" y="288" width="276" height="44" rx="8" class="sb"/>
+<text x="52" y="307" class="s i h3">Signed-In Chrome Tabs</text>
+<text x="52" y="324" class="mo mu k1">MV3 background · 0 popups</text>
+<rect x="342" y="288" width="276" height="44" rx="8" class="sb"/>
+<text x="358" y="307" class="s i h3">macOS Native Apps</text>
+<text x="358" y="324" class="mo mu k1">Swift AX tree · 137.8 ms p50</text>
+<rect x="648" y="288" width="276" height="44" rx="8" class="be"/>
+<text x="664" y="307" class="s i h3">Human Approval Gate</text>
+<text x="664" y="324" class="mo em k1">Confirm before writes &amp; logins</text>
+</svg>
